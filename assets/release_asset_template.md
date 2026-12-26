@@ -57,6 +57,9 @@ mkdir -p ~/bluenotebook_docker/config \
 chown -R $(id -u):$(id -g) ~/bluenotebook_docker
 chmod -R u+rwX ~/bluenotebook_docker
 
+# only allows your local user to connect to the X server.
+xhost +SI:localuser:$(id -un)
+
 # Run  the docker image
 docker run -it --rm \
     -e DISPLAY=$DISPLAY \
