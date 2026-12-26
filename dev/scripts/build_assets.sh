@@ -1,6 +1,8 @@
 #!/bin/bash
 # Packaging script to build assets for a release, with the version passed as a parameter.
 # The assets will be available in the format: BlueNotebook-VERSION-xxx.yyy
+#
+# to be run into the scrpts folder of the repo, with the version as parameter. !!
 
 if [ -z "$1" ]; then
   echo "Usage: $0 <version>"
@@ -35,6 +37,9 @@ docker tag "bluenotebook:$VERSION" jmdigne/bluenotebook:latest
 
 echo "--- Docker tag push to dockerhub ---"
 # 4. Push both tags
+#
+# dont forget to log to dockerhub first with: docker login !!
+#
 docker push "jmdigne/bluenotebook:$VERSION"
 docker push jmdigne/bluenotebook:latest
 

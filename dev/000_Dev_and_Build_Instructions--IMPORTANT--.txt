@@ -1,0 +1,16 @@
+
+---- Pre-requisites
+
+(use lephotographe* account)
+$ echo  $GITHUB_TOKEN
+ghp_XXXXXXX_FAKE
+
+(use jmdig* account)
+docker login
+
+
+----- Build Assets --------
+
+Build Scripts:                        github/Bluenotebook/dev/scripts/build_assets.sh
+Final assets Directory:         github/Bluenotebook/assets (docker image, Apptimage, Flatpak binary)
+Release asset Template          github/Bluenotebook/assets/release_asset_template.md (mis a jour par scripts/update_version.sh à la fin de scripts/build_assets.sh)
