@@ -1,3 +1,18 @@
+## V5.0.3 Change to AppImage Build
+
+Debian 11 (bullseye) : son support long terme a pris fin le 31 août 2026. Les paquets de bullseye-security sont depuis retirés de deb.debian.org, d'où les 404. Une copie se trouve sur archive.debian.org
+
+donc modification du Dockerfile généré par appimage/build_all_appimage.sh
+
+```txt
+RUN printf '%s\n' \
+    'deb http://archive.debian.org/debian bullseye main' \
+    'deb http://archive.debian.org/debian bullseye-updates main' \
+    'deb http://archive.debian.org/debian-security bullseye-security main' \
+    > /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+```
+
 ## V5.0.1 IA_Infra & Intégration Music Album Integration
 
 - Au demarrage de l'application tous les panneaux doivent etre fermé à l'exeception de l'editeur Markdown
