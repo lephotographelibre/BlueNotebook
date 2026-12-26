@@ -99,6 +99,14 @@ cat > "$DOCKERFILE_VERSION" << 'DOCKERFILE_CONTENT'
 # Utiliser une base Debian 11 (GLIBC 2.31) pour meilleure compatibilité
 FROM debian:11-slim AS builder
 
+# Debian 11 est en fin de vie : utiliser les dépôts archivés
+RUN printf '%s\n' \
+    'deb http://archive.debian.org/debian bullseye main' \
+    'deb http://archive.debian.org/debian bullseye-updates main' \
+    'deb http://archive.debian.org/debian-security bullseye-security main' \
+    > /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+
 # Installation des dépendances de build
 RUN apt-get update && apt-get install -y \
     git \
@@ -169,6 +177,14 @@ RUN /usr/local/bin/pip3.11 install --no-cache-dir -r requirements.txt
 
 # Étape finale : Image runtime minimale
 FROM debian:11-slim
+
+# Debian 11 est en fin de vie : utiliser les dépôts archivés
+RUN printf '%s\n' \
+    'deb http://archive.debian.org/debian bullseye main' \
+    'deb http://archive.debian.org/debian bullseye-updates main' \
+    'deb http://archive.debian.org/debian-security bullseye-security main' \
+    > /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 
 # Installation des bibliothèques runtime uniquement
 RUN apt-get update && apt-get install -y \
