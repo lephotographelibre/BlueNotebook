@@ -179,3 +179,15 @@ Finally, remove the temporary branch:
 $ git branch -d hotfix-1.2.1
 Deleted branch hotfix-1.2.1 (was abbe5d6).
 ```
+
+
+## Small updates
+
+Depuis n'importe quel dossier du projet, sur develop :
+
+```bash
+$ git commit -m "XX Modifs descriptions"
+$ $git push origin develop
+
+``` 
+C'est tout : pas de PR, pas de nouveau tag, pas de changement de version. La modification arrivera dans main avec votre prochaine PR.
