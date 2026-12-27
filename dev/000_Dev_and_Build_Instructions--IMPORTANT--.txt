@@ -13,4 +13,4 @@ docker login
 
 Build Scripts:                        github/Bluenotebook/dev/scripts/build_assets.sh
 Final assets Directory:         github/Bluenotebook/assets (docker image, Apptimage, Flatpak binary)
-Release asset Template          github/Bluenotebook/assets/release_asset_template.md (mis a jour par scripts/update_version.sh à la fin de scripts/build_assets.sh)
+Release asset Template          github/Bluenotebook/assets/release_asset_template.md (mis a jour par scripts/update_version.sh, à lancer à la main AVANT de créer le tag et de lancer scripts/build_assets.sh)
