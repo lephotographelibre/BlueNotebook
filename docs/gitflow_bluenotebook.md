@@ -58,6 +58,31 @@ Deleted branch vX.Y.Z_feature (was 05e9557).
 $ git push origin develop
 ```
 
+## Updating the version number (on develop, BEFORE the PR and the tag)
+
+Run `update_version.sh` once per release, by hand, when the code is finished. It only replaces the old version number with the new one in the project files: it does not commit, tag or build anything.
+
+The tag is a snapshot of the code, and the Flatpak build downloads that snapshot. The version number must therefore be updated before the tag is created.
+
+```bash
+$ git checkout develop
+$ git pull
+$ ./dev/scripts/update_version.sh <old_version> <new_version>   # e.g. 5.0.3 5.0.4
+# Answer y to each replacement (Enter alone means "no")
+# Then update by hand the date of <release ... date="YYYY-MM-DD" /> in
+# flatpak/io.github.lephotographelibre.BlueNotebook.metainfo.xml
+$ git diff
+$ git commit -a -m "VX.Y.Z Update version number"
+$ git push origin develop
+```
+
+Once the PR is merged, the tag pushed and the GitHub release created, build the assets. `build_assets.sh` stops before building if the version numbers do not match the tag:
+
+```bash
+$ cd dev/scripts
+$ ./build_assets.sh X.Y.Z
+```
+
 ## Finishing a release branch (merge develop --> Main using PR)
 
 ```bash
