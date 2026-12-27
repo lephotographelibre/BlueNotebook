@@ -8,9 +8,27 @@ ghp_XXXXXXX_FAKE
 (use jmdig* account)
 docker login
 
+!! Important avant de buildre --> CHANGER LES VERSIONS
+Update Version script            github/Bluenotebook/assets/update_version.sh
+
+
+---
+update_version.sh remplace l'ancien numéro de version par le nouveau dans les fichiers du projet, et c'est tout. Il ne committe pas, ne crée pas de tag et ne lance pas de build.
+
+Ce qu'il fait
+Par exemple, ./update_version.sh 5.0.3 5.0.4 cherche 5.0.3 dans ces fichiers et propose de le remplacer par 5.0.4 :
+
+main.py
+l'aide en ligne
+le manifeste et le metainfo Flatpak
+le modèle de release
+le fichier de l'installateur Windows
+Il pose une question à chaque remplacement : répondez y, car Entrée seule veut dire « non ».
+
 
 ----- Build Assets --------
 
 Build Scripts:                        github/Bluenotebook/dev/scripts/build_assets.sh
 Final assets Directory:         github/Bluenotebook/assets (docker image, Apptimage, Flatpak binary)
 Release asset Template          github/Bluenotebook/assets/release_asset_template.md (mis a jour par scripts/update_version.sh, à lancer à la main AVANT de créer le tag et de lancer scripts/build_assets.sh)
+
