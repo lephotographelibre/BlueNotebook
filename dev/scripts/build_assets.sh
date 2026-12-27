@@ -14,6 +14,69 @@ VERSION=$1
 # cd Bluenotebook
 cd ../..
 
+# --- Contrôle des versions avant tout build ---
+# Le build Flatpak utilise le manifeste local, mais télécharge le code depuis le
+# tag GitHub : main.py et le metainfo sont donc vérifiés dans le tag lui-même.
+check_versions() {
+    local tag="v$VERSION"
+    local repo_url="https://github.com/lephotographelibre/BlueNotebook.git"
+    local app_id="io.github.lephotographelibre.BlueNotebook"
+    local errors=0
+    local found status
+
+    echo "--- Checking versions ($VERSION) ---"
+
+    # 1. Manifeste Flatpak (copie locale)
+    found=$(sed -nE 's/^[[:space:]]*tag:[[:space:]]*([^[:space:]#]+).*/\1/p' "flatpak/$app_id.yaml")
+    if [ "$found" = "$tag" ]; then
+        echo "✅ Manifeste Flatpak : $found"
+    else
+        echo "❌ Manifeste Flatpak : tag '$found' au lieu de '$tag' (flatpak/$app_id.yaml)"
+        errors=1
+    fi
+
+    # 2. Existence du tag sur GitHub (code retour 2 = tag absent)
+    git ls-remote --exit-code --tags "$repo_url" "refs/tags/$tag" > /dev/null
+    status=$?
+    if [ $status -eq 2 ]; then
+        echo "❌ Le tag $tag n'existe pas sur GitHub"
+        return 1
+    elif [ $status -ne 0 ] || ! git fetch --quiet --no-tags "$repo_url" "refs/tags/$tag"; then
+        echo "❌ Impossible de lire le tag $tag sur GitHub (réseau ?)"
+        return 1
+    fi
+    echo "✅ Tag GitHub : $tag"
+
+    # 3. main.py dans le tag
+    found=$(git show FETCH_HEAD:bluenotebook/main.py | sed -nE 's/^[[:space:]]*version = "([^"]+)".*/\1/p' | head -n 1)
+    if [ "$found" = "$VERSION" ]; then
+        echo "✅ main.py ($tag) : $found"
+    else
+        echo "❌ main.py ($tag) : version '$found' au lieu de '$VERSION'"
+        errors=1
+    fi
+
+    # 4. Metainfo dans le tag : dernière release déclarée
+    found=$(git show "FETCH_HEAD:flatpak/$app_id.metainfo.xml" | sed -nE 's/.*<release [^>]*version="([^"]+)".*/\1/p' | head -n 1)
+    if [ "$found" = "$VERSION" ]; then
+        echo "✅ Metainfo ($tag) : $found"
+    else
+        echo "❌ Metainfo ($tag) : release '$found' au lieu de '$VERSION'"
+        errors=1
+    fi
+
+    return $errors
+}
+
+if ! check_versions; then
+    echo ""
+    echo "❌ Versions incohérentes : build annulé, rien n'a été construit ni publié."
+    echo "   Lancez dev/scripts/update_version.sh <ancienne> <nouvelle>, committez,"
+    echo "   puis créez et poussez le tag avant de relancer ce script."
+    exit 1
+fi
+echo ""
+
 source ~/.bash_profile
 source ~/.bashrc
 pyenv activate .venv_3.11.13

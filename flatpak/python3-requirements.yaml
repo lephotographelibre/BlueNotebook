@@ -208,8 +208,8 @@ modules:
     url: https://files.pythonhosted.org/packages/ae/ec/bebf8868b28c0add54e85c791264a84b18c142a4c872d7da18bc5ef4334b/py_staticmaps-0.5.0.tar.gz
     sha256: ea4790ed09442c0404aa4fadd43037adf96b7401c34ab5dec14eb3d47a14cc0d
   - type: file
-    url: https://files.pythonhosted.org/packages/97/c1/0ccb7dcc3c1101c9b08fff8b82997010dc1a7356755092e7e5142079adfe/python_slugify-9.2.1-py3-none-any.whl
-    sha256: e8632a79ae1acda22ce0fc0d57e996dcd996fcb8fab6e4bfdf94c60ad7bfa0d8
+    url: https://files.pythonhosted.org/packages/5a/44/a60b64ff1b9284cadd12c9fc35982c4c10fb09ba7cdb6be7ce5298479276/python_slugify-10.0.1-py3-none-any.whl
+    sha256: 2a6163ef8d3e0b2c9b7d5da446fdf52bfddcc330833ef9e1c69fd6813d65bfa7
   - *id007
   - type: file
     url: https://files.pythonhosted.org/packages/49/fc/be2251ac7ee75e725027b107ab14d161d829aaac22362f75eaabc859bfba/s2sphere-0.2.5-py2.py3-none-any.whl
