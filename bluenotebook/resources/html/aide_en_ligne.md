@@ -590,6 +590,20 @@ Le panneau de résultats de recherche est toujours visible dans le panneau de na
 - Le titre du panneau de résultats : **"✔ Liste des Tâches @@TODO"** ou **"🔍 Résultats de la Recherche"**.
 
 
+### Recherche Plein Texte dans le Journal
+
+Pour retrouver un mot ou une expression dans tout le journal, et pas seulement un tag, utilisez le champ précédé d'une loupe, au centre de la barre d'outils. Saisissez votre texte puis appuyez sur **Entrée** : la fenêtre de recherche s'ouvre avec les résultats.
+
+- **Notes (`.md`, `.markdown`, `.txt`) :** la recherche porte sur leur contenu.
+- **Documents PDF, EPUB et HTML :** la recherche porte uniquement sur le nom du fichier.
+- **Paramètres de recherche :** choisissez **Ignorer la casse** (par défaut) ou **Exact** pour respecter les majuscules et minuscules, puis relancez la recherche.
+- **Aperçu :** sélectionnez une ligne pour afficher la note. La première occurrence est surlignée en vert, les suivantes en rouge.
+- **Ouvrir un résultat :** double-cliquez sur une ligne. Une note s'ouvre dans l'éditeur, à la première occurrence ; un PDF ou un EPUB s'ouvre dans le lecteur ; un fichier HTML s'ouvre dans une fenêtre séparée.
+- **Tout lister :** dans la fenêtre de recherche, lancez une recherche avec un champ vide ou `*`.
+
+La fenêtre se ferme à l'ouverture d'un document, mais les résultats sont conservés : appuyez sur `Ctrl+R` à tout moment pour la rappeler. Seul le texte enregistré est pris en compte : sauvegardez votre note avant de la rechercher.
+
+
 ## 11. Exploration des Menus
 
 Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre de menus.
@@ -621,7 +635,8 @@ Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre
     ├── Annuler (Ctrl+Z) : Annule la dernière action.
     ├── Rétablir (Ctrl+Y) : Rétablit la dernière action annulée.
     ├── ---
-    └── Rechercher (Ctrl+F) : Recherche du texte dans l'éditeur.
+    ├── Rechercher (Ctrl+F) : Recherche du texte dans l'éditeur.
+    └── Rechercher dans le journal... (Ctrl+R) : Affiche la fenêtre de recherche plein texte.
 
     Formater
     ├── Titres
@@ -952,6 +967,7 @@ L'emplacement dépend de votre système d'exploitation :
 | Annuler | `Ctrl+Z` |
 | Rétablir | `Ctrl+Y` |
 | Rechercher | `Ctrl+F` |
+| Rechercher dans le journal | `Ctrl+R` |
 | Mettre en gras | `Ctrl+B` |
 | Afficher/Masquer les détails (Panneau Notes) | `Ctrl+M` |
 | Insérer une image | `Ctrl+I` |
@@ -1122,7 +1138,7 @@ Voici une liste des principales bibliothèques Python qui animent le projet Blue
 ---
 
 
-*Ce manuel a été rédigé pour la version V5.0.3 de BlueNotebook.*
+*Ce manuel a été rédigé pour la version V5.1.0 de BlueNotebook.*
 
 Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le [site du développeur](https://github.com/lephotographelibre/BlueNotebook/issues).
 

@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="BlueNotebook Icon" class="header-icon">
-            Online Help - BlueNotebook V5.0.3</h1>
+            Online Help - BlueNotebook V5.1.0</h1>
     </header>
 
 <div class="main-container">
@@ -926,6 +926,18 @@
                 <li>The title of the results panel: <strong>"✔ @@TODO Task List"</strong> or <strong>"🔍 Search Results"</strong>.</li>
             </ul>
         </p>
+
+        <h3>Full-Text Search in the Journal</h3>
+        <p>To find a word or phrase anywhere in the journal, not just a tag, use the field with the magnifying glass in the center of the toolbar. Type your text and press <strong>Enter</strong>: the search window opens with the results.</p>
+        <ul>
+            <li><strong>Notes (<code>.md</code>, <code>.markdown</code>, <code>.txt</code>):</strong> their content is searched.</li>
+            <li><strong>PDF, EPUB and HTML documents:</strong> only the file name is searched.</li>
+            <li><strong>Search options:</strong> choose <strong>Ignore case</strong> (default) or <strong>Exact</strong> to match upper and lower case, then run the search again.</li>
+            <li><strong>Preview:</strong> select a row to display the note. The first match is highlighted in green, the following ones in red.</li>
+            <li><strong>Opening a result:</strong> double-click a row. A note opens in the editor, at the first match; a PDF or EPUB opens in the reader; an HTML file opens in a separate window.</li>
+            <li><strong>Listing everything:</strong> in the search window, run a search with an empty field or <code>*</code>.</li>
+        </ul>
+        <p>The window closes when you open a document, but the results are kept: press <code>Ctrl+R</code> at any time to recall it. Only saved text is searched: save your note before searching for it.</p>
     </section> 
 
     <section id="menus">
@@ -959,7 +971,8 @@ Edit
 ├── Undo (Ctrl+Z): Undoes the last action.
 ├── Redo (Ctrl+Y): Redoes the last undone action.
 ├── ---
-└── Search (Ctrl+F): Searches for text in the editor.
+├── Search (Ctrl+F): Searches for text in the editor.
+└── Search the journal... (Ctrl+R): Shows the full-text search window.
 
 Format
 ├── Headings
@@ -1258,6 +1271,7 @@ Help
                 <tr><td>Undo</td><td><code>Ctrl+Z</code></td></tr>
                 <tr><td>Redo</td><td><code>Ctrl+Y</code></td></tr>
                 <tr><td>Search</td><td><code>Ctrl+F</code></td></tr>
+                <tr><td>Search the journal</td><td><code>Ctrl+R</code></td></tr>
                 <tr><td>Bold</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Show/Hide details (Notes Panel)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insert image</td><td><code>Ctrl+I</code></td></tr>
@@ -1495,7 +1509,7 @@ Help
 
     <footer>
         <hr>
-        <p><em>This manual was written for BlueNotebook V5.0.3.</em></p>
+        <p><em>This manual was written for BlueNotebook V5.1.0.</em></p>
 
         <p>If you encounter errors or malfunctions, you can notify them on the <a href="https://github.com/lephotographelibre/BlueNotebook/issues">developer's site</a>.</p>
         <p>BlueNotebook is free software distributed under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3</a>.</p>

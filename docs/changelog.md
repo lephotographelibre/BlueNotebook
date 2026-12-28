@@ -1,10 +1,36 @@
-## V5.0.3 Change to AppImage Build
+## V5.1.0  Recherche plein texte dans le journal
 
-Debian 11 (bullseye) : son support long terme a pris fin le 31 août 2026. Les paquets de bullseye-security sont depuis retirés de deb.debian.org, d'où les 404. Une copie se trouve sur archive.debian.org
+- Champ de recherche (avec loupe) au centre de la barre d'outils : Entrée lance la recherche
+- Fenêtre de recherche : critères (Exact / Ignorer la casse), liste des résultats, aperçu avec occurrences surlignées
+- Ctrl+R (menu Edition > Rechercher dans le journal...) : rappelle la fenêtre avec ses derniers résultats, sans relancer la recherche
+- Double-clic sur un résultat : note ouverte dans l'éditeur à la première occurrence ; PDF et EPUB dans le lecteur ; HTML dans une fenêtre séparée
+- Recherche dans le contenu des .md, .markdown et .txt ; sur le nom du fichier seulement pour les .pdf, .epub, .html et .htm
+- Nouveaux fichiers : bluenotebook/core/search_engine.py et bluenotebook/gui/search_windows.py
+- Traductions FR et EN, aide en ligne FR et EN mises à jour
+- Respect des règles de traduction bluenotebook/i18n/000_Règles_de_traduction_Claude.md
 
-donc modification du Dockerfile généré par appimage/build_all_appimage.sh
 
-```txt
+## V5.0.3 Update Build Assets
+
+change to build_asset.sh
+
+deux modifications, sans rien committer. J'ai testé le contrôle seul, sans lancer de build.
+
+1. build_assets.sh vérifie maintenant quatre points avant le build Docker, et s'arrête au premier lancement si l'un d'eux échoue :
+
+- le tag: du manifeste local ;
+- l'existence du tag sur GitHub ;
+- la version de main.py dans ce tag ;
+- la version du metainfo dans ce tag.
+
+
+change to AppImage build:
+
+erreur vient de Debian 11 (bullseye) : son support long terme a pris fin le 31 août 2026. Les paquets de bullseye-security sont depuis retirés de deb.debian.org, d'où les 404. Une copie se trouve sur archive.debian.org. debian ssdnodes
+
+J'ai corrigé les deux fichiers en ajoutant ce bloc avant chacun des deux apt-get (build et runtime) :
+
+```dockerfile
 RUN printf '%s\n' \
     'deb http://archive.debian.org/debian bullseye main' \
     'deb http://archive.debian.org/debian bullseye-updates main' \
@@ -12,6 +38,7 @@ RUN printf '%s\n' \
     > /etc/apt/sources.list && \
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 ```
+## V5.0.2 Minor Doc assitions
 
 ## V5.0.1 IA_Infra & Intégration Music Album Integration
 
