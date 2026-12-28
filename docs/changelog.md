@@ -1,3 +1,12 @@
+## V5.1.1 update build_assets.sh with automatic logging
+
+`build_assets.sh` affiche maintenant toute sa sortie à l'écran et l'enregistre en même temps dans assets/`YYYY_MM_DD_HH_MM_build_assets.log`. Se lance comme avant :
+
+```bash
+cd dev/scripts
+./build_assets.sh 5.1.0
+```
+
 ## V5.1.0  Recherche plein texte dans le journal
 
 - Champ de recherche (avec loupe) au centre de la barre d'outils : Entrée lance la recherche
