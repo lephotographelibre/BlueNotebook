@@ -590,6 +590,20 @@ The search results panel is always visible in the navigation panel, just below t
 - The title of the results panel: **"✔ @@TODO Task List"** or **"🔍 Search Results"**.
 
 
+### Full-Text Search in the Journal
+
+To find a word or phrase anywhere in the journal, not just a tag, use the field with the magnifying glass in the center of the toolbar. Type your text and press **Enter**: the search window opens with the results.
+
+- **Notes (`.md`, `.markdown`, `.txt`):** their content is searched.
+- **PDF, EPUB and HTML documents:** only the file name is searched.
+- **Search options:** choose **Ignore case** (default) or **Exact** to match upper and lower case, then run the search again.
+- **Preview:** select a row to display the note. The first match is highlighted in green, the following ones in red.
+- **Opening a result:** double-click a row. A note opens in the editor, at the first match; a PDF or EPUB opens in the reader; an HTML file opens in a separate window.
+- **Listing everything:** in the search window, run a search with an empty field or `*`.
+
+The window closes when you open a document, but the results are kept: press `Ctrl+R` at any time to recall it. Only saved text is searched: save your note before searching for it.
+
+
 ## 11. Exploring the Menus
 
 Here is a visual guide to all the features accessible from the menu bar.
@@ -621,7 +635,8 @@ Here is a visual guide to all the features accessible from the menu bar.
     ├── Undo (Ctrl+Z): Undoes the last action.
     ├── Redo (Ctrl+Y): Redoes the last undone action.
     ├── ---
-    └── Search (Ctrl+F): Searches for text in the editor.
+    ├── Search (Ctrl+F): Searches for text in the editor.
+    └── Search the journal... (Ctrl+R): Shows the full-text search window.
 
     Format
     ├── Headings
@@ -952,6 +967,7 @@ The location depends on your operating system:
 | Undo | `Ctrl+Z` |
 | Redo | `Ctrl+Y` |
 | Search | `Ctrl+F` |
+| Search the journal | `Ctrl+R` |
 | Bold | `Ctrl+B` |
 | Show/Hide details (Notes Panel) | `Ctrl+M` |
 | Insert image | `Ctrl+I` |
@@ -1122,7 +1138,7 @@ Here is a list of the main Python libraries that power the BlueNotebook project,
 ---
 
 
-*This manual was written for BlueNotebook V5.0.3.*
+*This manual was written for BlueNotebook V5.1.0.*
 
 If you encounter errors or malfunctions, you can notify them on the [developer's site](https://github.com/lephotographelibre/BlueNotebook/issues).
 

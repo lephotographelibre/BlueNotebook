@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="Icône BlueNotebook" class="header-icon">
-            Aide en Ligne - BlueNotebook V5.0.3</h1>
+            Aide en Ligne - BlueNotebook V5.1.0</h1>
     </header>
 
 <div class="main-container">
@@ -928,6 +928,18 @@
                 <li>Le titre du panneau de résultats : <strong>"✔ Liste des Tâches @@TODO"</strong> ou <strong>"🔍 Résultats de la Recherche"</strong>.</li>
             </ul>
         </p>
+
+        <h3>Recherche Plein Texte dans le Journal</h3>
+        <p>Pour retrouver un mot ou une expression dans tout le journal, et pas seulement un tag, utilisez le champ précédé d'une loupe, au centre de la barre d'outils. Saisissez votre texte puis appuyez sur <strong>Entrée</strong> : la fenêtre de recherche s'ouvre avec les résultats.</p>
+        <ul>
+            <li><strong>Notes (<code>.md</code>, <code>.markdown</code>, <code>.txt</code>) :</strong> la recherche porte sur leur contenu.</li>
+            <li><strong>Documents PDF, EPUB et HTML :</strong> la recherche porte uniquement sur le nom du fichier.</li>
+            <li><strong>Paramètres de recherche :</strong> choisissez <strong>Ignorer la casse</strong> (par défaut) ou <strong>Exact</strong> pour respecter les majuscules et minuscules, puis relancez la recherche.</li>
+            <li><strong>Aperçu :</strong> sélectionnez une ligne pour afficher la note. La première occurrence est surlignée en vert, les suivantes en rouge.</li>
+            <li><strong>Ouvrir un résultat :</strong> double-cliquez sur une ligne. Une note s'ouvre dans l'éditeur, à la première occurrence ; un PDF ou un EPUB s'ouvre dans le lecteur ; un fichier HTML s'ouvre dans une fenêtre séparée.</li>
+            <li><strong>Tout lister :</strong> dans la fenêtre de recherche, lancez une recherche avec un champ vide ou <code>*</code>.</li>
+        </ul>
+        <p>La fenêtre se ferme à l'ouverture d'un document, mais les résultats sont conservés : appuyez sur <code>Ctrl+R</code> à tout moment pour la rappeler. Seul le texte enregistré est pris en compte : sauvegardez votre note avant de la rechercher.</p>
     </section> 
 
     <section id="menus">
@@ -961,7 +973,8 @@ Fichier
 ├── Annuler (Ctrl+Z) : Annule la dernière action.
 ├── Rétablir (Ctrl+Y) : Rétablit la dernière action annulée.
 ├── ---
-└── Rechercher (Ctrl+F) : Recherche du texte dans l'éditeur.
+├── Rechercher (Ctrl+F) : Recherche du texte dans l'éditeur.
+└── Rechercher dans le journal... (Ctrl+R) : Affiche la fenêtre de recherche plein texte.
 
 Formater
 ├── Titres
@@ -1260,6 +1273,7 @@ Aide
                 <tr><td>Annuler</td><td><code>Ctrl+Z</code></td></tr>
                 <tr><td>Rétablir</td><td><code>Ctrl+Y</code></td></tr>
                 <tr><td>Rechercher</td><td><code>Ctrl+F</code></td></tr>
+                <tr><td>Rechercher dans le journal</td><td><code>Ctrl+R</code></td></tr>
                 <tr><td>Mettre en gras</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Afficher/Masquer les détails (Panneau Notes)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insérer une image</td><td><code>Ctrl+I</code></td></tr>
@@ -1497,7 +1511,7 @@ Aide
 
     <footer>
         <hr>
-        <p><em>Ce manuel a été rédigé pour la version V5.0.3 de BlueNotebook.</em></p>
+        <p><em>Ce manuel a été rédigé pour la version V5.1.0 de BlueNotebook.</em></p>
 
         <p>Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le <a href="https://github.com/lephotographelibre/BlueNotebook/issues">site du développeur</a>.</p>
         <p>BlueNotebook est un logiciel libre distribué sous les termes de la <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence Publique Générale GNU v3</a>.</p>

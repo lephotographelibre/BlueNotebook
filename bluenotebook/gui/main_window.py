@@ -54,7 +54,7 @@ from PyQt5.QtWidgets import (
     QApplication,
     QToolBar,
 )
-from PyQt5.QtWidgets import QFormLayout, QLineEdit
+from PyQt5.QtWidgets import QFormLayout, QLineEdit, QSizePolicy
 from PyQt5.QtWidgets import QSplitterHandle, QToolButton
 from PyQt5.QtWidgets import (
     QPushButton,
@@ -69,7 +69,7 @@ from PyQt5.QtCore import (
     QEasingCurve,
     pyqtProperty,
 )
-from PyQt5.QtGui import QKeySequence, QIcon, QFont, QPainter
+from PyQt5.QtGui import QKeySequence, QIcon, QFont, QPainter, QPen, QPixmap
 from PyQt5.QtGui import QColor
 
 from .custom_widgets import CenteredStatusBarLabel
@@ -86,6 +86,8 @@ from .date_range_dialog import DateRangeDialog
 from .backup_handler import backup_journal, restore_journal
 from .preferences_dialog import PreferencesDialog
 from .on_line_help import OnlineHelpWindow
+from .search_windows import SearchWindow
+from . import internal_links_handler
 from core.journal_backup_worker import JournalBackupWorker
 from core.journal_restore_worker import JournalRestoreWorker
 from core.quote_fetcher import QuoteFetcher
@@ -103,6 +105,7 @@ from integrations.gpx_trace_generator import (
     create_gpx_trace_map,
     get_gpx_data,
 )
+from core.search_engine import SearchEngine, find_matches
 from integrations.pdf_exporter import (
     create_pdf_export_worker,
     export_journal_to_pdf,
@@ -379,6 +382,21 @@ class SwitchButton(QPushButton):
         text_rect = self.rect()
         text_rect.setLeft(30)
         painter.drawText(text_rect, Qt.AlignLeft | Qt.AlignVCenter, self.text())
+
+
+class SearchField(QLineEdit):
+    """Champ de recherche large, qui rétrécit si la barre d'outils manque de place."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFont(QApplication.font())
+        self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Fixed)
+        self.setMinimumWidth(self.fontMetrics().averageCharWidth() * 12)
+
+    def sizeHint(self):
+        size = super().sizeHint()
+        size.setWidth(self.fontMetrics().averageCharWidth() * 40)
+        return size
 
 
 class GpsInputDialog(QDialog):
@@ -757,6 +775,7 @@ class MainWindow(QMainWindow):
 
         self.daily_quote = None
         self.last_document_reader = None
+        self.search_window = None  # créée à la première recherche
         self.daily_author = None
         self.tag_index_count = -1  # Only tag count remains
 
@@ -954,6 +973,7 @@ class MainWindow(QMainWindow):
         edit_menu.addAction(self.redo_action)
         edit_menu.addSeparator()
         edit_menu.addAction(self.find_action)
+        edit_menu.addAction(self.search_journal_action)
 
         # Les actions de basculement des panneaux sont conservées pour les raccourcis clavier
         self.addAction(self.toggle_navigation_action)
@@ -1109,6 +1129,14 @@ class MainWindow(QMainWindow):
             shortcut=QKeySequence.Find,
             triggered=self.editor.show_find_dialog,
         )
+        self.search_journal_action = QAction(
+            self.tr("Rechercher dans le journal..."),
+            self,
+            shortcut="Ctrl+R",
+            triggered=self.recall_search_window,
+        )
+        # Actif aussi depuis les fenêtres secondaires (aide, visualiseur...)
+        self.search_journal_action.setShortcutContext(Qt.ApplicationShortcut)
         self.toggle_navigation_action = QAction(
             self.tr("Basculer Navigation Journal"),
             self,
@@ -1451,10 +1479,10 @@ class MainWindow(QMainWindow):
         self.reader_button.toggled.connect(self.toggle_reader_from_button)
         self.panels_toolbar.addWidget(self.reader_button)
 
-        # Ajouter un spacer pour pousser le bouton "Note du Jour" vers la droite
-        spacer = QWidget()
-        spacer.setSizePolicy(QWidget().sizePolicy().Expanding, QWidget().sizePolicy().Preferred)
-        self.panels_toolbar.addWidget(spacer)
+        # Champ de recherche, centré entre les boutons de panneaux et "Aujourd'hui"
+        self._add_toolbar_spacer()
+        self._setup_search_field()
+        self._add_toolbar_spacer()
 
         # Bouton "Note du Jour" à l'extrême droite
         self.note_du_jour_button = QPushButton("📅 " + self.tr("Aujourd'hui"))
@@ -1469,6 +1497,46 @@ class MainWindow(QMainWindow):
         self.panels_toolbar.addWidget(self.demain_button)
 
         # Note: Les états initiaux seront définis dans apply_settings() après le chargement des préférences
+
+    def _add_toolbar_spacer(self):
+        """Ajoute un espace extensible à la barre d'outils des panneaux."""
+        spacer = QWidget()
+        spacer.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        self.panels_toolbar.addWidget(spacer)
+
+    def _setup_search_field(self):
+        """Ajoute le champ de recherche précédé d'une loupe de même hauteur."""
+        self.search_field = SearchField()
+        self.search_field.setClearButtonEnabled(True)
+        self.search_field.setPlaceholderText(self.tr("Rechercher dans le journal"))
+        self.search_field.setToolTip(
+            self.tr("Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre")
+        )
+        self.search_field.returnPressed.connect(self.on_search_field_validated)
+
+        search_icon = QLabel()
+        search_icon.setPixmap(
+            self._create_search_pixmap(self.search_field.sizeHint().height())
+        )
+        self.panels_toolbar.addWidget(search_icon)
+        self.panels_toolbar.addWidget(self.search_field)
+
+    def _create_search_pixmap(self, size):
+        """Dessine une loupe de `size` pixels de côté."""
+        ratio = self.devicePixelRatioF()
+        pixmap = QPixmap(round(size * ratio), round(size * ratio))
+        pixmap.setDevicePixelRatio(ratio)
+        pixmap.fill(Qt.transparent)
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.scale(size / 24, size / 24)  # dessin sur une grille de 24 x 24
+        pen = QPen(self.palette().windowText().color(), 2.5)
+        pen.setCapStyle(Qt.RoundCap)
+        painter.setPen(pen)
+        painter.drawEllipse(3, 3, 13, 13)
+        painter.drawLine(15, 15, 21, 21)
+        painter.end()
+        return pixmap
 
     def _sync_panel_controls(self):
         """Synchronise l'état des boutons et des menus avec la visibilité des panneaux."""
@@ -4147,6 +4215,80 @@ class MainWindow(QMainWindow):
                 self.tr("Fichier non trouvé"),
                 self.tr("Le fichier '{0}' n'existe plus.").format(filename),
             )
+
+    def _get_search_window(self):
+        """Renvoie la fenêtre de recherche, créée au besoin (None sans journal)."""
+        if not self.journal_directory:
+            QMessageBox.warning(
+                self,
+                self.tr("Recherche"),
+                self.tr("Aucun journal n'est ouvert."),
+            )
+            return None
+        if self.search_window is None:
+            engine = SearchEngine(self.journal_directory)
+            self.search_window = SearchWindow(engine, self)
+            self.search_window.file_open_requested.connect(self.open_search_result)
+        return self.search_window
+
+    def on_search_field_validated(self):
+        """Lance la recherche saisie dans la barre d'outils."""
+        query = self.search_field.text()
+        if not query.strip():
+            self.recall_search_window()
+            return
+        search_window = self._get_search_window()
+        if search_window:
+            search_window.search(query)
+
+    def recall_search_window(self):
+        """Affiche la fenêtre de recherche avec ses derniers résultats (Ctrl+R)."""
+        search_window = self._get_search_window()
+        if search_window:
+            search_window.recall()
+
+    def reset_search_window(self):
+        """Oublie la recherche en cours, par exemple au changement de journal."""
+        self.search_field.clear()
+        if self.search_window is not None:
+            self.search_window.close()
+            self.search_window.deleteLater()
+            self.search_window = None
+
+    def open_search_result(self, file_path: str):
+        """Ouvre un résultat de recherche dans l'éditeur ou la visionneuse adaptée."""
+        path = Path(file_path)
+        if not path.exists():
+            QMessageBox.warning(
+                self,
+                self.tr("Fichier non trouvé"),
+                self.tr("Le fichier '{0}' n'existe plus.").format(path.name),
+            )
+            return
+
+        doc_type = internal_links_handler.get_document_type(path)
+        if doc_type == "html":
+            internal_links_handler.open_in_viewer_window(self, path, doc_type)
+        elif path.suffix.lower() in (".pdf", ".epub"):
+            self.open_file_from_notes(file_path, "reader")
+        else:
+            self.open_file_from_notes(file_path, "editor")
+            # Pas de déplacement si l'utilisateur a annulé l'ouverture
+            if self.current_file == file_path:
+                self._go_to_first_match(self.search_window.criteria)
+
+    def _go_to_first_match(self, criteria):
+        """Place le curseur de l'éditeur sur la première occurrence recherchée."""
+        text = self.editor.text_edit.toPlainText()
+        matches = find_matches(text, criteria)
+        if not matches:
+            return
+        start = matches[0][0]
+        self.go_to_line(text.count("\n", 0, start) + 1)
+        # Qt compte en unités UTF-16 : un emoji vaut 2 positions, pas 1
+        cursor = self.editor.text_edit.textCursor()
+        cursor.setPosition(len(text[:start].encode("utf-16-le")) // 2)
+        self.editor.text_edit.setTextCursor(cursor)
 
     def open_file_from_notes(self, file_path: str, open_with: str):
         """Ouvre un fichier sélectionné depuis le panneau de notes."""

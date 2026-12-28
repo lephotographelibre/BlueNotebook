@@ -1,3 +1,15 @@
+## V5.1.0  Recherche plein texte dans le journal
+
+- Champ de recherche (avec loupe) au centre de la barre d'outils : Entrée lance la recherche
+- Fenêtre de recherche : critères (Exact / Ignorer la casse), liste des résultats, aperçu avec occurrences surlignées
+- Ctrl+R (menu Edition > Rechercher dans le journal...) : rappelle la fenêtre avec ses derniers résultats, sans relancer la recherche
+- Double-clic sur un résultat : note ouverte dans l'éditeur à la première occurrence ; PDF et EPUB dans le lecteur ; HTML dans une fenêtre séparée
+- Recherche dans le contenu des .md, .markdown et .txt ; sur le nom du fichier seulement pour les .pdf, .epub, .html et .htm
+- Nouveaux fichiers : bluenotebook/core/search_engine.py et bluenotebook/gui/search_windows.py
+- Traductions FR et EN, aide en ligne FR et EN mises à jour
+- Respect des règles de traduction bluenotebook/i18n/000_Règles_de_traduction_Claude.md
+
+
 ## V5.0.3 Update Build Assets
 
 change to build_asset.sh

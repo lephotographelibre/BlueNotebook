@@ -257,6 +257,7 @@ def switch_to_journal(main_window, journal_path):
 
     # 5. Vider les résultats de recherche de l'ancien journal
     main_window.navigation_panel.search_results_panel.update_results([], "")
+    main_window.reset_search_window()
 
     # 6. Lancer l'indexation pour le nouveau journal
     main_window.start_initial_indexing()
