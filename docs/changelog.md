@@ -6,7 +6,36 @@
 cd dev/scripts
 ./build_assets.sh 5.1.0
 ```
+Add :
 
+- Script pour lister les instances de la VM blueNotebook sur Packages github : /dev/scripts/ghcr_tags.sh
+- Script pour listes les images VM docker sur dockerHub: /dev/scripts/dockerhub_tags.sh
+Le script est créé dans dev/scripts/dockerhub_tags.sh et il fonctionne : il affiche bien vos 15 tags. Il ne demande que curl et jq, sans authentification.
+
+
+ - zsynch Fix Issue #222
+
+ rétablissement  la génération du `.zsync`, ajouté la prise en charge d'AppImageUpdate et corrigé un problème d'icône qui aurait bloqué le prochain build.
+
+**[build_all_appimage.sh](appimage/build_all_appimage.sh)**
+- Le paquet `zsync` est de nouveau installé dans l'image Docker.
+- Le fichier `BlueNotebook-<version>-x86_64.AppImage.zsync` est créé à la fin, après l'ajout de l'icône. Si sa création échoue, le script s'arrête.
+- L'option `-u` d'`appimagetool` intègre à l'AppImage l'adresse où AppImageUpdate trouvera les mises à jour.
+- Le `.zsync` apparaît dans les listes de fichiers affichées en fin de build et par `cleanup.sh`.
+
+**[build_assets.sh](dev/scripts/build_assets.sh)**
+- Le `.zsync` est déplacé vers `assets/`, d'où il est envoyé sur GitHub avec les autres fichiers.
+- Le script s'arrête si le build AppImage échoue, donc avant l'envoi des assets sur la release GitHub. Les images Docker, elles, sont déjà publiées à ce stade.
+- L'icône est copiée (`cp`) au lieu d'être déplacée (`mv`).
+
+**`appimage/bluenotebook_256-x256_fond_blanc.png`**
+- L'icône, supprimée par le commit `0493d68`, est restaurée depuis l'historique git.
+
+**État actuel**
+- `zsyncmake` et l'option `-u` ont été testés séparément sur de petits fichiers. Le build complet n'a pas été relancé.
+- Rien n'est committé. L'icône n'est pas encore suivie par git, il faut donc l'ajouter avec `git add`.
+- La release 5.1.0 n'a toujours pas de `.zsync`.
+ 
 ## V5.1.0  Recherche plein texte dans le journal
 
 - Champ de recherche (avec loupe) au centre de la barre d'outils : Entrée lance la recherche

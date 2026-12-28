@@ -26,7 +26,15 @@ chmod +x BlueNotebook-5.1.0-x86_64.AppImage
 # Run
 ./BlueNotebook-5.1.0-x86_64.AppImage
 ```
-Manual update from the previous version using zsync or AppImageUpdate with BlueNotebook-5.1.0-x86_64.AppImage.zsync
+### Update an existing AppImage
+
+[AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) downloads only the parts that changed since your version:
+
+```bash
+AppImageUpdate BlueNotebook-<your version>-x86_64.AppImage
+```
+
+If AppImageUpdate reports that your AppImage has no update information, your version is too old for this: download the new AppImage from this page.
 
 
 ## A Flatpak bundle is available as a local .flatpak file

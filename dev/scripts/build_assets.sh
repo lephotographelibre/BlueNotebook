@@ -215,7 +215,10 @@ echo "--- Flatpak Build Complete ---"
 cd ..
 cd appimage
 echo "--- Starting AppImage Build ---"
-./build_all_appimage.sh $VERSION
+if ! ./build_all_appimage.sh $VERSION; then
+    echo "❌ AppImage build failed! Build aborted."
+    exit 1
+fi
 ls -al
 
 echo "--- Starting AppImage Validation ---"
@@ -228,8 +231,10 @@ echo "--- AppImage Validation Complete ---"
 echo ""
 
 mv -v BlueNotebook-$VERSION-x86_64.AppImage ../assets/BlueNotebook-$VERSION-x86_64.AppImage
+mv -v BlueNotebook-$VERSION-x86_64.AppImage.zsync ../assets/BlueNotebook-$VERSION-x86_64.AppImage.zsync
 mv -v *.desktop ../assets/
-mv -v bluenotebook_256-x256_fond_blanc.png ../assets/
+# cp et non mv : cette icône est versionnée et requise au prochain build
+cp -v bluenotebook_256-x256_fond_blanc.png ../assets/
 mv -v install_BlueNotebook-$VERSION.sh ../assets/install_BlueNotebook-$VERSION-AppImage.sh
 mv -v uninstall_BlueNotebook-$VERSION.sh ../assets/uninstall_BlueNotebook-$VERSION-AppImage.sh
 ./cleanup.sh

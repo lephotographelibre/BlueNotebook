@@ -50,6 +50,11 @@ DOCKERFILE_VERSION="${WORK_DIR}/Dockerfile"
 ICON_SOURCE="${SCRIPT_DIR}/bluenotebook_256-x256_fond_blanc.png"
 DOCKER_IMAGE="bluenotebook-appimage:${VERSION}"
 APPIMAGE_NAME="BlueNotebook-${VERSION}-x86_64.AppImage"
+ZSYNC_NAME="${APPIMAGE_NAME}.zsync"
+APPIMAGE_URL="https://github.com/lephotographelibre/BlueNotebook/releases/download/${GIT_TAG}/${APPIMAGE_NAME}"
+# Informations embarquées dans l'AppImage, lues par AppImageUpdate pour trouver
+# le .zsync de la dernière release GitHub (le * remplace le numéro de version)
+UPDATE_INFO="gh-releases-zsync|lephotographelibre|BlueNotebook|latest|BlueNotebook-*-x86_64.AppImage.zsync"
 DESKTOP_FILE="BlueNotebook-${VERSION}.desktop"
 
 # =============================================================================
@@ -186,8 +191,9 @@ RUN printf '%s\n' \
     > /etc/apt/sources.list && \
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 
-# Installation des bibliothèques runtime uniquement
+# Installation des bibliothèques runtime et de zsync (génération du .zsync)
 RUN apt-get update && apt-get install -y \
+    zsync \
     libcairo2 \
     libpango-1.0-0 \
     libgdk-pixbuf-2.0-0 \
@@ -526,7 +532,7 @@ fi
 
 # Génération de l'AppImage
 echo -e "${BLUE}Génération de l'AppImage...${NC}"
-ARCH=x86_64 "$APPIMAGETOOL" "$APPDIR" "$APPIMAGE_NAME"
+ARCH=x86_64 "$APPIMAGETOOL" -u "$UPDATE_INFO" "$APPDIR" "$APPIMAGE_NAME"
 
 # Embarquer l'icône dans l'AppImage pour qu'elle soit visible dans le gestionnaire de fichiers
 echo -e "${BLUE}Embarquement de l'icône dans l'AppImage...${NC}"
@@ -560,6 +566,30 @@ fi
 
 # Nettoyage temporaire
 rm -rf "$TEMP_EXTRACT"
+echo ""
+
+# =============================================================================
+# Génération du fichier .zsync pour les mises à jour delta
+# =============================================================================
+# À faire après l'ajout de l'icône : le .zsync contient les sommes de contrôle
+# de l'AppImage définitive, toute modification ultérieure le rendrait invalide.
+
+echo -e "${YELLOW}Génération du fichier .zsync pour les mises à jour delta...${NC}"
+echo -e "${BLUE}URL de téléchargement: ${APPIMAGE_URL}${NC}"
+
+# zsyncmake est installé dans l'image Docker
+if ! docker run --rm \
+    --user "$(id -u):$(id -g)" \
+    --security-opt label=disable \
+    -v "$SCRIPT_DIR:/output" \
+    -w /output \
+    "$DOCKER_IMAGE" \
+    zsyncmake -u "$APPIMAGE_URL" -o "$ZSYNC_NAME" "$APPIMAGE_NAME" \
+    || [ ! -s "$SCRIPT_DIR/$ZSYNC_NAME" ]; then
+    echo -e "${RED}Erreur: échec de la génération du fichier .zsync${NC}"
+    exit 1
+fi
+echo -e "${GREEN}✓ Fichier .zsync créé: $SCRIPT_DIR/$ZSYNC_NAME${NC}"
 echo ""
 
 # =============================================================================
@@ -778,6 +808,7 @@ echo -e "\${GREEN}════════════════════�
 echo ""
 echo -e "\${YELLOW}Fichiers conservés:\${NC}"
 echo "  • ${APPIMAGE_NAME}"
+echo "  • ${ZSYNC_NAME}"
 echo "  • ${DESKTOP_FILE}"
 echo "  • $(basename "$ICON_SOURCE")"
 echo "  • install_BlueNotebook-${VERSION}.sh"
@@ -802,6 +833,7 @@ echo -e "${CYAN}═════════════════════�
 echo ""
 echo -e "${YELLOW}Fichiers générés:${NC}"
 echo "  ✓ $APPIMAGE_NAME ($APPIMAGE_SIZE)"
+echo "  ✓ $ZSYNC_NAME"
 echo "  ✓ $DESKTOP_FILE"
 echo "  ✓ $(basename "$ICON_SOURCE")"
 echo "  ✓ install_BlueNotebook-${VERSION}.sh"
