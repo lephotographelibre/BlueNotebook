@@ -35,13 +35,13 @@ Switched to a new branch "vX.Y.Z_feature"
 do work
 ....
 $ git status
-$ git add --all
+$ git add --all --verbose  
 $ git commit -a -m "vX.Y.Z zerzerzerze"
 
 do work
 ....
 $ git status
-$ git add --all
+$ git add --all --verbose  
 $ git commit -a -m "vX.Y.Z zerzerzerze"
 ```
 

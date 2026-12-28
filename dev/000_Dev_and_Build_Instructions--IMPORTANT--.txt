@@ -42,9 +42,13 @@ cd dev/scripts
 
 Final assets Directory:         github/Bluenotebook/assets (docker image, Apptimage, Flatpak binary)
 
-Release asset Template          github/Bluenotebook/assets/release_asset_template.md (mis a jour par scripts/update_version.sh, à lancer à la main AVANT de créer le tag et de lancer scripts/build_assets.sh)
-++ A concerver dans ce répertoire ++
+Release asset Template          github/Bluenotebook/dev/scripts/release_asset_template.md (mis a jour par scripts/update_version.sh, à lancer à la main AVANT de créer le tag et de lancer scripts/build_assets.sh)
+mis a jour lors de update_versions.sh et copié dans le repertoire assets lors de l'execution de build_assets.sh
+. une fois les fichiers envoyés, le modèle est ajouté automatiquement à la description de la release GitHub. 
 
+ucd dev/scripts
+./update_release_notes.sh 5.1.1 --dry-run   # affiche le résultat sans rien publier
+./update_release_notes.sh 5.1.1             # met à jour la release
 
 -- Image dockersBluenotebook sur Github et dockerhub -------------------------------
 

@@ -315,7 +315,9 @@ Le nouveau système de build automatisé simplifie considérablement la créatio
 ```
 appimage/
 ├── build_all_appimage.sh                   # Script principal
-├── Dockerfile.template                      # Template Docker générique
+└── Dockerfile.template                      # Template Docker générique
+
+dev/scripts/
 └── bluenotebook_256-x256_fond_blanc.png    # Icône 256x256
 ```
 
@@ -954,7 +956,9 @@ Le nouveau système de build automatisé (janvier 2025) simplifie radicalement l
 ```
 appimage/
 ├── build_all_appimage.sh              # Script principal (1 commande = tout)
-├── Dockerfile.template                 # Template Docker générique
+└── Dockerfile.template                 # Template Docker générique
+
+dev/scripts/
 └── bluenotebook_256-x256_fond_blanc.png  # Icône 256x256
 ```
 
@@ -1081,7 +1085,7 @@ export QTWEBENGINEPROCESS_PATH="$HERE/usr/local/lib/python3.11/site-packages/PyQ
 command -v docker
 
 # Icône présente ?
-[ -f bluenotebook_256-x256_fond_blanc.png ]
+[ -f ../dev/scripts/bluenotebook_256-x256_fond_blanc.png ]
 
 # Template présent ?
 [ -f Dockerfile.template ]

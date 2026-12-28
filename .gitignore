@@ -236,3 +236,6 @@ var/
 
 # Les dossiers packaging n'ont pas besoin d'être dans l'image finale
  
+
+# Fichiers générés par dev/scripts/build_assets.sh
+/assets/

@@ -35,6 +35,24 @@ Le script est créé dans dev/scripts/dockerhub_tags.sh et il fonctionne : il af
 - `zsyncmake` et l'option `-u` ont été testés séparément sur de petits fichiers. Le build complet n'a pas été relancé.
 - Rien n'est committé. L'icône n'est pas encore suivie par git, il faut donc l'ajouter avec `git add`.
 - La release 5.1.0 n'a toujours pas de `.zsync`.
+
+-- Meilleure gestion de release_asset_template.md et bluenotebook_256-x256_fond_blanc.png
+ dans dev/scripts --> update --> copiés dans assets lors du buils
+
+-- Update release_notes sur github à partir de release_asset_template.md à la fin du build
+
+./update_release_notes.sh <version> [--dry-run]
+#   --dry-run : affiche la description obtenue sans rien modifier sur GitHub
+
+à la fin du build, une fois les fichiers envoyés, le modèle est ajouté automatiquement à la description de la release GitHub.
+
+C'est un nouveau script, update_release_notes.sh, que build_assets.sh lance en dernier. Je l'ai testé sur un faux serveur GitHub local, y compris avec la description de votre release 5.1.0. Je n'ai rien modifié sur GitHub, donc la première vraie écriture aura lieu à votre prochaine release.
+
+Fonctionnement
+
+Votre texte est conservé : le modèle est ajouté à la suite de ce que vous avez déjà écrit (« What's Changed », etc.).
+Pas de doublon : si vous relancez le script, il remplace la partie ajoutée, repérée par deux commentaires invisibles. S'il reconnaît un modèle collé à la main, comme dans la 5.1.0, il ne touche à rien.
+Contrôle de version : il refuse de publier si le modèle ne correspond pas à la version de la release.
  
 ## V5.1.0  Recherche plein texte dans le journal
 

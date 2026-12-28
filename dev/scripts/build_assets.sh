@@ -20,6 +20,8 @@ if [ -z "$BUILD_ASSETS_LOG" ]; then
         echo "❌ Commande 'script' introuvable (paquet util-linux-script sous Fedora)"
         exit 1
     fi
+    # assets/ ne contient que des fichiers générés : il peut être vidé ou supprimé
+    mkdir -p "$(dirname "$0")/../../assets"
     LOG_FILE="$(cd "$(dirname "$0")/../.." && pwd)/assets/$(date +%Y_%m_%d_%H_%M)_build_assets.log"
     echo "📝 Log : $LOG_FILE"
     BUILD_ASSETS_LOG="$LOG_FILE" script --quiet --flush --return \
@@ -233,8 +235,8 @@ echo ""
 mv -v BlueNotebook-$VERSION-x86_64.AppImage ../assets/BlueNotebook-$VERSION-x86_64.AppImage
 mv -v BlueNotebook-$VERSION-x86_64.AppImage.zsync ../assets/BlueNotebook-$VERSION-x86_64.AppImage.zsync
 mv -v *.desktop ../assets/
-# cp et non mv : cette icône est versionnée et requise au prochain build
-cp -v bluenotebook_256-x256_fond_blanc.png ../assets/
+# Copie temporaire créée par build_all_appimage.sh (original dans dev/scripts)
+mv -v bluenotebook_256-x256_fond_blanc.png ../assets/
 mv -v install_BlueNotebook-$VERSION.sh ../assets/install_BlueNotebook-$VERSION-AppImage.sh
 mv -v uninstall_BlueNotebook-$VERSION.sh ../assets/uninstall_BlueNotebook-$VERSION-AppImage.sh
 ./cleanup.sh
@@ -248,9 +250,21 @@ echo "--- All asset builds finished ---"
 
 echo "--- Assets List ---"
 cd ..
+# Modèle de page de release (original dans dev/scripts, non envoyé sur GitHub)
+cp -v dev/scripts/release_asset_template.md assets/
 ls -al assets
 
 echo ""
 echo "--- Starting Upload to GitHub Release ---"
-./dev/scripts/upload_asset.sh $VERSION
+if ! ./dev/scripts/upload_asset.sh $VERSION; then
+    echo "❌ Upload failed! Release description not updated."
+    exit 1
+fi
 echo "--- Upload Complete ---"
+
+echo ""
+echo "--- Updating GitHub Release description ---"
+if ! ./dev/scripts/update_release_notes.sh $VERSION; then
+    echo "❌ Release description not updated. Retry with: ./update_release_notes.sh $VERSION"
+    exit 1
+fi

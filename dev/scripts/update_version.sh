@@ -57,7 +57,7 @@ HTML_DIR="$PROJECT_ROOT/bluenotebook/resources/html"
 MAIN_PY="$PROJECT_ROOT/bluenotebook/main.py"
 FLATPAK_YAML="$PROJECT_ROOT/flatpak/io.github.lephotographelibre.BlueNotebook.yaml"
 FLATPAK_METAINFO="$PROJECT_ROOT/flatpak/io.github.lephotographelibre.BlueNotebook.metainfo.xml"
-RELEASE_ASSET_TEMPLATE="$PROJECT_ROOT/assets/release_asset_template.md"
+RELEASE_ASSET_TEMPLATE="$SCRIPT_DIR/release_asset_template.md"
 WINDOWS_INSTALLER_IFP="$PROJECT_ROOT/windows_installer/BlueNotebook.ifp"
 
 # Counter for changes
