@@ -11,6 +11,25 @@ fi
 
 VERSION=$1
 
+# --- Journalisation : affichage à l'écran ET dans assets/YYYY_MM_DD_HH_MM_build_assets.log ---
+# Le script se relance lui-même sous "script" (util-linux) plutôt que via "| tee" :
+# sans vrai terminal, flatpak répond "non" d'office à ses questions et docker
+# n'affiche plus sa progression.
+if [ -z "$BUILD_ASSETS_LOG" ]; then
+    if ! command -v script > /dev/null; then
+        echo "❌ Commande 'script' introuvable (paquet util-linux-script sous Fedora)"
+        exit 1
+    fi
+    LOG_FILE="$(cd "$(dirname "$0")/../.." && pwd)/assets/$(date +%Y_%m_%d_%H_%M)_build_assets.log"
+    echo "📝 Log : $LOG_FILE"
+    BUILD_ASSETS_LOG="$LOG_FILE" script --quiet --flush --return \
+        --command "$(printf '%q ' bash "$0" "$@")" "$LOG_FILE"
+    status=$?
+    echo "📝 Log : $LOG_FILE"
+    exit $status
+fi
+unset BUILD_ASSETS_LOG
+
 # cd Bluenotebook
 cd ../..
 

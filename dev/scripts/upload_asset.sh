@@ -83,7 +83,7 @@ if [ ! -d "assets" ]; then
 fi
 
 # Count total assets to upload
-TOTAL_FILES=$(find assets -type f ! -name "release_asset_template.md" | wc -l)
+TOTAL_FILES=$(find assets -type f ! -name "release_asset_template.md" ! -name "*.log" | wc -l)
 
 if [ "$TOTAL_FILES" -eq 0 ]; then
   echo -e "${YELLOW}Warning: No assets found to upload${NC}"
@@ -98,8 +98,8 @@ UPLOADED=0
 FAILED=0
 
 for ASSET_PATH in assets/*; do
-  # Skip if not a file or if it's the template
-  if [ ! -f "$ASSET_PATH" ] || [[ "$ASSET_PATH" == *"release_asset_template.md" ]]; then
+  # Skip if not a file, if it's the template or a build log
+  if [ ! -f "$ASSET_PATH" ] || [[ "$ASSET_PATH" == *"release_asset_template.md" ]] || [[ "$ASSET_PATH" == *.log ]]; then
     continue
   fi
 
