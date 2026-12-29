@@ -69,9 +69,46 @@ TAG             TAILLE   BUILD                PLATEFORME     DIGEST
 5.0.1           695 Mo   2026-12-26 11:03:51  linux/amd64    sha256:11058838435e
 4.2.12          590 Mo   2026-02-21 14:40:22  linux/amd64    sh
 
+ou
+
+$ curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
+  "https://api.github.com/users/lephotographelibre/packages/container/bluenotebook/versions?per_page=100" \
+  | jq -r '.[] | "\(.id)  \(.created_at)  \(.metadata.container.tags | join(","))"'
+
+1864566408  2026-12-29T08:51:33Z  5.1.1
+1864566367  2026-12-29T08:51:32Z  
+1864566358  2026-12-29T08:51:32Z  
+1859722766  2026-12-28T15:02:34Z  5.1.0
+1859722715  2026-12-28T15:02:34Z  
+1859722713  2026-12-28T15:02:34Z  
+1853299322  2026-12-27T14:12:26Z  5.0.3
+1853299289  2026-12-27T14:12:26Z  
+1853299284  2026-12-27T14:12:26Z  
+1848504341  2026-12-26T14:14:03Z  5.0.2
+1848504293  2026-12-26T14:14:02Z  
+1848504286  2026-12-26T14:14:02Z  
+1848279745  2026-12-26T13:12:46Z  5.0.1
+1848279709  2026-12-26T13:12:45Z  
+1847627567  2026-12-26T10:14:36Z  
+1847627538  2026-12-26T10:14:36Z  
+1847627537  2026-12-26T10:14:35Z  
+698463428  2026-02-21T13:41:26Z  4.2.12
+698463417  2026-02-21T13:41:25Z  
+698463416  2026-02-21T13:41:25Z  
+
+++++ Pour suprimer des tag release sur gut hub
+
+https://github.com/lephotographelibre/BlueNotebook/pkgs/container/bluenotebook/versions
+
+Delete version.
+Tapez le texte demandé pour confirmer, puis validez avec le bouton rouge.
+Supprimer ses deux morceaux sans tag (facultatif)
+
+Ils ne servent plus à rien, mais ne gênent pas non plus. Dans l'onglet Untagged de la même page, le site affiche le début de leur empreinte.  
 
 
-2 - dockerHub
+
+2 - dockerHub +++++++++++++++
 
 https://hub.docker.com/
 

@@ -95,75 +95,111 @@ def _get_video_details(url: str, video_id: str) -> dict | str:
 
 
 def _get_playlist_details(url: str, playlist_id: str) -> dict | str:
-    """Récupère les détails pour une playlist."""
-    try:
-        response = requests.get(url, timeout=10)
-        response.raise_for_status()
+    """
+    Récupère les détails pour une playlist.
 
-        match = re.search(r"var ytInitialData = ({.*?});", response.text)
-        if not match:
+    Le titre et la vignette viennent du service oEmbed de YouTube. La page de la
+    playlist, dont la structure change souvent, ne fournit que des compléments.
+    """
+    error = None
+    oembed = {}
+    try:
+        oembed = _fetch_playlist_oembed(playlist_id)
+    except (requests.RequestException, ValueError) as e:
+        error = e
+        print(f"⚠️ [YouTube] oEmbed unavailable for playlist {playlist_id}: {e}")
+
+    page = {}
+    try:
+        page = _fetch_playlist_page_info(url)
+    except (requests.RequestException, ValueError) as e:
+        error = error or e
+        print(f"⚠️ [YouTube] Playlist page unreadable for {playlist_id}: {e}")
+
+    title = oembed.get("title") or page.get("title")
+    if not title:
+        if error is None:
             return YoutubeVideoContext.tr(
                 "Impossible de trouver les données initiales de la playlist."
             )
-
-        data = json.loads(match.group(1))
-
-        header = data.get("header", {}).get("playlistHeaderRenderer", {})
-
-        title = header.get("title", {}).get(
-            "simpleText", YoutubeVideoContext.tr("Playlist YouTube")
-        )
-
-        owner_text_runs = header.get("ownerText", {}).get("runs")
-        if owner_text_runs:
-            owner_text = owner_text_runs[0].get(
-                "text", YoutubeVideoContext.tr("Inconnu")
-            )
-        else:
-            owner_text = header.get("subtitle", {}).get(
-                "simpleText", YoutubeVideoContext.tr("Inconnu")
-            )
-
-        track_count = "N/A"
-
-        thumbnail_url = ""
-        try:
-            first_video_renderer = data["contents"]["twoColumnBrowseResultsRenderer"][
-                "tabs"
-            ][0]["tabRenderer"]["content"]["sectionListRenderer"]["contents"][0][
-                "itemSectionRenderer"
-            ][
-                "contents"
-            ][
-                0
-            ][
-                "playlistVideoListRenderer"
-            ][
-                "contents"
-            ][
-                0
-            ][
-                "playlistVideoRenderer"
-            ]
-            thumbnails = first_video_renderer.get("thumbnail", {}).get("thumbnails", [])
-            if thumbnails:
-                thumbnail_url = thumbnails[-1].get("url")
-        except (KeyError, IndexError):
-            pass
-
-        return {
-            "type": "playlist",
-            "playlist_id": playlist_id,
-            "title": title,
-            "author": owner_text,
-            "track_count": track_count,
-            "thumbnail_url": thumbnail_url,
-            "url": url,
-        }
-    except requests.RequestException as e:
         return YoutubeVideoContext.tr(
             "Impossible de vérifier la playlist : {error}"
-        ).format(error=e)
+        ).format(error=error)
+
+    thumbnail_url = oembed.get("thumbnail_url") or ""
+    if not thumbnail_url:
+        print(f"⚠️ [YouTube] No thumbnail found for playlist {playlist_id}")
+
+    return {
+        "type": "playlist",
+        "playlist_id": playlist_id,
+        "title": title,
+        "author": oembed.get("author_name") or page.get("author") or "",
+        "track_count": page.get("track_count") or "",
+        "thumbnail_url": thumbnail_url,
+        "url": url,
+    }
+
+
+def _fetch_playlist_oembed(playlist_id: str) -> dict:
+    """Interroge le service oEmbed. Lève RequestException ou ValueError en cas d'échec."""
+    response = requests.get(
+        "https://www.youtube.com/oembed",
+        params={
+            "url": f"https://www.youtube.com/playlist?list={playlist_id}",
+            "format": "json",
+        },
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def _fetch_playlist_page_info(url: str) -> dict:
+    """
+    Lit le titre, l'auteur et le nombre de vidéos dans la page de la playlist.
+
+    Une information absente vaut None. Lève RequestException ou ValueError si la
+    page est inaccessible ou ne contient pas les données attendues.
+    """
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+
+    match = re.search(r"var ytInitialData = (?={)", response.text)
+    if not match:
+        raise ValueError("ytInitialData not found")
+    data, _ = json.JSONDecoder().raw_decode(response.text, match.end())
+
+    header = ("header", "playlistHeaderRenderer")
+    return {
+        "title": _read_text(data, "microformat", "microformatDataRenderer", "title"),
+        "author": _read_text(data, *header, "ownerText")
+        or _read_text(data, *header, "subtitle"),
+        "track_count": _read_text(
+            data,
+            "sidebar",
+            "playlistSidebarRenderer",
+            "items",
+            0,
+            "playlistSidebarPrimaryInfoRenderer",
+            "stats",
+            0,
+        ),
+    }
+
+
+def _read_text(data, *path) -> str | None:
+    """Renvoie le texte situé à `path` dans les données YouTube, ou None s'il est absent."""
+    try:
+        for key in path:
+            data = data[key]
+        if isinstance(data, str):
+            return data
+        if "simpleText" in data:
+            return data["simpleText"]
+        return "".join(run["text"] for run in data["runs"])
+    except (KeyError, IndexError, TypeError):
+        return None
 
 
 def generate_youtube_markdown_block(details: dict) -> str:
@@ -178,12 +214,13 @@ def generate_youtube_markdown_block(details: dict) -> str:
             f"https://img.youtube.com/vi/{details['video_id']}/hqdefault.jpg"
         )
     elif details["type"] == "playlist":
+        known_details = [details["author"], details["track_count"]]
+        label = " - ".join(text for text in known_details if text)
         tags = YoutubeVideoContext.tr(
-            "@@Youtube Playlist {title} [{author} - {count}]({url})"
+            "@@Youtube Playlist {title} [{label}]({url})"
         ).format(
             title=details["title"],
-            author=details["author"],
-            count=details["track_count"],
+            label=label or YoutubeVideoContext.tr("Voir sur YouTube"),
             url=details["url"],
         )
         thumbnail_url = details["thumbnail_url"]
@@ -191,11 +228,13 @@ def generate_youtube_markdown_block(details: dict) -> str:
         return ""
 
     alt_text = details["title"]
+    # Sans vignette, un simple lien évite une image vide
+    link_content = f"![{alt_text}]({thumbnail_url})" if thumbnail_url else alt_text
 
     markdown_block = f"""
 {tags}
 
-[![{alt_text}]({thumbnail_url})]({details['url']})
+[{link_content}]({details['url']})
 """
     return markdown_block.strip()
 

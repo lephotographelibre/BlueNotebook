@@ -1,5 +1,6 @@
-## V5.1.2 corrections
+## V5.1.2 fix .desktop
 
+### fix .desktop
 Problème 1 : Le lanceur du menu ne suit pas la mise à jour -> fichier .desktop
 
 Le .desktop de la release ne contient plus aucun chemin de votre machine. C'est le script d'installation qui écrit le bon chemin, celui de l'utilisateur.

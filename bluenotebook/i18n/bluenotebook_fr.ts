@@ -3197,27 +3197,27 @@ Les extensions autorisées sont : {allowed_ext}</translation>
 <context>
     <name>NewFileDialog</name>
     <message>
-        <location filename="../gui/new_note_dialog.py" line="41"/>
+        <location filename="../gui/main_window.py" line="233"/>
         <source>Créer un nouveau document</source>
         <translation>Créer un nouveau document</translation>
     </message>
     <message>
-        <location filename="../gui/new_note_dialog.py" line="46"/>
+        <location filename="../gui/main_window.py" line="238"/>
         <source>Créer un fichier vierge</source>
         <translation>Créer un fichier vierge</translation>
     </message>
     <message>
-        <location filename="../gui/new_note_dialog.py" line="47"/>
+        <location filename="../gui/main_window.py" line="239"/>
         <source>Utiliser un modèle :</source>
         <translation>Utiliser un modèle :</translation>
     </message>
     <message>
-        <location filename="../gui/new_note_dialog.py" line="57"/>
+        <location filename="../gui/main_window.py" line="249"/>
         <source>Valider</source>
         <translation>Valider</translation>
     </message>
     <message>
-        <location filename="../gui/new_note_dialog.py" line="58"/>
+        <location filename="../gui/main_window.py" line="250"/>
         <source>Annuler</source>
         <translation>Annuler</translation>
     </message>
@@ -5102,27 +5102,27 @@ Double-cliquez sur la ligne pour ouvrir le document.</translation>
         <translation>Impossible de vérifier la vidéo : {error}</translation>
     </message>
     <message>
-        <location filename="../integrations/youtube_video.py" line="105"/>
+        <location filename="../integrations/youtube_video.py" line="122"/>
         <source>Impossible de trouver les données initiales de la playlist.</source>
         <translation>Impossible de trouver les données initiales de la playlist.</translation>
     </message>
     <message>
         <location filename="../integrations/youtube_video.py" line="113"/>
         <source>Playlist YouTube</source>
-        <translation>Playlist YouTube</translation>
+        <translation type="obsolete">Playlist YouTube</translation>
     </message>
     <message>
         <location filename="../integrations/youtube_video.py" line="123"/>
         <source>Inconnu</source>
-        <translation>Inconnu</translation>
+        <translation type="obsolete">Inconnu</translation>
     </message>
     <message>
-        <location filename="../integrations/youtube_video.py" line="164"/>
+        <location filename="../integrations/youtube_video.py" line="125"/>
         <source>Impossible de vérifier la playlist : {error}</source>
         <translation>Impossible de vérifier la playlist : {error}</translation>
     </message>
     <message>
-        <location filename="../integrations/youtube_video.py" line="174"/>
+        <location filename="../integrations/youtube_video.py" line="210"/>
         <source>@@Youtube {title} [Voir sur YouTube : {url}]({url})</source>
         <translation>@@Youtube {title} [Voir sur YouTube : {url}]({url})</translation>
     </message>
@@ -5132,14 +5132,24 @@ Double-cliquez sur la ligne pour ouvrir le document.</translation>
         <translation type="obsolete">@@Musique @@Youtube @@Playlist {title} [{author} - {count}]({url})</translation>
     </message>
     <message>
-        <location filename="../integrations/youtube_video.py" line="335"/>
+        <location filename="../integrations/youtube_video.py" line="374"/>
         <source>Erreur lors de la récupération de la transcription : {error}</source>
         <translation>Erreur lors de la récupération de la transcription : {error}</translation>
     </message>
     <message>
         <location filename="../integrations/youtube_video.py" line="181"/>
         <source>@@Youtube Playlist {title} [{author} - {count}]({url})</source>
-        <translation>@@Youtube Playlist {title} [{author} - {count}]({url})</translation>
+        <translation type="obsolete">@@Youtube Playlist {title} [{author} - {count}]({url})</translation>
+    </message>
+    <message>
+        <location filename="../integrations/youtube_video.py" line="219"/>
+        <source>@@Youtube Playlist {title} [{label}]({url})</source>
+        <translation>@@Youtube Playlist {title} [{label}]({url})</translation>
+    </message>
+    <message>
+        <location filename="../integrations/youtube_video.py" line="221"/>
+        <source>Voir sur YouTube</source>
+        <translation>Voir sur YouTube</translation>
     </message>
 </context>
 <context>
