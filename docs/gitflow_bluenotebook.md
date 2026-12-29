@@ -76,26 +76,7 @@ $ git commit -a -m "VX.Y.Z Update version number"
 $ git push origin develop
 ```
 
-Once the PR is merged, the tag pushed and the GitHub release created, build the assets. `build_assets.sh` stops before building if the version numbers do not match the tag:
-
-```bash
-$ cd dev/scripts
-$ ./build_assets.sh X.Y.Z
-```
-
-## Finishing a release branch (merge develop --> Main using PR)
-
-```bash
-$ git checkout main
-Switched to branch 'main'
-$ git push / pull
-Everything up-to-date
-$ git merge --no-ff develop
-Updating ea1b82a..05e9557
-(Summary of changes)
-$ 
-Merge made by the 'ort' strategy.
-(Summary of changes)
+ 
 ```
 ##  ------ Push to main should be done using a pull request PR -----------------------
 ```bash
@@ -125,6 +106,15 @@ $ git push origin v1.0.0   -- verify on github and create new release if appropr
 ++++++++ IMPORTANT ++++++
 ./dev/script/synchro_git.sh  #synchro main & develop branches
 ```
+
+
+Once the PR is merged, the tag pushed and the GitHub release created, build the assets. `build_assets.sh` stops before building if the version numbers do not match the tag:
+
+```bash
+$ cd dev/scripts
+$ ./build_assets.sh X.Y.Z
+```
+
 ## Creating the hotfix branch
 
 Hotfix branches are created from the main branch.

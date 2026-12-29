@@ -71,7 +71,7 @@ TAG             TAILLE   BUILD                PLATEFORME     DIGEST
 
 
 
-2 - Docker YYYY_MM_DD_HH_MM_build_assets
+2 - dockerHub
 
 https://hub.docker.com/
 
@@ -148,3 +148,49 @@ latest          695 Mo   2026-12-28 15:02:18  linux/amd64    sha256:c09721e350b7
 4.2.1           761 Mo   2026-01-12 07:40:41  linux/amd64    sha256:02a772731d64
 4.1.4           819 Mo   2025-12-29 15:43:01  linux/amd64    sha256:2ba22c282003
 jm@skillsoft:~/github/BlueNotebook$ 
+
+Supprimer une version (un tag) sur dockerhub +++++++++++++
+
+Par le site
+1. Connectez-vous sur https://hub.docker.com et ouvrez Repositories puis bluenotebook.
+2. Dans l'onglet Tags, cochez les versions à supprimer.
+3. Choisissez Delete (éventuellement dans le menu Actions) et confirmez.
+
+--- Appimage management   +++++
+
+Comment utiliser le fichier BlueNotebook-5.1.1-x86_64.AppImage.zsync généré ??
+
+
+
+ous n'avez pas à ouvrir ce fichier vous-même : c'est AppImageUpdate qui le lit. 
+Il contient les sommes de contrôle de l'AppImage 5.1.1, qui permettent de ne télécharger que les parties modifiées. 
+Votre seul rôle est de le laisser dans la release GitHub, à côté de l'AppImage, sans le renommer.
+
+Pour vos utilisateurs
+
+Télécharger appimageupdatetool (ligne de commande) ou AppImageUpdate (graphique) sur la page des releases, puis le rendre exécutable avec chmod +x.
+Le lancer sur l'AppImage installée :
+
+./appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
+L'outil trouve la dernière release, lit son .zsync et reconstruit la nouvelle AppImage à côté de l'ancienne, qui est conservée.
+
+-->  Le .zsync de la 5.1.1 ne servira donc presque pas : c'est celui de la version suivante qui mettra à jour les utilisateurs de la 5.1.1.
+
+Ce que vous pouvez vérifier dès maintenant
+
+
+# Doit afficher gh-releases-zsync|lephotographelibre|BlueNotebook|latest|...
+./BlueNotebook-5.1.1-x86_64.AppImage --appimage-updateinformation   ---> OK
+
+# Cherche une mise à jour sans rien télécharger : ne doit rien trouver de plus récent
+./appimageupdatetool-x86_64.AppImage -j BlueNotebook-5.1.1-x86_64.AppImage; echo $?
+La seconde commande doit afficher 0 (à jour) ; 1 signifie qu'une mise à jour existe. Il faut que la 5.1.1 soit publiée et marquée « latest » sur GitHub. Je n'ai pas testé cet outil avec votre release.
+
+jm@skillsoft:~/AppImages$ ./appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
+Checking for updates...
+Fetching latest release information from GitHub API
+Fetching latest release information from GitHub API
+zsync2: Using CA bundle found on system: /etc/ssl/cert.pem
+... done!
+Update not required, exiting.
+jm@skillsoft:~/AppImages$ 

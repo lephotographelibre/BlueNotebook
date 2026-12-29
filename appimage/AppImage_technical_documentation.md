@@ -629,8 +629,7 @@ chmod +x BlueNotebook-4.2.3-x86_64.AppImage
 
 1. **Le fichier .desktop est généré automatiquement** par le script de build :
    - Nom : `BlueNotebook-4.2.3.desktop`
-   - Chemin absolu vers l'AppImage pré-configuré
-   - Icône intégrée
+   - C'est un modèle : le script d'installation y remplace `Exec` et `Icon`
    - Catégorie : Bureautique (Office)
 
 2. **Installation manuelle** :
@@ -638,8 +637,13 @@ chmod +x BlueNotebook-4.2.3-x86_64.AppImage
 # Rendre l'AppImage exécutable
 chmod +x BlueNotebook-4.2.3-x86_64.AppImage
 
-# Copier le fichier .desktop
-cp BlueNotebook-4.2.3.desktop ~/.local/share/applications/
+# Copier le fichier .desktop en y mettant le chemin réel de l'AppImage
+sed "s|^Exec=.*|Exec=\"$PWD/BlueNotebook-4.2.3-x86_64.AppImage\" %F|" \
+    BlueNotebook-4.2.3.desktop > ~/.local/share/applications/BlueNotebook.desktop
+
+# Copier l'icône
+mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+cp bluenotebook_256-x256_fond_blanc.png ~/.local/share/icons/hicolor/256x256/apps/bluenotebook.png
 
 # Mettre à jour la base de données
 update-desktop-database ~/.local/share/applications/
@@ -651,7 +655,7 @@ gtk-update-icon-cache ~/.local/share/icons/hicolor/
 3. **Désinstallation manuelle** :
 ```bash
 # Supprimer le lanceur
-rm ~/.local/share/applications/BlueNotebook-4.2.3.desktop
+rm ~/.local/share/applications/BlueNotebook.desktop
 
 # Supprimer l'icône (si copiée)
 rm ~/.local/share/icons/hicolor/256x256/apps/bluenotebook.png
@@ -672,8 +676,8 @@ Type=Application
 Name=BlueNotebook
 GenericName=Journal personnel
 Comment=Journal personnel et organisateur de notes
-Exec=/chemin/absolu/vers/BlueNotebook-4.2.3-x86_64.AppImage %F
-Icon=/chemin/absolu/vers/BlueNotebook-4.2.3-x86_64.AppImage
+Exec=BlueNotebook-4.2.3-x86_64.AppImage %F
+Icon=bluenotebook
 Terminal=false
 Categories=Office;Calendar;Diary;
 MimeType=text/plain;
@@ -683,8 +687,8 @@ StartupWMClass=bluenotebook
 ```
 
 **Paramètres expliqués** :
-- `Exec` : Chemin absolu vers l'AppImage (généré automatiquement)
-- `Icon` : Utilise l'icône intégrée dans l'AppImage
+- `Exec` : Remplacé à l'installation par le chemin de `~/.local/share/bluenotebook/bluenotebook-launcher.sh`, qui ouvre la version la plus récente du dossier
+- `Icon` : Nom de l'icône copiée dans `~/.local/share/icons/` à l'installation
 - `Categories` : Place l'application dans le menu Bureautique
 - `%F` : Permet d'ouvrir des fichiers par double-clic
 - `StartupWMClass` : Améliore l'identification de la fenêtre
@@ -697,7 +701,8 @@ Le script de build génère également deux scripts helper :
 - Vérifie la présence de l'AppImage et du .desktop
 - Rend l'AppImage exécutable
 - Copie l'icône dans `~/.local/share/icons/`
-- Installe le lanceur dans `~/.local/share/applications/`
+- Crée `~/.local/share/bluenotebook/bluenotebook-launcher.sh`, qui ouvre la version la plus récente présente dans le dossier de l'AppImage
+- Installe le lanceur `BlueNotebook.desktop` dans `~/.local/share/applications/` et supprime ceux des anciennes versions
 - Met à jour les bases de données système
 
 **uninstall-bluenotebook.sh** :
@@ -730,7 +735,8 @@ gtk-update-icon-cache ~/.local/share/icons/hicolor/
 
 #### Notes importantes
 
-- Le fichier `.desktop` utilise des **chemins absolus** générés automatiquement
+- Le script d'installation écrit les **chemins absolus** de la machine de l'utilisateur
+- Après une mise à jour avec AppImageUpdate, le menu ouvre la nouvelle version sans réinstallation
 - Si vous déplacez l'AppImage, réinstallez avec `./install-bluenotebook.sh`
 - Vos données dans `~/.bluenotebook` sont **toujours conservées** lors de la désinstallation
 - L'AppImage elle-même n'est **jamais supprimée** automatiquement
@@ -1157,15 +1163,15 @@ ARCH=x86_64 appimagetool --no-appstream \
 ```bash
 cat > BlueNotebook-4.2.3.desktop << EOF
 [Desktop Entry]
-Exec=/chemin/absolu/BlueNotebook-4.2.3-x86_64.AppImage %F
-Icon=/chemin/absolu/BlueNotebook-4.2.3-x86_64.AppImage
+Exec=BlueNotebook-4.2.3-x86_64.AppImage %F
+Icon=bluenotebook
 EOF
 ```
 
 **10. Génération scripts install/uninstall**
 ```bash
 # install_BlueNotebook-4.2.3.sh
-# - Copie .desktop dans ~/.local/share/applications/
+# - Crée le script de démarrage et installe BlueNotebook.desktop dans ~/.local/share/applications/
 # - Copie icône dans ~/.local/share/icons/
 # - update-desktop-database
 

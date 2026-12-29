@@ -1,3 +1,13 @@
+## V5.1.2 corrections
+
+Problème 1 : Le lanceur du menu ne suit pas la mise à jour -> fichier .desktop
+
+Le .desktop de la release ne contient plus aucun chemin de votre machine. C'est le script d'installation qui écrit le bon chemin, celui de l'utilisateur.
+
+Problème 2 : le menu bloqué sur l'ancienne version
+
+L'installation crée un petit script de démarrage, ~/.local/share/bluenotebook/bluenotebook-launcher.sh. Le menu l'appelle, et il ouvre la version la plus récente présente dans le dossier de l'AppImage. Après une mise à jour avec AppImageUpdate, il n'y a donc rien à réinstaller.
+
 ## V5.1.1 update build_assets.sh with automatic logging
 
 `build_assets.sh` affiche maintenant toute sa sortie à l'écran et l'enregistre en même temps dans assets/`YYYY_MM_DD_HH_MM_build_assets.log`. Se lance comme avant :
