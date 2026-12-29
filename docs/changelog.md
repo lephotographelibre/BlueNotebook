@@ -1,3 +1,59 @@
+## V5.1.1 update build_assets.sh with automatic logging
+
+`build_assets.sh` affiche maintenant toute sa sortie à l'écran et l'enregistre en même temps dans assets/`YYYY_MM_DD_HH_MM_build_assets.log`. Se lance comme avant :
+
+```bash
+cd dev/scripts
+./build_assets.sh 5.1.0
+```
+Add :
+
+- Script pour lister les instances de la VM blueNotebook sur Packages github : /dev/scripts/ghcr_tags.sh
+- Script pour listes les images VM docker sur dockerHub: /dev/scripts/dockerhub_tags.sh
+Le script est créé dans dev/scripts/dockerhub_tags.sh et il fonctionne : il affiche bien vos 15 tags. Il ne demande que curl et jq, sans authentification.
+
+
+ - zsynch Fix Issue #222
+
+ rétablissement  la génération du `.zsync`, ajouté la prise en charge d'AppImageUpdate et corrigé un problème d'icône qui aurait bloqué le prochain build.
+
+**[build_all_appimage.sh](appimage/build_all_appimage.sh)**
+- Le paquet `zsync` est de nouveau installé dans l'image Docker.
+- Le fichier `BlueNotebook-<version>-x86_64.AppImage.zsync` est créé à la fin, après l'ajout de l'icône. Si sa création échoue, le script s'arrête.
+- L'option `-u` d'`appimagetool` intègre à l'AppImage l'adresse où AppImageUpdate trouvera les mises à jour.
+- Le `.zsync` apparaît dans les listes de fichiers affichées en fin de build et par `cleanup.sh`.
+
+**[build_assets.sh](dev/scripts/build_assets.sh)**
+- Le `.zsync` est déplacé vers `assets/`, d'où il est envoyé sur GitHub avec les autres fichiers.
+- Le script s'arrête si le build AppImage échoue, donc avant l'envoi des assets sur la release GitHub. Les images Docker, elles, sont déjà publiées à ce stade.
+- L'icône est copiée (`cp`) au lieu d'être déplacée (`mv`).
+
+**`appimage/bluenotebook_256-x256_fond_blanc.png`**
+- L'icône, supprimée par le commit `0493d68`, est restaurée depuis l'historique git.
+
+**État actuel**
+- `zsyncmake` et l'option `-u` ont été testés séparément sur de petits fichiers. Le build complet n'a pas été relancé.
+- Rien n'est committé. L'icône n'est pas encore suivie par git, il faut donc l'ajouter avec `git add`.
+- La release 5.1.0 n'a toujours pas de `.zsync`.
+
+-- Meilleure gestion de release_asset_template.md et bluenotebook_256-x256_fond_blanc.png
+ dans dev/scripts --> update --> copiés dans assets lors du buils
+
+-- Update release_notes sur github à partir de release_asset_template.md à la fin du build
+
+./update_release_notes.sh <version> [--dry-run]
+#   --dry-run : affiche la description obtenue sans rien modifier sur GitHub
+
+à la fin du build, une fois les fichiers envoyés, le modèle est ajouté automatiquement à la description de la release GitHub.
+
+C'est un nouveau script, update_release_notes.sh, que build_assets.sh lance en dernier. Je l'ai testé sur un faux serveur GitHub local, y compris avec la description de votre release 5.1.0. Je n'ai rien modifié sur GitHub, donc la première vraie écriture aura lieu à votre prochaine release.
+
+Fonctionnement
+
+Votre texte est conservé : le modèle est ajouté à la suite de ce que vous avez déjà écrit (« What's Changed », etc.).
+Pas de doublon : si vous relancez le script, il remplace la partie ajoutée, repérée par deux commentaires invisibles. S'il reconnaît un modèle collé à la main, comme dans la 5.1.0, il ne touche à rien.
+Contrôle de version : il refuse de publier si le modèle ne correspond pas à la version de la release.
+ 
 ## V5.1.0  Recherche plein texte dans le journal
 
 - Champ de recherche (avec loupe) au centre de la barre d'outils : Entrée lance la recherche

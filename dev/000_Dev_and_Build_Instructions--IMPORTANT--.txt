@@ -8,8 +8,12 @@ ghp_XXXXXXX_FAKE
 (use jmdig* account)
 docker login
 
-!! Important avant de buildre --> CHANGER LES VERSIONS
+!! Important avant de builder --> CHANGER LES VERSIONS
 Update Version script            github/Bluenotebook/assets/update_version.sh
+
+$ cd dev/scripts
+$ ./update_version.sh 5.0.2 5.0.3
+
 
 
 ---
@@ -28,7 +32,119 @@ Il pose une question à chaque remplacement : répondez y, car Entrée seule veu
 
 ----- Build Assets --------
 
-Build Scripts:                        github/Bluenotebook/dev/scripts/build_assets.sh
-Final assets Directory:         github/Bluenotebook/assets (docker image, Apptimage, Flatpak binary)
-Release asset Template          github/Bluenotebook/assets/release_asset_template.md (mis a jour par scripts/update_version.sh, à lancer à la main AVANT de créer le tag et de lancer scripts/build_assets.sh)
+Build Scripts:                  github/Bluenotebook/dev/scripts/build_assets.sh
 
+build_assets.sh affiche maintenant toute sa sortie à l'écran et l'enregistre en même temps dans assets/YYYY_MM_DD_HH_MM_build_assets.log. Tu le lances comme avant :
+(faire le ménage de temps en temps dans assets pour supprimer les logs)
+
+cd dev/scripts
+./build_assets.sh 5.1.0
+
+Final assets Directory:         github/Bluenotebook/assets (docker image, Apptimage, Flatpak binary)
+
+Release asset Template          github/Bluenotebook/dev/scripts/release_asset_template.md (mis a jour par scripts/update_version.sh, à lancer à la main AVANT de créer le tag et de lancer scripts/build_assets.sh)
+mis a jour lors de update_versions.sh et copié dans le repertoire assets lors de l'execution de build_assets.sh
+. une fois les fichiers envoyés, le modèle est ajouté automatiquement à la description de la release GitHub. 
+
+ucd dev/scripts
+./update_release_notes.sh 5.1.1 --dry-run   # affiche le résultat sans rien publier
+./update_release_notes.sh 5.1.1             # met à jour la release
+
+-- Image dockersBluenotebook sur Github et dockerhub -------------------------------
+
+1 - Images docker repo Bluenotebook
+inventory your BlueNotebook Docker images on Docker Hub and GitHub. 
+Both lists are done, and the GitHub listing script is tested and saved in dev/scripts/ghcr_tags.sh. 
+
+- Script pour lister les instances de la VM blueNotebook sur Packages github : /dev/scripts/ghcr_tags.sh
+
+Pour le lancer depuis la racine du dépôt :
+
+$ ./dev/scripts/ghcr_tags.sh
+ghcr.io/lephotographelibre/bluenotebook
+TAG             TAILLE   BUILD                PLATEFORME     DIGEST
+5.1.0           695 Mo   2026-12-28 16:01:27  linux/amd64    sha256:c09721e350b7
+5.0.3           695 Mo   2026-12-27 15:11:18  linux/amd64    sha256:8d9077484cd0
+5.0.2           695 Mo   2026-12-26 15:12:56  linux/amd64    sha256:a9a961b31501
+5.0.1           695 Mo   2026-12-26 11:03:51  linux/amd64    sha256:11058838435e
+4.2.12          590 Mo   2026-02-21 14:40:22  linux/amd64    sh
+
+
+
+2 - Docker YYYY_MM_DD_HH_MM_build_assets
+
+https://hub.docker.com/
+
+Dépôts publics (sans authentification)
+
+DH_USER="VOTRE_USER"
+curl -s "https://hub.docker.com/v2/repositories/$DH_USER/?page_size=100" | jq -r '.results[].name'
+
+exemple: liste des images de jmdigne
+
+$ DH_USER="jmdigne"
+curl -s "https://hub.docker.com/v2/repositories/$DH_USER/?page_size=100" | jq -r '.results[].name'
+java-8
+docker-sleepingmain
+dockercloud-hello-world
+jet-docker
+jmnginx-hello
+nginx-backend
+haproxy
+bluenotebook
+jm@skillsoft:/var/home/jm$
+
+Tags d'une image
+
+curl -s "https://hub.docker.com/v2/repositories/$DH_USER/NOM_IMAGE/tags?page_size=100" \
+  | jq -r '.results[] | "\(.name)\t\(.last_updated)"'
+
+
+exemple: Tags d'une image bluenotebook
+
+$ DH_USER="jmdigne"         
+curl -s "https://hub.docker.com/v2/repositories/$DH_USER/bluenotebook/tags?page_size=100" \
+  | jq -r '.results[] | "\(.name)\t\(.last_updated)"'
+latest  2026-12-28T15:02:18.766642Z
+5.1.0   2026-12-28T15:02:16.185943Z
+5.0.3   2026-12-27T14:12:07.85472Z
+5.0.2   2026-12-26T14:13:45.063264Z
+5.0.1   2026-12-26T13:12:38.689915Z
+4.2.10  2026-02-07T07:52:58.702068Z
+4.2.8   2026-01-29T15:53:39.634574Z
+4.2.7   2026-01-26T08:13:48.015531Z
+4.2.6   2026-01-25T10:35:30.118347Z
+4.2.5   2026-01-23T14:35:59.384356Z
+4.2.4   2026-01-22T15:32:08.283938Z
+4.2.3   2026-01-19T07:52:11.439637Z
+4.2.2   2026-01-16T09:11:14.443573Z
+4.2.1   2026-01-12T07:40:41.526225Z
+4.1.4   2025-12-29T15:43:01.114288Z
+$ 
+
+- Script pour listes les images VM docker sur dockerHub: /dev/scripts/dockerhub_tags.sh
+Le script est créé dans dev/scripts/dockerhub_tags.sh et il fonctionne : il affiche bien vos 15 tags. Il ne demande que curl et jq, sans authentification.
+
+./dev/scripts/dockerhub_tags.sh                      # jmdigne/bluenotebook par défaut
+./dev/scripts/dockerhub_tags.sh proprietaire/image   # une autre image publique
+./dev/scripts/dockerhub_tags.sh bluenotebook               # une image officielle non jmdigne
+
+$ ./dev/scripts/dockerhub_tags.sh 
+docker.io/jmdigne/bluenotebook
+TAG             TAILLE   PUBLICATION (UTC)    PLATEFORME     DIGEST
+latest          695 Mo   2026-12-28 15:02:18  linux/amd64    sha256:c09721e350b7
+5.1.0           695 Mo   2026-12-28 15:02:16  linux/amd64    sha256:c09721e350b7
+5.0.3           695 Mo   2026-12-27 14:12:07  linux/amd64    sha256:8d9077484cd0
+5.0.2           695 Mo   2026-12-26 14:13:45  linux/amd64    sha256:a9a961b31501
+5.0.1           695 Mo   2026-12-26 13:12:38  linux/amd64    sha256:11058838435e
+4.2.10          589 Mo   2026-02-07 07:52:58  linux/amd64    sha256:a6923abbc7b9
+4.2.8           589 Mo   2026-01-29 15:53:39  linux/amd64    sha256:a538de39f9fe
+4.2.7           589 Mo   2026-01-26 08:13:48  linux/amd64    sha256:387858f55726
+4.2.6           589 Mo   2026-01-25 10:35:30  linux/amd64    sha256:9970efd1e998
+4.2.5           587 Mo   2026-01-23 14:35:59  linux/amd64    sha256:59bd94bf197a
+4.2.4           586 Mo   2026-01-22 15:32:08  linux/amd64    sha256:5a5602c8d0e7
+4.2.3           586 Mo   2026-01-19 07:52:11  linux/amd64    sha256:b4b337431535
+4.2.2           586 Mo   2026-01-16 09:11:14  linux/amd64    sha256:e268962eaefe
+4.2.1           761 Mo   2026-01-12 07:40:41  linux/amd64    sha256:02a772731d64
+4.1.4           819 Mo   2025-12-29 15:43:01  linux/amd64    sha256:2ba22c282003
+jm@skillsoft:~/github/BlueNotebook$ 

@@ -230,7 +230,7 @@ def main():
     args = parser.parse_args()
 
     try:
-        version = "5.1.0"
+        version = "5.1.1"
         app.setApplicationName("BlueNotebook")
         app.setApplicationVersion(version)
         app.setOrganizationName("BlueNotebook")
