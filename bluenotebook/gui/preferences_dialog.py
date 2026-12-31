@@ -126,12 +126,12 @@ class PreferencesDialog(QDialog):
 
         # --- Langue de l'application ---
         self.lang_combo = QComboBox()
-        self.lang_combo.addItems([self.tr("Français"), self.tr("English")])
+        self.lang_combo.addItem(self.tr("Français"), "fr_FR")
+        self.lang_combo.addItem(self.tr("English"), "en_US")
+        self.lang_combo.addItem("Español", "es_ES")
         current_lang = self.settings_manager.get("app.language", "fr_FR")
-        if current_lang == "en_US":
-            self.lang_combo.setCurrentIndex(1)
-        else:
-            self.lang_combo.setCurrentIndex(0)
+        # Français par défaut si la langue enregistrée n'est pas dans la liste
+        self.lang_combo.setCurrentIndex(max(0, self.lang_combo.findData(current_lang)))
         self.lang_combo.setToolTip(
             self.tr("Définit la langue de l'interface. Un redémarrage est nécessaire.")
         )
@@ -1394,9 +1394,7 @@ class PreferencesDialog(QDialog):
         """Sauvegarde les paramètres lorsque l'utilisateur clique sur 'Valider'."""
         # --- Onglet Général ---
         # Sauvegarde de la langue
-        lang_map = {self.tr("Français"): "fr_FR", self.tr("English"): "en_US"}
-        selected_lang = self.lang_combo.currentText()
-        self.settings_manager.set("app.language", lang_map.get(selected_lang, "fr_FR"))
+        self.settings_manager.set("app.language", self.lang_combo.currentData())
 
         # ... (sauvegarde des autres paramètres)
         # V3.3.8 - Sauvegarde de la police de l'application

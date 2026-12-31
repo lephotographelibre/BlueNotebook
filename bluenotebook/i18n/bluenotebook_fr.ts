@@ -613,73 +613,73 @@ pip install EbookLib Pillow</translation>
         <translation type="obsolete">English</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="114"/>
+        <location filename="../gui/first_start.py" line="115"/>
         <source>Répertoire du Journal :</source>
         <translation>Répertoire du Journal :</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="140"/>
+        <location filename="../gui/first_start.py" line="141"/>
         <source>Choisir...</source>
         <translation>Choisir...</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="136"/>
+        <location filename="../gui/first_start.py" line="137"/>
         <source>Répertoire de Sauvegarde :</source>
         <translation>Répertoire de Sauvegarde :</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="165"/>
+        <location filename="../gui/first_start.py" line="166"/>
         <source>Terminé</source>
         <translation>Terminé</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="178"/>
+        <location filename="../gui/first_start.py" line="179"/>
         <source>Choisir l&apos;emplacement du journal</source>
         <translation>Choisir l'emplacement du journal</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="188"/>
+        <location filename="../gui/first_start.py" line="189"/>
         <source>Choisir l&apos;emplacement des sauvegardes</source>
         <translation>Choisir l'emplacement des sauvegardes</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="202"/>
+        <location filename="../gui/first_start.py" line="203"/>
         <source>Le répertoire « {dirname} » existe déjà et n'est pas vide.
 Voulez-vous quand même l'utiliser comme journal ?</source>
         <translation>Le répertoire « {dirname} » existe déjà et n'est pas vide.
 Voulez-vous quand même l'utiliser comme journal ?</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="207"/>
+        <location filename="../gui/first_start.py" line="208"/>
         <source>Répertoire existant</source>
         <translation>Répertoire existant</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="223"/>
+        <location filename="../gui/first_start.py" line="224"/>
         <source>Impossible de créer le répertoire du journal :
 {e}</source>
         <translation>Impossible de créer le répertoire du journal :
 {e}</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="234"/>
+        <location filename="../gui/first_start.py" line="235"/>
         <source>Erreur</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="232"/>
+        <location filename="../gui/first_start.py" line="233"/>
         <source>Impossible de créer le répertoire de sauvegarde :
 {e}</source>
         <translation>Impossible de créer le répertoire de sauvegarde :
 {e}</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="269"/>
+        <location filename="../gui/first_start.py" line="270"/>
         <source>Configuration terminée</source>
         <translation>Configuration terminée</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="269"/>
+        <location filename="../gui/first_start.py" line="270"/>
         <source>BlueNotebook est prêt. Bon journal !</source>
         <translation>BlueNotebook est prêt. Bon journal !</translation>
     </message>
@@ -689,22 +689,22 @@ Voulez-vous quand même l'utiliser comme journal ?</translation>
         <translation>Anglais</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="125"/>
+        <location filename="../gui/first_start.py" line="126"/>
         <source>Choisir le répertoire où sera créé le dossier du journal qui s'appelera BlueNotebookJournal</source>
         <translation>Choisir le répertoire où sera créé le dossier du journal qui s'appelera BlueNotebookJournal</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="147"/>
+        <location filename="../gui/first_start.py" line="148"/>
         <source>Choisir le répertoire où sera créé le dossier de sauvegarde du journal qui s'appelera BlueNotebookBackup</source>
         <translation>Choisir le répertoire où sera créé le dossier de sauvegarde du journal qui s'appelera BlueNotebookBackup</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="254"/>
+        <location filename="../gui/first_start.py" line="255"/>
         <source>Cette application va être arrêtée pour prendre en compte votre changement de langue.</source>
         <translation>Cette application va être arrêtée pour prendre en compte votre changement de langue.</translation>
     </message>
     <message>
-        <location filename="../gui/first_start.py" line="260"/>
+        <location filename="../gui/first_start.py" line="261"/>
         <source>Veuillez redémarrer cette application.</source>
         <translation>Veuillez redémarrer cette application.</translation>
     </message>
@@ -1516,7 +1516,7 @@ Sauvegarde de sécurité : {backup}</translation>
         <translation>Exporter HTML...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2179"/>
+        <location filename="../gui/main_window.py" line="2182"/>
         <source>Exporter en HTML</source>
         <translation>Exporter en HTML</translation>
     </message>
@@ -1571,7 +1571,7 @@ Sauvegarde de sécurité : {backup}</translation>
         <translation>Quitter l'application</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2463"/>
+        <location filename="../gui/main_window.py" line="2467"/>
         <source>Annuler</source>
         <translation>Annuler</translation>
     </message>
@@ -2006,69 +2006,69 @@ Sauvegarde de sécurité : {backup}</translation>
         <translation>Lecteur</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1856"/>
+        <location filename="../gui/main_window.py" line="1859"/>
         <source>Nouveau fichier</source>
         <translation>Nouveau fichier</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1599"/>
+        <location filename="../gui/main_window.py" line="1602"/>
         <source>Cliquez pour rafraîchir l'index des tags</source>
         <translation>Cliquez pour rafraîchir l'index des tags</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1611"/>
+        <location filename="../gui/main_window.py" line="1614"/>
         <source>Sauvegarde en cours...</source>
         <translation>Sauvegarde en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1618"/>
+        <location filename="../gui/main_window.py" line="1621"/>
         <source>Conversion PDF en cours...</source>
         <translation>Conversion PDF en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1625"/>
+        <location filename="../gui/main_window.py" line="1628"/>
         <source>Récupération de la transcription en cours...</source>
         <translation>Récupération de la transcription en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1632"/>
+        <location filename="../gui/main_window.py" line="1635"/>
         <source>Vérification de l'URL...</source>
         <translation>Vérification de l'URL...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1640"/>
+        <location filename="../gui/main_window.py" line="1643"/>
         <source>Conversion URL en cours...</source>
         <translation>Conversion URL en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1663"/>
+        <location filename="../gui/main_window.py" line="1666"/>
         <source>Veuillez patienter...</source>
         <translation>Veuillez patienter...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1678"/>
+        <location filename="../gui/main_window.py" line="1681"/>
         <source>Sauvegarde en cours…</source>
         <translation>Sauvegarde en cours…</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1780"/>
+        <location filename="../gui/main_window.py" line="1783"/>
         <source>Erreur de Journal</source>
         <translation>Erreur de Journal</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1780"/>
+        <location filename="../gui/main_window.py" line="1783"/>
         <source>Impossible de créer le répertoire de journal par défaut:
 {e}</source>
         <translation>Impossible de créer le répertoire de journal par défaut:
 {e}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1808"/>
+        <location filename="../gui/main_window.py" line="1811"/>
         <source>Journal: {0}</source>
         <translation>Journal: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1812"/>
+        <location filename="../gui/main_window.py" line="1815"/>
         <source>Journal: Non défini</source>
         <translation>Journal: Non défini</translation>
     </message>
@@ -2083,17 +2083,17 @@ Sauvegarde de sécurité : {backup}</translation>
         <translation type="obsolete">BlueNotebook V{app_version} - {filename}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1886"/>
+        <location filename="../gui/main_window.py" line="1889"/>
         <source>{lines} lignes | {words} mots | {chars} caractères</source>
         <translation>{lines} lignes | {words} mots | {chars} caractères</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3712"/>
+        <location filename="../gui/main_window.py" line="3716"/>
         <source>Le fichier template &apos;{template_name}&apos; est introuvable.</source>
         <translation>Le fichier template '{template_name}' est introuvable.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3727"/>
+        <location filename="../gui/main_window.py" line="3731"/>
         <source>Template manquant</source>
         <translation>Template manquant</translation>
     </message>
@@ -2115,12 +2115,12 @@ Sauvegarde de sécurité : {backup}</translation>
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3411"/>
+        <location filename="../gui/main_window.py" line="3415"/>
         <source>Erreur</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1992"/>
+        <location filename="../gui/main_window.py" line="1995"/>
         <source>Impossible d&apos;ouvrir le fichier :
 {0}</source>
         <translation>Impossible d'ouvrir le fichier :
@@ -2147,126 +2147,126 @@ Sauvegarde de sécurité : {backup}</translation>
         <translation type="obsolete">Ajouter à la fin</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2025"/>
+        <location filename="../gui/main_window.py" line="2028"/>
         <source>Sauvegarder le fichier</source>
         <translation>Sauvegarder le fichier</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2025"/>
+        <location filename="../gui/main_window.py" line="2028"/>
         <source>Fichiers Markdown (*.md);;Fichiers texte (*.txt);;Tous les fichiers (*)</source>
         <translation>Fichiers Markdown (*.md);;Fichiers texte (*.txt);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2048"/>
+        <location filename="../gui/main_window.py" line="2051"/>
         <source>Sauvegarder comme modèle</source>
         <translation>Sauvegarder comme modèle</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3388"/>
+        <location filename="../gui/main_window.py" line="3392"/>
         <source>Fichiers Markdown (*.md)</source>
         <translation>Fichiers Markdown (*.md)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2065"/>
+        <location filename="../gui/main_window.py" line="2068"/>
         <source>Modèle sauvegardé : {0}</source>
         <translation>Modèle sauvegardé : {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2069"/>
+        <location filename="../gui/main_window.py" line="2072"/>
         <source>Impossible de sauvegarder le modèle :
 {0}</source>
         <translation>Impossible de sauvegarder le modèle :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2090"/>
+        <location filename="../gui/main_window.py" line="2093"/>
         <source>Le fichier modèle '{0}' est introuvable.</source>
         <translation>Le fichier modèle '{0}' est introuvable.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2112"/>
+        <location filename="../gui/main_window.py" line="2115"/>
         <source>Modèle manquant</source>
         <translation>Modèle manquant</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2124"/>
+        <location filename="../gui/main_window.py" line="2127"/>
         <source>Fichier sauvegardé : {0}</source>
         <translation>Fichier sauvegardé : {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2131"/>
+        <location filename="../gui/main_window.py" line="2134"/>
         <source>Impossible de sauvegarder le fichier :
 {0}</source>
         <translation>Impossible de sauvegarder le fichier :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2147"/>
+        <location filename="../gui/main_window.py" line="2150"/>
         <source>Contenu ajouté à : {0}</source>
         <translation>Contenu ajouté à : {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2153"/>
+        <location filename="../gui/main_window.py" line="2156"/>
         <source>Impossible d&apos;ajouter au fichier :
 {0}</source>
         <translation>Impossible d'ajouter au fichier :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2179"/>
+        <location filename="../gui/main_window.py" line="2182"/>
         <source>Fichiers HTML (*.html);;Tous les fichiers (*)</source>
         <translation>Fichiers HTML (*.html);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2195"/>
+        <location filename="../gui/main_window.py" line="2198"/>
         <source>Exporté en HTML : {0}</source>
         <translation>Exporté en HTML : {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2205"/>
+        <location filename="../gui/main_window.py" line="2208"/>
         <source>Impossible d&apos;exporter en HTML :
 {0}</source>
         <translation>Impossible d'exporter en HTML :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2223"/>
+        <location filename="../gui/main_window.py" line="2226"/>
         <source>Exportation terminée</source>
         <translation>Exportation terminée</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2223"/>
+        <location filename="../gui/main_window.py" line="2226"/>
         <source>Le journal a été exporté avec succès au format {0} dans :
 {1}</source>
         <translation>Le journal a été exporté avec succès au format {0} dans :
 {1}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2234"/>
+        <location filename="../gui/main_window.py" line="2237"/>
         <source>Erreur d&apos;exportation</source>
         <translation>Erreur d'exportation</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2234"/>
+        <location filename="../gui/main_window.py" line="2237"/>
         <source>Une erreur est survenue lors de la création du fichier :
 {0}</source>
         <translation>Une erreur est survenue lors de la création du fichier :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2333"/>
+        <location filename="../gui/main_window.py" line="2337"/>
         <source>Aide non trouvée</source>
         <translation>Aide non trouvée</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2333"/>
+        <location filename="../gui/main_window.py" line="2337"/>
         <source>Le fichier d'aide n'a pas été trouvé:
 {0}</source>
         <translation>Le fichier d'aide n'a pas été trouvé:
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2378"/>
+        <location filename="../gui/main_window.py" line="2382"/>
         <source>À propos de BlueNotebook</source>
         <translation>À propos de BlueNotebook</translation>
     </message>
@@ -2276,164 +2276,164 @@ Sauvegarde de sécurité : {backup}</translation>
         <translation type="obsolete">&lt;h2&gt; BlueNotebook V{app_version}&lt;/h2&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Éditeur de journal personnel &lt;/b&gt;&lt;/p&gt;&lt;p&gt;Basé sur un éditeur de texte Markdown avec aperçu HTML en temps réel,développé avec PyQt5 et QWebEngine.&lt;/p&gt;&lt;p&gt;A partir d'une idée initiale de Jendrik Seipp &lt;a href='https://github.com/jendrikseipp/rednotebook'&gt;RedNotebook&lt;/a&gt; &lt;/p&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Fonctionnalités :&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gestion d'un journal Personnel&lt;/li&gt;&lt;li&gt;Navigation simple dans les notes du journal&lt;/li&gt;&lt;li&gt;Sauvegarde/Restauration Journal&lt;/li&gt;&lt;li&gt;Édition avec coloration syntaxique &lt;/li&gt;&lt;li&gt;Aperçu HTML en temps réel&lt;/li&gt;&lt;li&gt;Export HTML/PDF du journal complet ou partiel&lt;/li&gt;&lt;li&gt;Gestion de Templates personnalisables&lt;/li&gt;&lt;li&gt;Gestion de tags / Recherche par tags&lt;/li&gt;&lt;li&gt;Insertion Cartes OpenStreetMap, Trace GPX, Videos Youtube et Météo&lt;/li&gt;&lt;li&gt;Lecteur EPUB/PDF intégré avec recherche&lt;/li&gt;&lt;li&gt;Gestion de tâches / TODO Listes&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;Dépôt GitHub : &lt;a href='https://github.com/lephotographelibre/BlueNotebook'&gt;BlueNotebook&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Licence : &lt;a href='https://www.gnu.org/licenses/gpl-3.0.html'&gt;GNU GPLv3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;© 2025 BlueNotebook by Jean-Marc DIGNE&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2480"/>
+        <location filename="../gui/main_window.py" line="2484"/>
         <source>Ouvrir un document</source>
         <translation>Ouvrir un document</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2417"/>
+        <location filename="../gui/main_window.py" line="2421"/>
         <source>Documents (*.epub *.pdf);;Fichiers EPUB (*.epub);;Fichiers PDF (*.pdf)</source>
         <translation>Documents (*.epub *.pdf);;Fichiers EPUB (*.epub);;Fichiers PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2441"/>
+        <location filename="../gui/main_window.py" line="2445"/>
         <source>Format non supporté</source>
         <translation>Format non supporté</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2441"/>
+        <location filename="../gui/main_window.py" line="2445"/>
         <source>Ce format de fichier n'est pas supporté.</source>
         <translation>Ce format de fichier n'est pas supporté.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2452"/>
+        <location filename="../gui/main_window.py" line="2456"/>
         <source>Modifications non sauvegardées</source>
         <translation>Modifications non sauvegardées</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2453"/>
+        <location filename="../gui/main_window.py" line="2457"/>
         <source>Le fichier a été modifié. Voulez-vous sauvegarder les modifications ?</source>
         <translation>Le fichier a été modifié. Voulez-vous sauvegarder les modifications ?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2461"/>
+        <location filename="../gui/main_window.py" line="2465"/>
         <source>Sauvegarder</source>
         <translation>Sauvegarder</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2462"/>
+        <location filename="../gui/main_window.py" line="2466"/>
         <source>Ne pas sauvegarder</source>
         <translation>Ne pas sauvegarder</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2480"/>
+        <location filename="../gui/main_window.py" line="2484"/>
         <source>Tous les documents supportés (*.md *.markdown *.txt *.epub *.pdf);;Fichiers Markdown (*.md *.markdown *.txt);;Documents EPUB (*.epub);;Documents PDF (*.pdf);;Tous les fichiers (*)</source>
         <translation>Tous les documents supportés (*.md *.markdown *.txt *.epub *.pdf);;Fichiers Markdown (*.md *.markdown *.txt);;Documents EPUB (*.epub);;Documents PDF (*.pdf);;Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2527"/>
+        <location filename="../gui/main_window.py" line="2531"/>
         <source>Citation du Jour</source>
         <translation>Citation du Jour</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2528"/>
+        <location filename="../gui/main_window.py" line="2532"/>
         <source>&lt;blockquote&gt;&lt;i&gt;« {0} »&lt;/i&gt;&lt;/blockquote&gt;</source>
         <translation>&lt;blockquote&gt;&lt;i&gt;« {0} »&lt;/i&gt;&lt;/blockquote&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2556"/>
+        <location filename="../gui/main_window.py" line="2560"/>
         <source>Impossible de récupérer la citation du jour.</source>
         <translation>Impossible de récupérer la citation du jour.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2572"/>
+        <location filename="../gui/main_window.py" line="2576"/>
         <source>Vidéo ou Playlist YouTube</source>
         <translation>Vidéo ou Playlist YouTube</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2573"/>
+        <location filename="../gui/main_window.py" line="2577"/>
         <source>Entrez l'URL de la vidéo ou playlist Youtube:</source>
         <translation>Entrez l'URL de la vidéo ou playlist Youtube:</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2593"/>
+        <location filename="../gui/main_window.py" line="2597"/>
         <source>Erreur d'intégration YouTube</source>
         <translation>Erreur d'intégration YouTube</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3660"/>
+        <location filename="../gui/main_window.py" line="3664"/>
         <source>Journal non défini</source>
         <translation>Journal non défini</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2618"/>
+        <location filename="../gui/main_window.py" line="2622"/>
         <source>Veuillez définir un répertoire de journal avant d'insérer une carte.</source>
         <translation>Veuillez définir un répertoire de journal avant d'insérer une carte.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2683"/>
+        <location filename="../gui/main_window.py" line="2687"/>
         <source>Taille de la carte</source>
         <translation>Taille de la carte</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2683"/>
+        <location filename="../gui/main_window.py" line="2687"/>
         <source>Largeur de l&apos;image (en pixels):</source>
         <translation>Largeur de l'image (en pixels):</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2660"/>
+        <location filename="../gui/main_window.py" line="2664"/>
         <source>Erreur de création de carte</source>
         <translation>Erreur de création de carte</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2665"/>
+        <location filename="../gui/main_window.py" line="2669"/>
         <source>Veuillez définir un répertoire de journal avant d'insérer une trace GPX.</source>
         <translation>Veuillez définir un répertoire de journal avant d'insérer une trace GPX.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2698"/>
+        <location filename="../gui/main_window.py" line="2702"/>
         <source>Fichier GPX introuvable</source>
         <translation>Fichier GPX introuvable</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2698"/>
+        <location filename="../gui/main_window.py" line="2702"/>
         <source>Impossible de lire le fichier GPX depuis :
 {0}</source>
         <translation>Impossible de lire le fichier GPX depuis :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2721"/>
+        <location filename="../gui/main_window.py" line="2725"/>
         <source>Erreur de création de la trace</source>
         <translation>Erreur de création de la trace</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2731"/>
+        <location filename="../gui/main_window.py" line="2735"/>
         <source>Taille de l&apos;image</source>
         <translation>Taille de l'image</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2731"/>
+        <location filename="../gui/main_window.py" line="2735"/>
         <source>Largeur maximale en pixels:</source>
         <translation>Largeur maximale en pixels:</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2756"/>
+        <location filename="../gui/main_window.py" line="2760"/>
         <source>Données EXIF trouvées</source>
         <translation>Données EXIF trouvées</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2756"/>
+        <location filename="../gui/main_window.py" line="2760"/>
         <source>Des données EXIF ont été trouvées dans l'image. Voulez-vous les insérer sous l'image ?</source>
         <translation>Des données EXIF ont été trouvées dans l'image. Voulez-vous les insérer sous l'image ?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="4308"/>
+        <location filename="../gui/main_window.py" line="4312"/>
         <source>Fichier non trouvé</source>
         <translation>Fichier non trouvé</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2793"/>
+        <location filename="../gui/main_window.py" line="2797"/>
         <source>Le fichier local &apos;{0}&apos; n&apos;existe pas.</source>
         <translation>Le fichier local '{0}' n'existe pas.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2808"/>
+        <location filename="../gui/main_window.py" line="2812"/>
         <source>Fichier hors du journal</source>
         <translation>Fichier hors du journal</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2808"/>
+        <location filename="../gui/main_window.py" line="2812"/>
         <source>Le fichier que vous avez sélectionné est en dehors du répertoire du journal.
 
 Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes ?</source>
@@ -2442,74 +2442,74 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
 Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes ?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2838"/>
+        <location filename="../gui/main_window.py" line="2842"/>
         <source>Choisir un dossier de destination dans le journal</source>
         <translation>Choisir un dossier de destination dans le journal</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2852"/>
+        <location filename="../gui/main_window.py" line="2856"/>
         <source>Fichier copié dans {0}</source>
         <translation>Fichier copié dans {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2856"/>
+        <location filename="../gui/main_window.py" line="2860"/>
         <source>Erreur de copie</source>
         <translation>Erreur de copie</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2856"/>
+        <location filename="../gui/main_window.py" line="2860"/>
         <source>Impossible de copier le fichier :
 {0}</source>
         <translation>Impossible de copier le fichier :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2883"/>
+        <location filename="../gui/main_window.py" line="2887"/>
         <source>Erreur Météo</source>
         <translation>Erreur Météo</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2892"/>
+        <location filename="../gui/main_window.py" line="2896"/>
         <source>Météo insérée avec succès.</source>
         <translation>Météo insérée avec succès.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2999"/>
+        <location filename="../gui/main_window.py" line="3003"/>
         <source>Configuration requise</source>
         <translation>Configuration requise</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2999"/>
+        <location filename="../gui/main_window.py" line="3003"/>
         <source>Veuillez configurer votre ville dans 'Préférences &gt; Intégrations' pour utiliser cette fonctionnalité.</source>
         <translation>Veuillez configurer votre ville dans 'Préférences &gt; Intégrations' pour utiliser cette fonctionnalité.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3010"/>
+        <location filename="../gui/main_window.py" line="3014"/>
         <source>Récupération des données astronomiques...</source>
         <translation>Récupération des données astronomiques...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3023"/>
+        <location filename="../gui/main_window.py" line="3027"/>
         <source>Données astronomiques insérées.</source>
         <translation>Données astronomiques insérées.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3028"/>
+        <location filename="../gui/main_window.py" line="3032"/>
         <source>Erreur Astro</source>
         <translation>Erreur Astro</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3036"/>
+        <location filename="../gui/main_window.py" line="3040"/>
         <source>Transcription trouvée</source>
         <translation>Transcription trouvée</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3036"/>
+        <location filename="../gui/main_window.py" line="3040"/>
         <source>Une transcription en '{0}' existe pour cette vidéo. Voulez-vous l'ajouter ?</source>
         <translation>Une transcription en '{0}' existe pour cette vidéo. Voulez-vous l'ajouter ?</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3046"/>
+        <location filename="../gui/main_window.py" line="3050"/>
         <source>
 
 **Transcription de la video Youtube**
@@ -2522,96 +2522,96 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
 </translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3053"/>
+        <location filename="../gui/main_window.py" line="3057"/>
         <source>Erreur de Transcription</source>
         <translation>Erreur de Transcription</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3402"/>
+        <location filename="../gui/main_window.py" line="3406"/>
         <source>Conversion terminée</source>
         <translation>Conversion terminée</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3185"/>
+        <location filename="../gui/main_window.py" line="3189"/>
         <source>Le fichier PDF a été converti avec succès.</source>
         <translation>Le fichier PDF a été converti avec succès.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3194"/>
+        <location filename="../gui/main_window.py" line="3198"/>
         <source>Erreur de conversion</source>
         <translation>Erreur de conversion</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3199"/>
+        <location filename="../gui/main_window.py" line="3203"/>
         <source>Sauvegarde terminée</source>
         <translation>Sauvegarde terminée</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3199"/>
+        <location filename="../gui/main_window.py" line="3203"/>
         <source>Le journal a été sauvegardé avec succès dans :
 {0}</source>
         <translation>Le journal a été sauvegardé avec succès dans :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3211"/>
+        <location filename="../gui/main_window.py" line="3215"/>
         <source>Erreur de sauvegarde</source>
         <translation>Erreur de sauvegarde</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3271"/>
+        <location filename="../gui/main_window.py" line="3275"/>
         <source>Erreur de tâche</source>
         <translation>Erreur de tâche</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3306"/>
+        <location filename="../gui/main_window.py" line="3310"/>
         <source>La page a été convertie et sauvegardée dans :
 {0}</source>
         <translation>La page a été convertie et sauvegardée dans :
 {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3462"/>
+        <location filename="../gui/main_window.py" line="3466"/>
         <source>Indexation en cours...</source>
         <translation>Indexation en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3491"/>
+        <location filename="../gui/main_window.py" line="3495"/>
         <source>{0} tags</source>
         <translation>{0} tags</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3492"/>
+        <location filename="../gui/main_window.py" line="3496"/>
         <source>Index: {0}</source>
         <translation>Index: {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3532"/>
+        <location filename="../gui/main_window.py" line="3536"/>
         <source>Aucune note précédente trouvée dans le journal.</source>
         <translation>Aucune note précédente trouvée dans le journal.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3566"/>
+        <location filename="../gui/main_window.py" line="3570"/>
         <source>Aucune note suivante trouvée dans le journal.</source>
         <translation>Aucune note suivante trouvée dans le journal.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3755"/>
+        <location filename="../gui/main_window.py" line="3759"/>
         <source>Aucune note pour le {0}</source>
         <translation>Aucune note pour le {0}</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3980"/>
+        <location filename="../gui/main_window.py" line="3984"/>
         <source>Redémarrage requis</source>
         <translation>Redémarrage requis</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3980"/>
+        <location filename="../gui/main_window.py" line="3984"/>
         <source>Certains changements, comme la police de l'application, nécessitent un redémarrage pour être pleinement appliqués.</source>
         <translation>Certains changements, comme la police de l'application, nécessitent un redémarrage pour être pleinement appliqués.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="4308"/>
+        <location filename="../gui/main_window.py" line="4312"/>
         <source>Le fichier &apos;{0}&apos; n&apos;existe plus.</source>
         <translation>Le fichier '{0}' n'existe plus.</translation>
     </message>
@@ -2631,27 +2631,27 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
         <translation>📌 Note</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2543"/>
+        <location filename="../gui/main_window.py" line="2547"/>
         <source>Service non disponible</source>
         <translation>Service non disponible</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2543"/>
+        <location filename="../gui/main_window.py" line="2547"/>
         <source>Ce service n&apos;est pas disponible dans votre langue.</source>
         <translation>Ce service n'est pas disponible dans votre langue.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2381"/>
+        <location filename="../gui/main_window.py" line="2385"/>
         <source>&lt;h2&gt; BlueNotebook V{app_version}&lt;/h2&gt;&lt;p&gt; Motorisé par {os_name} &lt;/p&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Éditeur de journal personnel &lt;/b&gt;&lt;/p&gt;&lt;p&gt;Basé sur un éditeur de texte Markdown avec aperçu HTML en temps réel,développé avec PyQt5 et QWebEngine.&lt;/p&gt;&lt;p&gt;A partir d'une idée initiale de Jendrik Seipp &lt;a href='https://github.com/jendrikseipp/rednotebook'&gt;RedNotebook&lt;/a&gt; &lt;/p&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Fonctionnalités :&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gestion d'un journal Personnel&lt;/li&gt;&lt;li&gt;Navigation simple dans les notes du journal&lt;/li&gt;&lt;li&gt;Sauvegarde/Restauration Journal&lt;/li&gt;&lt;li&gt;Édition avec coloration syntaxique &lt;/li&gt;&lt;li&gt;Aperçu HTML en temps réel&lt;/li&gt;&lt;li&gt;Export HTML/PDF du journal complet ou partiel&lt;/li&gt;&lt;li&gt;Gestion de Templates personnalisables&lt;/li&gt;&lt;li&gt;Gestion de tags / Recherche par tags&lt;/li&gt;&lt;li&gt;Insertion Cartes OpenStreetMap, Trace GPX, Videos Youtube et Météo&lt;/li&gt;&lt;li&gt;Lecteur EPUB/PDF intégré avec recherche&lt;/li&gt;&lt;li&gt;Gestion de tâches / TODO Listes&lt;/li&gt;&lt;li&gt;Prise de Notes et Gestion des liens inter-notes&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;Dépôt GitHub : &lt;a href='https://github.com/lephotographelibre/BlueNotebook'&gt;BlueNotebook&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Licence : &lt;a href='https://www.gnu.org/licenses/gpl-3.0.html'&gt;GNU GPLv3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;© 2025-2026 BlueNotebook - Jean-Marc DIGNE&lt;/p&gt;</source>
         <translation>&lt;h2&gt; BlueNotebook V{app_version}&lt;/h2&gt;&lt;p&gt; Motorisé par {os_name} &lt;/p&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Éditeur de journal personnel &lt;/b&gt;&lt;/p&gt;&lt;p&gt;Basé sur un éditeur de texte Markdown avec aperçu HTML en temps réel,développé avec PyQt5 et QWebEngine.&lt;/p&gt;&lt;p&gt;A partir d'une idée initiale de Jendrik Seipp &lt;a href='https://github.com/jendrikseipp/rednotebook'&gt;RedNotebook&lt;/a&gt; &lt;/p&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;&lt;b&gt;Fonctionnalités :&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Gestion d'un journal Personnel&lt;/li&gt;&lt;li&gt;Navigation simple dans les notes du journal&lt;/li&gt;&lt;li&gt;Sauvegarde/Restauration Journal&lt;/li&gt;&lt;li&gt;Édition avec coloration syntaxique &lt;/li&gt;&lt;li&gt;Aperçu HTML en temps réel&lt;/li&gt;&lt;li&gt;Export HTML/PDF du journal complet ou partiel&lt;/li&gt;&lt;li&gt;Gestion de Templates personnalisables&lt;/li&gt;&lt;li&gt;Gestion de tags / Recherche par tags&lt;/li&gt;&lt;li&gt;Insertion Cartes OpenStreetMap, Trace GPX, Videos Youtube et Météo&lt;/li&gt;&lt;li&gt;Lecteur EPUB/PDF intégré avec recherche&lt;/li&gt;&lt;li&gt;Gestion de tâches / TODO Listes&lt;/li&gt;&lt;li&gt;Prise de Notes et Gestion des liens inter-notes&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;_____________________________________________________________&lt;/h2&gt;&lt;p&gt;Dépôt GitHub : &lt;a href='https://github.com/lephotographelibre/BlueNotebook'&gt;BlueNotebook&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Licence : &lt;a href='https://www.gnu.org/licenses/gpl-3.0.html'&gt;GNU GPLv3&lt;/a&gt;&lt;/p&gt;&lt;p&gt;© 2025-2026 BlueNotebook - Jean-Marc DIGNE&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3388"/>
+        <location filename="../gui/main_window.py" line="3392"/>
         <source>Sauvegarder le fichier Markdown</source>
         <translation>Sauvegarder le fichier Markdown</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3402"/>
+        <location filename="../gui/main_window.py" line="3406"/>
         <source>Le fichier PDF a été converti et sauvegardé dans :
 {0}</source>
         <translation>Le fichier PDF a été converti et sauvegardé dans :
@@ -2668,12 +2668,12 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
         <translation>BlueNotebook V{app_version} - {environment} - Éditeur Markdown</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1861"/>
+        <location filename="../gui/main_window.py" line="1864"/>
         <source>BlueNotebook V{app_version} - {environment} - {filename} *</source>
         <translation>BlueNotebook V{app_version} - {environment} - {filename} *</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1870"/>
+        <location filename="../gui/main_window.py" line="1873"/>
         <source>BlueNotebook V{app_version} - {environment} - {filename}</source>
         <translation>BlueNotebook V{app_version} - {environment} - {filename}</translation>
     </message>
@@ -2683,37 +2683,37 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
         <translation>Aujourd'hui</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="1692"/>
+        <location filename="../gui/main_window.py" line="1695"/>
         <source>Restauration en cours...</source>
         <translation>Restauration en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3084"/>
+        <location filename="../gui/main_window.py" line="3088"/>
         <source>Restauration du journal</source>
         <translation>Restauration du journal</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3085"/>
+        <location filename="../gui/main_window.py" line="3089"/>
         <source>Initialisation...</source>
         <translation>Initialisation...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3227"/>
+        <location filename="../gui/main_window.py" line="3231"/>
         <source>Restauration terminée</source>
         <translation>Restauration terminée</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3230"/>
+        <location filename="../gui/main_window.py" line="3234"/>
         <source>&lt;p&gt;&lt;b&gt;La restauration est terminée avec succès.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;{summary}&lt;/p&gt;&lt;p&gt;L'application va maintenant se fermer.&lt;br&gt;Veuillez la relancer pour utiliser le journal restauré.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;La restauration est terminée avec succès.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;{summary}&lt;/p&gt;&lt;p&gt;L'application va maintenant se fermer.&lt;br&gt;Veuillez la relancer pour utiliser le journal restauré.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3249"/>
+        <location filename="../gui/main_window.py" line="3253"/>
         <source>Erreur de restauration</source>
         <translation>Erreur de restauration</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="3660"/>
+        <location filename="../gui/main_window.py" line="3664"/>
         <source>Veuillez d'abord définir un répertoire de journal.</source>
         <translation>Veuillez d'abord définir un répertoire de journal.</translation>
     </message>
@@ -2723,7 +2723,7 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
         <translation>Demain</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2912"/>
+        <location filename="../gui/main_window.py" line="2916"/>
         <source>Livre ISBN</source>
         <translation>Livre ISBN</translation>
     </message>
@@ -2733,27 +2733,27 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
         <translation>Rechercher et insérer les métadonnées d'un livre par ISBN</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2912"/>
+        <location filename="../gui/main_window.py" line="2916"/>
         <source>Saisir l&apos;ISBN du livre (10 ou 13 chiffres) :</source>
         <translation>Saisir l'ISBN du livre (10 ou 13 chiffres) :</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2921"/>
+        <location filename="../gui/main_window.py" line="2925"/>
         <source>Recherche du livre en cours...</source>
         <translation>Recherche du livre en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2934"/>
+        <location filename="../gui/main_window.py" line="2938"/>
         <source>Informations du livre insérées.</source>
         <translation>Informations du livre insérées.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2939"/>
+        <location filename="../gui/main_window.py" line="2943"/>
         <source>Erreur Livre ISBN</source>
         <translation>Erreur Livre ISBN</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2959"/>
+        <location filename="../gui/main_window.py" line="2963"/>
         <source>Album musique Discogs</source>
         <translation>Album musique Discogs</translation>
     </message>
@@ -2773,36 +2773,36 @@ Voulez-vous le copier dans le journal pour garantir la portabilité de vos notes
         <translation>Traduire la sélection avec l'IA</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2949"/>
+        <location filename="../gui/main_window.py" line="2953"/>
         <source>Token Discogs manquant</source>
         <translation>Token Discogs manquant</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2949"/>
+        <location filename="../gui/main_window.py" line="2953"/>
         <source>Le token Discogs n'est pas configuré.
 Veuillez le renseigner dans 'Préférences &gt; Intégrations'.</source>
         <translation>Le token Discogs n'est pas configuré.
 Veuillez le renseigner dans 'Préférences &gt; Intégrations'.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2959"/>
+        <location filename="../gui/main_window.py" line="2963"/>
         <source>Saisir le code-barres de l&apos;album (ex : 5 099703 203226)
 ou le release ID Discogs (ex : r29696215 ou [r29696215]) :</source>
         <translation>Saisir le code-barres de l'album (ex : 5 099703 203226)
 ou le release ID Discogs (ex : r29696215 ou [r29696215]) :</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2970"/>
+        <location filename="../gui/main_window.py" line="2974"/>
         <source>Recherche de l&apos;album en cours...</source>
         <translation>Recherche de l'album en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2981"/>
+        <location filename="../gui/main_window.py" line="2985"/>
         <source>Informations de l'album insérées.</source>
         <translation>Informations de l'album insérées.</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="2986"/>
+        <location filename="../gui/main_window.py" line="2990"/>
         <source>Erreur Discogs</source>
         <translation>Erreur Discogs</translation>
     </message>
@@ -2819,17 +2819,24 @@ ou le release ID Discogs (ex : r29696215 ou [r29696215]) :</translation>
     <message>
         <location filename="../gui/main_window.py" line="1512"/>
         <source>Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre</source>
-        <translation>Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre</translation>
+        <translation type="obsolete">Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="4222"/>
+        <location filename="../gui/main_window.py" line="4226"/>
         <source>Recherche</source>
         <translation>Recherche</translation>
     </message>
     <message>
-        <location filename="../gui/main_window.py" line="4222"/>
+        <location filename="../gui/main_window.py" line="4226"/>
         <source>Aucun journal n&apos;est ouvert.</source>
         <translation>Aucun journal n'est ouvert.</translation>
+    </message>
+    <message>
+        <location filename="../gui/main_window.py" line="1512"/>
+        <source>Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre
+mot1 mot2 : les deux - mot1 OU mot2 - &quot;expression&quot; - -mot : exclure</source>
+        <translation>Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre
+mot1 mot2 : les deux - mot1 OU mot2 - &quot;expression&quot; - -mot : exclure</translation>
     </message>
 </context>
 <context>
@@ -4138,12 +4145,12 @@ pip install weasyprint</translation>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../gui/preferences_dialog.py" line="1397"/>
+        <location filename="../gui/preferences_dialog.py" line="129"/>
         <source>Français</source>
         <translation>Français</translation>
     </message>
     <message>
-        <location filename="../gui/preferences_dialog.py" line="1397"/>
+        <location filename="../gui/preferences_dialog.py" line="130"/>
         <source>English</source>
         <translation>English</translation>
     </message>
@@ -4752,66 +4759,81 @@ Veuillez choisir la stratégie de restauration :</translation>
         <translation>&amp;Rechercher :</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="79"/>
+        <location filename="../gui/search_windows.py" line="88"/>
         <source>Re&amp;chercher</source>
         <translation>Re&amp;chercher</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="84"/>
+        <location filename="../gui/search_windows.py" line="93"/>
         <source>Paramètres de recherche :</source>
         <translation>Paramètres de recherche :</translation>
     </message>
     <message>
         <location filename="../gui/search_windows.py" line="86"/>
         <source>&amp;Exact (respecter la casse)</source>
-        <translation>&amp;Exact (respecter la casse)</translation>
+        <translation type="obsolete">&amp;Exact (respecter la casse)</translation>
     </message>
     <message>
         <location filename="../gui/search_windows.py" line="87"/>
         <source>&amp;Ignorer la casse</source>
-        <translation>&amp;Ignorer la casse</translation>
+        <translation type="obsolete">&amp;Ignorer la casse</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="94"/>
+        <location filename="../gui/search_windows.py" line="103"/>
         <source>Notes</source>
         <translation>Notes</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="94"/>
+        <location filename="../gui/search_windows.py" line="103"/>
         <source>Répertoire</source>
         <translation>Répertoire</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="121"/>
+        <location filename="../gui/search_windows.py" line="130"/>
         <source>&amp;Fermer</source>
         <translation>&amp;Fermer</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="124"/>
+        <location filename="../gui/search_windows.py" line="133"/>
         <source>&amp;Ouvrir</source>
         <translation>&amp;Ouvrir</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="159"/>
+        <location filename="../gui/search_windows.py" line="169"/>
         <source>Recherche en cours...</source>
         <translation>Recherche en cours...</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="169"/>
+        <location filename="../gui/search_windows.py" line="179"/>
         <source>{count} document(s) trouvé(s) à {time}</source>
         <translation>{count} document(s) trouvé(s) à {time}</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="197"/>
+        <location filename="../gui/search_windows.py" line="207"/>
         <source>Aperçu non disponible pour {filename}.
 Double-cliquez sur la ligne pour ouvrir le document.</source>
         <translation>Aperçu non disponible pour {filename}.
 Double-cliquez sur la ligne pour ouvrir le document.</translation>
     </message>
     <message>
-        <location filename="../gui/search_windows.py" line="206"/>
+        <location filename="../gui/search_windows.py" line="216"/>
         <source>Lecture impossible : {error}</source>
         <translation>Lecture impossible : {error}</translation>
+    </message>
+    <message>
+        <location filename="../gui/search_windows.py" line="79"/>
+        <source>Syntaxe : pain levain (les deux) · pain OU brioche · &quot;pain au levain&quot; · pain -levain</source>
+        <translation>Syntaxe : pain levain (les deux) · pain OU brioche · &quot;pain au levain&quot; · pain -levain</translation>
+    </message>
+    <message>
+        <location filename="../gui/search_windows.py" line="95"/>
+        <source>Respecter &amp;la casse</source>
+        <translation>Respecter &amp;la casse</translation>
+    </message>
+    <message>
+        <location filename="../gui/search_windows.py" line="96"/>
+        <source>Respecter les &amp;accents</source>
+        <translation>Respecter les &amp;accents</translation>
     </message>
 </context>
 <context>

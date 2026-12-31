@@ -596,13 +596,30 @@ To find a word or phrase anywhere in the journal, not just a tag, use the field 
 
 - **Notes (`.md`, `.markdown`, `.txt`):** their content is searched.
 - **PDF, EPUB and HTML documents:** only the file name is searched.
-- **Search options:** choose **Ignore case** (default) or **Exact** to match upper and lower case, then run the search again.
-- **Preview:** select a row to display the note. The first match is highlighted in green, the following ones in red.
+- **Search options:** by default, case and accents are ignored (`meteo` finds "Météo", `coeur` finds "cœur"). Check **Match case** or **Match accents** to take them into account, then run the search again.
+- **Preview:** select a row to display the note. The first match is highlighted in green, the following ones in red, whichever search word they match.
 - **Opening a result:** double-click a row. A note opens in the editor, at the first match; a PDF or EPUB opens in the reader; an HTML file opens in a separate window.
 - **Listing everything:** in the search window, run a search with an empty field or `*`.
 
-The window closes when you open a document, but the results are kept: press `Ctrl+R` at any time to recall it. Only saved text is searched: save your note before searching for it.
 
+#### Combining Several Words
+
+| Input | Documents found |
+| --- | --- |
+| `bread yeast` | Contain both words, anywhere and in any order (same as `bread AND yeast`) |
+| `bread OR cake` | Contain at least one of the two words |
+| `"sourdough bread"` | Contain the exact phrase |
+| `bread -yeast` | Contain "bread" but not "yeast" (same as `bread NOT yeast`) |
+| `bread yeast OR cake` | Contain "bread" and "yeast", or else "cake" |
+| `@@TODO bread` | Contain the tag and the word |
+
+
+- The operators `AND`, `OR` and `NOT` (or `ET`, `OU` and `SAUF`) must be in capital letters.
+- Without quotation marks, `fresh sourdough bread` finds documents containing the three words separately. Put quotation marks around a phrase, or around Markdown text such as `"- [ ]"`.
+- A word is also found inside another one: `art` finds "party".
+
+
+The window closes when you open a document, but the results are kept: press `Ctrl+R` at any time to recall it. Only saved text is searched: save your note before searching for it.
 
 ## 11. Exploring the Menus
 

@@ -105,6 +105,7 @@ class FirstStartWindow(QDialog):
         self.lang_combo = QComboBox(self)
         self.lang_combo.addItem(self.tr("Anglais"), "en_US")
         self.lang_combo.addItem(self.tr("Français"), "fr_FR")
+        self.lang_combo.addItem("Español", "es_ES")
         lang_layout.addWidget(lang_label)
         lang_layout.addWidget(self.lang_combo)
         main_layout.addLayout(lang_layout)

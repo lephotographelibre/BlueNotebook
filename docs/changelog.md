@@ -1,6 +1,32 @@
-## V5.1.2 fix .desktop
+## V5.1.2  Search Avanvaced + Fix Issue #225
 
-### fix .desktop
+### Traduction en Espagnol complère (911 Messages) 
+
+
+###  Recherche avancée dans le journal (étape 1)
+
+- Plusieurs mots peuvent être combinés dans le champ de recherche : `pain levain` (les deux), `pain OU brioche`, `"pain au levain"` (expression), `pain -levain` ou `pain SAUF levain` (exclusion). Opérateurs en majuscules, en français ou en anglais (AND, OR, NOT)
+- **Changement d'habitude** : `pain au levain` sans guillemets trouve désormais les documents contenant les trois mots séparément. Mettre l'expression entre guillemets pour retrouver l'ancien comportement, y compris pour du Markdown comme `"- [ ]"`
+- Les accents sont ignorés par défaut : `meteo` trouve « météo », `coeur` trouve « cœur »
+- Fenêtre de recherche : cases « Respecter la casse » et « Respecter les accents » à la place des boutons Exact / Ignorer la casse, et ligne d'aide sur la syntaxe
+- L'aperçu surligne tous les mots recherchés
+- Fichiers modifiés : bluenotebook/core/search_engine.py, bluenotebook/gui/search_windows.py et bluenotebook/gui/main_window.py (infobulle)
+- Traductions FR et EN, aide en ligne FR et EN mises à jour ; textes de la recherche traduits en espagnol (ES)
+
+
+
+### Fix Issue #225 Youtube playlist Integration
+
+La correction est appliquée dans youtube_video.py : la vignette de votre playlist s'affiche de nouveau dans le Markdown généré. Rien n'est commité.
+
+Ce qui change:
+
+- Titre et vignette : ils viennent maintenant du service oEmbed de YouTube.
+- Auteur et nombre de vidéos : ils sont complétés à partir de la page. Le N/A écrit en dur a disparu.
+- Sans vignette : le bloc contient un simple lien au lieu d'une image vide, et un message apparaît dans la console.
+
+### Fix Bug Lanceur AppImage .desktop
+
 Problème 1 : Le lanceur du menu ne suit pas la mise à jour -> fichier .desktop
 
 Le .desktop de la release ne contient plus aucun chemin de votre machine. C'est le script d'installation qui écrit le bon chemin, celui de l'utilisateur.

@@ -1510,7 +1510,10 @@ class MainWindow(QMainWindow):
         self.search_field.setClearButtonEnabled(True)
         self.search_field.setPlaceholderText(self.tr("Rechercher dans le journal"))
         self.search_field.setToolTip(
-            self.tr("Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre")
+            self.tr(
+                "Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre\n"
+                'mot1 mot2 : les deux - mot1 OU mot2 - "expression" - -mot : exclure'
+            )
         )
         self.search_field.returnPressed.connect(self.on_search_field_validated)
 
@@ -2302,7 +2305,8 @@ class MainWindow(QMainWindow):
         """Affiche la page d'aide HTML dans une fenêtre interne."""
         # Déterminer le fichier d'aide en fonction de la langue de l'application
         app_locale = QLocale()
-        if app_locale.language() == QLocale.English:
+        # L'aide n'existe qu'en français et en anglais : l'espagnol utilise l'anglais
+        if app_locale.language() in (QLocale.English, QLocale.Spanish):
             help_filename = "online_help.html"
         else:
             help_filename = "aide_en_ligne.html"  # Par défaut en français
