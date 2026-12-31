@@ -80,7 +80,7 @@ Les regles pour les f*strings s'appliquent également. Exemple:
 
 ```python
 """
-# Copyright (C) 2026 Jean-Marc DIGNE
+# Copyright (C) 2027 Jean-Marc DIGNE
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -103,7 +103,7 @@ DESCRIPTIF DES FONCTIONS DE CE SCRIPT."""
 **Exemple** :
 ```python
 """
-# Copyright (C) 2026 Jean-Marc DIGNE
+# Copyright (C) 2027 Jean-Marc DIGNE
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -126,3 +126,6 @@ from pathlib import Path
 ```
 
 ##
+
+## Language
+Appliquer les regles d'encapsulation pour la traduction, le francais est la langie princiapale, toujours traduire toutes les chaines de caractères en Français, Anglais Espagnol

@@ -2908,22 +2908,22 @@ Las extensiones permitidas son: {allowed_ext}</translation>
         <translation>Vista previa HTML</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="428"/>
+        <location filename="../gui/preview.py" line="432"/>
         <source>Copier</source>
         <translation>Copiar</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="434"/>
+        <location filename="../gui/preview.py" line="438"/>
         <source>Tout sélectionner</source>
         <translation>Seleccionar todo</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="441"/>
+        <location filename="../gui/preview.py" line="445"/>
         <source>Recharger</source>
         <translation>Recargar</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="446"/>
+        <location filename="../gui/preview.py" line="450"/>
         <source>Ouvrir dans le navigateur</source>
         <translation>Abrir en el navegador</translation>
     </message>
@@ -3016,6 +3016,21 @@ Las extensiones permitidas son: {allowed_ext}</translation>
         <location filename="../gui/preview.py" line="261"/>
         <source>📋 Table des matières</source>
         <translation>📋 Índice</translation>
+    </message>
+    <message>
+        <location filename="../gui/preview.py" line="392"/>
+        <source>❌ Erreur de rendu</source>
+        <translation>❌ Error de visualización</translation>
+    </message>
+    <message>
+        <location filename="../gui/preview.py" line="393"/>
+        <source>Erreur :</source>
+        <translation>Error:</translation>
+    </message>
+    <message>
+        <location filename="../gui/preview.py" line="394"/>
+        <source>Vérifiez la syntaxe Markdown dans l'éditeur.</source>
+        <translation>Compruebe la sintaxis Markdown en el editor.</translation>
     </message>
 </context>
 <context>
@@ -4758,9 +4773,19 @@ Haga doble clic en la fila para abrir el documento.</translation>
         <translation>☁️ Nube de etiquetas</translation>
     </message>
     <message>
-        <location filename="../gui/tag_cloud.py" line="98"/>
+        <location filename="../gui/tag_cloud.py" line="97"/>
         <source>Erreur de lecture de l&apos;index.</source>
         <translation>Error al leer el índice.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tag_cloud.py" line="89"/>
+        <source>Index des tags non trouvé.</source>
+        <translation>Índice de etiquetas no encontrado.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tag_cloud.py" line="102"/>
+        <source>Aucun tag à afficher.</source>
+        <translation>No hay etiquetas que mostrar.</translation>
     </message>
 </context>
 <context>

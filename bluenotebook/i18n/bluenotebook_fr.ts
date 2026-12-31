@@ -3053,22 +3053,22 @@ Les extensions autorisées sont : {allowed_ext}</translation>
         <translation>Aperçu HTML</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="428"/>
+        <location filename="../gui/preview.py" line="432"/>
         <source>Copier</source>
         <translation>Copier</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="434"/>
+        <location filename="../gui/preview.py" line="438"/>
         <source>Tout sélectionner</source>
         <translation>Tout sélectionner</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="441"/>
+        <location filename="../gui/preview.py" line="445"/>
         <source>Recharger</source>
         <translation>Recharger</translation>
     </message>
     <message>
-        <location filename="../gui/preview.py" line="446"/>
+        <location filename="../gui/preview.py" line="450"/>
         <source>Ouvrir dans le navigateur</source>
         <translation>Ouvrir dans le navigateur</translation>
     </message>
@@ -3161,6 +3161,21 @@ Les extensions autorisées sont : {allowed_ext}</translation>
         <location filename="../gui/preview.py" line="261"/>
         <source>📋 Table des matières</source>
         <translation>📋 Table des matières</translation>
+    </message>
+    <message>
+        <location filename="../gui/preview.py" line="392"/>
+        <source>❌ Erreur de rendu</source>
+        <translation>❌ Erreur de rendu</translation>
+    </message>
+    <message>
+        <location filename="../gui/preview.py" line="393"/>
+        <source>Erreur :</source>
+        <translation>Erreur :</translation>
+    </message>
+    <message>
+        <location filename="../gui/preview.py" line="394"/>
+        <source>Vérifiez la syntaxe Markdown dans l'éditeur.</source>
+        <translation>Vérifiez la syntaxe Markdown dans l'éditeur.</translation>
     </message>
 </context>
 <context>
@@ -4946,9 +4961,19 @@ Double-cliquez sur la ligne pour ouvrir le document.</translation>
         <translation>☁️ Nuage de Tags</translation>
     </message>
     <message>
-        <location filename="../gui/tag_cloud.py" line="98"/>
+        <location filename="../gui/tag_cloud.py" line="97"/>
         <source>Erreur de lecture de l&apos;index.</source>
         <translation>Erreur de lecture de l'index.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tag_cloud.py" line="89"/>
+        <source>Index des tags non trouvé.</source>
+        <translation>Index des tags non trouvé.</translation>
+    </message>
+    <message>
+        <location filename="../gui/tag_cloud.py" line="102"/>
+        <source>Aucun tag à afficher.</source>
+        <translation>Aucun tag à afficher.</translation>
     </message>
 </context>
 <context>

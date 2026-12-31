@@ -1,6 +1,7 @@
 ## V5.1.2  Search Avanvaced + Fix Issue #225
 
 ### Traduction en Espagnol complère (911 Messages) 
++ Fix f-string restée en Français (Cinq messages restent en français, en anglais aussi : pylupdate5 ne les détecte pas car ils sont dans des f-strings. Ils se trouvent dans tag_cloud.py (lignes 90 et 104) et preview.py (lignes 394 à 396).)
 
 
 ###  Recherche avancée dans le journal (étape 1)
