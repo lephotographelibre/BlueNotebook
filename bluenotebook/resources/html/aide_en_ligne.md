@@ -22,6 +22,7 @@ Choisissez la langue d'interface de l'application :
 
 - **Anglais** (English)
 - **Français**
+- **Espagnol** (Español)
 
 
 Ce choix détermine la langue de tous les menus, dialogues et messages de l'application. Vous pourrez modifier ce paramètre ultérieurement dans `Fichier > Préférences > Général`.

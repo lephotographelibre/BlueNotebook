@@ -22,6 +22,7 @@ Choose the interface language of the application:
 
 - **English**
 - **Français** (French)
+- **Español** (Spanish)
 
 
 This choice determines the language of all menus, dialogues and messages in the application. You can change this setting later in `File > Preferences > General`.

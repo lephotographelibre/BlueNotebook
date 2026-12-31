@@ -1,0 +1,1696 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda en línea - BlueNotebook</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #f9f9f9; 
+            padding: 20px 0; 
+            margin: 0;
+        }
+        header { 
+            text-align: center; 
+            border-bottom: 2px solid #3498db; 
+            padding-bottom: 10px; 
+            margin: 0 auto 30px auto; 
+            width: 90%;
+            max-width: 1200px;
+        }
+        h1 { color: #2c3e50; margin: 0; }
+        .header-icon { vertical-align: middle; margin-right: 10px; width: 48px; height: 48px; }
+        h2 { color: #2980b9; border-bottom: 1px solid #bdc3c7; padding-bottom: 5px; margin-top: 40px; }
+        h3 { color: #34495e; }
+    
+        code { background:#ecf0f1; padding:2px 6px; border-radius:4px; font-family:'Courier New',monospace; }
+        pre code { display:block; padding:12px; overflow-x:auto; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #bdc3c7; padding: 10px; text-align: left; vertical-align: top; }
+        th { background:#ecf0f1; }
+        tr:nth-child(even) { background:#fdfdfd; }
+        a { color:#2980b9; }
+        a:hover { text-decoration:underline; }
+    
+        /* ============================================= */
+        /* NOUVELLE MISE EN PAGE – CORRIGÉE & OPTIMISÉE */
+        /* ============================================= */
+    
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;                 /* permet le passage en colonne sur petit écran */
+            gap: 30px;
+            width: 90%;
+            max-width: 1400px;               /* un peu plus large que 1200px pour respirer */
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+    
+        /* === PANNEAU GAUCHE : Table des matières === */
+        .toc-container {
+            flex: 0 0 280px;                 /* largeur fixe mais raisonnable */
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            align-self: flex-start;          /* empêche l’étirement vertical */
+        }
+    
+        /* === PANNEAU DROIT : Contenu principal === */
+        .content-container {
+            flex: 1;                         /* prend tout l’espace restant */
+            min-width: 0;                    /* important pour éviter le débordement */
+            max-width: 900px;                /* largeur maximale confortable pour la lecture */
+            margin: 0 auto;                  /* centre le bloc de texte */
+        }
+    
+        /* Optionnel : un petit fond blanc pour plus de lisibilité */
+        .content-container > section {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+    
+        /* ============================================= */
+        /* RESPONSIVE – Mobile & petites résolutions   */
+        /* ============================================= */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .toc-container {
+                position: static;
+                flex: none;
+                width: 100%;
+                max-height: none;
+                order: -1;                   /* TOC en haut sur mobile */
+            }
+            .content-container {
+                max-width: none;
+            }
+        }
+    
+        /* Petit confort supplémentaire */
+        img { max-width: 100%; height: auto; border-radius: 6px; }
+
+        /* ============================================= */
+        /* RECHERCHE INTÉGRÉE                           */
+        /* ============================================= */
+        .search-box {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 35px 10px 12px;
+            border: 2px solid #e1e4e8;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        .search-box input:focus {
+            border-color: #3498db;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            pointer-events: none;
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: none;
+        }
+
+        .clear-search:hover {
+            color: #333;
+        }
+
+        .search-results-count {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Liste des résultats */
+        .search-results-list {
+            margin-top: 10px;
+            padding: 0;
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .search-results-list li {
+            padding: 8px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-results-list li:last-child {
+            border-bottom: none;
+        }
+
+        .search-results-list li:hover {
+            background-color: #f5f5f5;
+        }
+
+        .search-results-list li a {
+            text-decoration: none;
+            color: #2980b9;
+            display: block;
+            font-size: 13px;
+        }
+
+        .search-results-list li a:hover {
+            color: #1a5f8f;
+        }
+
+        /* Mise en évidence des résultats */
+        .highlight {
+            background-color: #fff59d !important;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .search-match {
+            border-left: 4px solid #27ae60 !important;
+        }
+
+        /* TOC highlight pour les résultats */
+        .toc-container li.toc-match {
+            background-color: #e8f5e9;
+            border-left: 3px solid #27ae60;
+            padding-left: 8px;
+        }
+
+        /* Masquage des sections non correspondantes */
+        .toc-container li.hidden {
+            display: none;
+        }
+
+        .content-container section.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>
+            <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="Icono de BlueNotebook" class="header-icon">
+            Ayuda en línea - BlueNotebook V5.1.2</h1>
+    </header>
+
+<div class="main-container">
+
+    <div class="toc-container">
+        <h2>Índice</h2>
+
+        <!-- Champ de recherche -->
+        <div class="search-box">
+            <input type="search" id="doc-search" placeholder="🔍 Buscar en la documentación..." autocomplete="off">
+            <button class="clear-search" id="clear-search" title="Borrar la búsqueda">×</button>
+        </div>
+        <div class="search-results-count" id="search-results-count"></div>
+        <ul class="search-results-list" id="search-results-list" style="display: none;"></ul>
+
+        <ul id="toc-list">
+            <li><a href="#introduction">1. Introducción</a></li>
+            <li><a href="#interface">2. La interfaz principal</a></li>
+            <li><a href="#concept-journal">3. El concepto de «nota del día»</a></li>
+            <li><a href="#templates">4. Gestionar y usar las plantillas</a></li>
+            <li><a href="#navigation-temporelle">5. Navegación por el diario</a>
+                <ul>
+                    <li><a href="#raccourcis">5.1 Accesos rápidos</a></li>
+                </ul>
+            </li>
+            <li><a href="#images-fichiers">6. Gestión de imágenes y archivos adjuntos</a>
+                <ul>
+                    <li><a href="#bookmarks">6.1 Insertar un marcador</a></li>
+                    <li><a href="#images-markdown">6.2 Insertar imágenes</a></li>
+                    <li><a href="#attachements">6.3 Gestión de los archivos adjuntos</a></li>
+                    <li><a href="#exif-data">6.4 Insertar imágenes con datos EXIF</a></li>
+                    <li><a href="#liens-locaux">6.5 Gestión inteligente de los archivos locales</a></li>
+                </ul>
+            </li>
+            <li><a href="#lecteur-epub">7. El panel Lector (EPUB y PDF)</a></li>
+            <li><a href="#gestion-notes">8. La gestión de las notas (explorador de archivos)</a>
+                <ul><li><a href="#notes-recherche">8.1 Búsqueda y ordenación</a></li><li><a href="#notes-colonnes">8.2 Mostrar las columnas de detalles</a></li><li><a href="#notes-operations">8.3 Operaciones con archivos y carpetas</a></li></ul>
+            </li>
+            <li><a href="#integrations">9. Integraciones (el tiempo, YouTube, etc.)</a>
+                <ul>
+                    <li><a href="#meteo">9.1 Insertar el tiempo del día</a></li>
+                    <li><a href="#gpx-trace">9.2 Integrar un recorrido GPX</a></li>
+                    <li><a href="#cartes-gps">9.3 Integrar un mapa estático (GPS)</a></li>
+                    <li><a href="#youtube-video">9.4 Integrar un vídeo de YouTube</a>
+                        <ul><li><a href="#youtube-transcript">9.4.1 Obtener la transcripción</a></li></ul>
+                    </li>
+                    <li><a href="#quote-of-the-day">9.5 Insertar la cita del día</a></li>
+                    <li><a href="#astro-du-jour">9.6 Insertar los datos astronómicos del día</a></li>
+                    <li><a href="#pdf-to-markdown">9.7 Convertir un PDF a Markdown</a></li>
+                    <li><a href="#url-to-markdown">9.8 Convertir una URL/HTML a Markdown</a></li>
+                    <li><a href="#livre-isbn">9.9 Libro por ISBN — Metadatos de Google Books</a></li>
+                    <li><a href="#discogs-album">9.10 Álbum de música — Metadatos de Discogs</a></li>
+                </ul>
+            </li>
+            <li><a href="#recherche-avancee">10. Búsqueda y navegación avanzadas</a></li>
+            <li><a href="#menus">11. Recorrido por los menús</a></li>
+            <li><a href="#exportation-fichiers">12. Exportación de archivos</a>
+                <ul>
+                    <li><a href="#export-html-single">12.1 Exportar a HTML (archivo individual)</a></li>
+                    <li><a href="#export-pdf-single">12.2 Exportar a PDF (archivo individual)</a></li>
+                    <li><a href="#export-journal-pdf">12.3 Exportar el diario a PDF</a></li>
+                    <li><a href="#export-journal-epub">12.4 Exportar el diario a EPUB</a></li>
+                </ul>
+            </li>
+            <li><a href="#backup-restore">13. Copia de seguridad y restauración</a></li>
+            <li><a href="#preferences">14. Personalización avanzada</a>
+                <ul>
+                    <li><a href="#themes-editeur">14.1 Temas del editor</a></li>
+                    <li><a href="#themes-apercu">14.2 Temas de la vista previa HTML</a></li>
+                    <li><a href="#themes-pdf">14.3 Temas de la exportación a PDF</a></li>
+                </ul>
+            </li>
+            <li><a href="#raccourcis-clavier">15. Atajos de teclado</a></li>
+            <li><a href="#faq">16. Preguntas frecuentes (FAQ)</a></li>
+            <li><a href="#packages">17. Principales paquetes de Python</a></li>
+        </ul>
+    </div>
+
+    <div class="content-container">
+        <section id="introduction">
+        <h2>1. Introducción</h2>
+        <p>¡Bienvenido a BlueNotebook! Esta guía le explica cómo usar la aplicación para llevar su diario personal en Markdown y gestionar sus notas y los documentos asociados.</p>
+        <p>BlueNotebook es un editor de texto sencillo que le permite concentrarse en la escritura. Usa la sintaxis Markdown y muestra una vista previa de su documento en tiempo real.</p>
+        <p>Sus funciones avanzadas de búsqueda y navegación permiten encontrar rápidamente información en las distintas notas diarias, gracias a las etiquetas y a una indexación automática.</p>
+        <p>Las funciones de gestión de documentos le permiten gestionar, junto a las notas cronológicas del diario, documentos Markdown y PDF, libros EPUB, mapas e imágenes. Poco a poco formarán su base de conocimiento personal, integrada en el diario mediante enlaces, marcadores y archivos adjuntos.</p>
+
+        <h3>Primer inicio</h3>
+        <p>La primera vez que inicia BlueNotebook (cuando no existe ningún archivo de configuración), aparece automáticamente una pantalla de bienvenida que le guía en la configuración inicial. En ella puede definir los ajustes esenciales antes de empezar a usar la aplicación.</p>
+
+        <h4>Configuración inicial</h4>
+        <p>La pantalla de primer inicio muestra el logotipo de BlueNotebook y le propone configurar tres ajustes principales:</p>
+
+        <h4>1. Idioma de la aplicación</h4>
+        <p>Elija el idioma de la interfaz de la aplicación:</p>
+        <ul>
+            <li><strong>Inglés</strong> (English)</li>
+            <li><strong>Francés</strong> (Français)</li>
+            <li><strong>Español</strong></li>
+        </ul>
+        <p>Esta elección determina el idioma de todos los menús, cuadros de diálogo y mensajes de la aplicación. Podrá cambiar este ajuste más adelante en <code>Archivo > Preferencias... > General</code>.</p>
+        <p><strong>Nota:</strong> si elige un idioma distinto del de su sistema, tendrá que reiniciar la aplicación para que se aplique el cambio.</p>
+
+        <h4>2. Directorio del diario</h4>
+        <p>Defina la ubicación donde se guardarán todas sus notas, imágenes y archivos adjuntos:</p>
+        <ul>
+            <li><strong>Ubicación predeterminada:</strong> <code>~/BlueNotebookJournal</code> (en su directorio personal)</li>
+            <li><strong>Personalización:</strong> haga clic en el botón <strong>«Elegir...»</strong> para seleccionar otra ubicación. La carpeta <code>BlueNotebookJournal</code> se creará automáticamente en la ubicación elegida.</li>
+        </ul>
+        <p>Las subcarpetas necesarias (<code>notes</code>, <code>images</code>, <code>attachments</code>, <code>gpx</code>) se crearán automáticamente al validar.</p>
+        <p><strong>Importante:</strong> si la carpeta elegida ya existe y no está vacía, la aplicación le pedirá confirmación antes de usarla como diario.</p>
+
+        <h4>3. Directorio de copias de seguridad</h4>
+        <p>Elija dónde se guardarán las copias de seguridad de su diario (creadas con <code>Archivo > Copia de seguridad del diario...</code>):</p>
+        <ul>
+            <li><strong>Ubicación predeterminada:</strong> <code>~/BlueNotebookBackup</code> (en su directorio personal)</li>
+            <li><strong>Personalización:</strong> haga clic en el botón <strong>«Elegir...»</strong> para seleccionar otra ubicación. La carpeta <code>BlueNotebookBackup</code> se creará automáticamente en la ubicación elegida.</li>
+        </ul>
+        <p>Este directorio se propondrá de forma predeterminada en sus próximas copias de seguridad manuales del diario.</p>
+
+        <h4>Validación e inicio</h4>
+        <p>Cuando haya terminado, haga clic en el botón <strong>«Finalizar»</strong>, en la parte inferior derecha de la ventana. BlueNotebook hará lo siguiente:</p>
+        <ol>
+            <li>Crear los directorios necesarios</li>
+            <li>Guardar sus ajustes en el archivo de configuración</li>
+            <li>Mostrar un mensaje de confirmación</li>
+            <li>Iniciar la aplicación (o pedirle que la reinicie si ha cambiado de idioma)</li>
+        </ol>
+        <p>¡Ya puede usar BlueNotebook y empezar a escribir su primera nota!</p>
+    </section>
+
+    <section id="interface">
+        <h2>2. La interfaz principal</h2>
+        <p>La interfaz está dividida en varios paneles para adaptarse a su forma de trabajar:</p>
+        <ul>
+            <li><strong>Panel «Notas» (<code>F9</code>):</strong> situado en el extremo izquierdo, es un gestor de archivos potente e integrado, pensado para organizar todos los documentos asociados a las notas de su diario.</li>
+            <li><strong>Panel «Navegación» (<code>F6</code>):</strong> contiene el calendario, las herramientas de búsqueda y la nube de etiquetas.</li>
+            <li><strong>Panel «Esquema del documento» (<code>F7</code>):</strong> muestra la estructura de los títulos (<code>#</code>, <code>##</code>, etc.) de la nota actual. Haga clic en un título para ir a él al instante.</li>
+            <li><strong>El editor:</strong> la zona central donde escribe su texto en Markdown. Este panel siempre está visible.</li>
+            <li><strong>La vista previa HTML (<code>F5</code>):</strong> muestra el resultado final de su texto, con formato, en tiempo real.</li>
+            <li><strong>El lector (<code>F8</code>):</strong> un panel dedicado a la lectura de documentos (EPUB, PDF).</li>
+        </ul>
+        <p>Justo debajo de la barra de menús, una <strong>barra de herramientas de paneles</strong> le permite mostrar u ocultar rápidamente estos paneles con los botones <strong>Notas</strong>, <strong>Navegación</strong>, <strong>Esquema</strong>, <strong>Editor</strong>, <strong>Vista previa</strong> y <strong>Lector</strong>. El estado de estos botones (activado/desactivado) está sincronizado con las preferencias que defina en <code>Archivo > Preferencias... > Paneles</code>. También puede usar los atajos de teclado (<code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>, <code>F9</code>).</p>
+
+        <p>La <strong>barra de estado</strong>, en la parte inferior de la ventana, es una valiosa fuente de información. De izquierda a derecha encontrará:</p>
+        <ul>
+            <li>El nombre del <strong>archivo actual</strong> (ej.: <code>20250920.md</code>).</li>
+            <li>Un indicador de modificación (<code>●</code>), que aparece si su trabajo no está guardado.</li>
+            <li>Estadísticas de su documento (líneas, palabras, caracteres).</li>
+            <li>En el extremo derecho, la ruta de la <strong>carpeta de su diario</strong> y las <strong>estadísticas de indexación</strong>.
+                Haga clic en estas últimas para volver a indexar las etiquetas manualmente, lo que resulta útil si ha modificado archivos fuera de la aplicación.
+            </li>
+        </ul>
+    </section>
+
+    <section id="concept-journal">
+        <h2>3. El concepto de «nota del día»</h2>
+        <p>BlueNotebook se organiza en torno a un concepto sencillo pero potente: su diario es una carpeta de su ordenador y cada día es un archivo de texto.</p>
+        <h3>La nota del día</h3>
+        <p>En cada inicio, BlueNotebook busca en la carpeta de su diario un archivo correspondiente a la fecha del día, con un nombre en formato <code>AAAAMMDD.md</code> (por ejemplo, <code>20250920.md</code>). Si el archivo existe, lo abre automáticamente. Si no, le presenta una página nueva en blanco, lista para convertirse en la entrada del día.</p>
+        <h3>Guardar</h3>
+        <p>Al guardar (<code>Archivo > Guardar en el diario</code> o <code>Ctrl+S</code>), el contenido original de la nota del día se sobrescribe por completo con lo que hay en ese momento en el editor. ¡Tenga cuidado con esta opción!</p>
+    </section>
+
+    <section id="templates">
+        <h2>4. Gestionar y usar las plantillas</h2>
+        <p>Las plantillas son estructuras de notas ya rellenadas que le permiten empezar a trabajar rápidamente. Con BlueNotebook puede crear, usar e insertar estas estructuras recurrentes.</p>
+
+        <h3>Usar una plantilla para una nota nueva</h3>
+        <p>Cuando crea un documento con <code>Archivo > Nuevo</code> (<code>Ctrl+N</code>), se abre un cuadro de diálogo que le propone:</p>
+        <ul>
+            <li><strong>Crear un archivo en blanco:</strong> para empezar con una página en blanco.</li>
+            <li><strong>Usar una plantilla:</strong> una lista desplegable presenta todas las plantillas disponibles (archivos <code>.md</code>) de la carpeta <code>resources/templates/</code>. Al elegir una plantilla, la nota nueva se rellena con su contenido.</li>
+        </ul>
+        <p><strong>Nota:</strong> las plantillas incluidas están en francés y en inglés. Puede crear las suyas en español como se explica a continuación.</p>
+
+        <h3>Crear sus propias plantillas</h3>
+        <p>¿Usa a menudo la misma estructura de nota? ¡Conviértala en plantilla!</p>
+        <ol>
+            <li>Redacte o abra la nota que desea usar como plantilla.</li>
+            <li>Vaya al menú <code>Archivo > Guardar como plantilla...</code>.</li>
+            <li>Se abre un cuadro de diálogo para que dé un nombre a la plantilla (por ejemplo, <code>informe_semanal.md</code>).</li>
+            <li>Valide. La plantilla queda guardada y estará disponible en la lista al crear una nota nueva.</li>
+        </ol>
+
+        <h3>Insertar una plantilla en una nota existente</h3>
+        <p>¿Necesita añadir una sección estructurada (como el acta de una reunión) en medio de la nota del día?</p>
+        <ul>
+            <li>Coloque el cursor donde desea insertar el contenido.</li>
+            <li>Vaya al menú <code>Edición > Insertar una plantilla...</code>.</li>
+            <li>Elija la plantilla en el cuadro de diálogo. Su contenido se insertará en la posición del cursor.</li>
+        </ul>
+
+        <h3>Marcadores de posición dinámicos</h3>
+        <p>Para que sus plantillas sean aún más potentes, puede usar marcadores de posición que se reemplazan automáticamente al usar la plantilla. Sus nombres están en francés y deben escribirse tal cual:</p>
+        <ul>
+            <li><code>{{date}}</code>: se reemplaza por la fecha completa del día (ej.: «Martes 28 De Octubre De 2025»).</li>
+            <li><code>{{horodatage}}</code>: se reemplaza por la hora actual (ej.: «14:32»).</li>
+        </ul>
+        <p>¡No dude en modificar las plantillas existentes o en crear las suyas para adaptar BlueNotebook a sus necesidades!</p>
+    </section>
+
+    <section id="navigation-temporelle">
+        <h2>5. Navegación por el diario</h2>
+        <p>El panel «Navegación» (<code>F6</code>) le ofrece varias herramientas para viajar en el tiempo a través de sus notas.</p>
+        <ul>
+            <li><strong>El calendario:</strong> los días que tienen una nota aparecen destacados. Haga clic en una fecha para abrir la nota correspondiente.</li>
+            <li><strong>Botones de navegación:</strong> justo encima del calendario, los botones <code>◀️ Anterior</code> y <code>Siguiente ▶️</code> le llevan a la nota existente más cercana, mientras que <code>📅 Hoy</code> le devuelve a la nota del día.</li>
+        </ul>
+
+        <h3 id="raccourcis">5.1 Accesos rápidos</h3>
+        <p>Dos botones le permiten navegar rápidamente por su diario:</p>
+        <ul>
+            <li><strong>Botón «📅 Hoy»:</strong> vuelve al instante a la nota del día. Muy práctico para regresar al presente después de consultar notas antiguas.</li>
+            <li><strong>Botón «📅 Mañana»:</strong> va a la nota del día siguiente. Útil para planificar el día siguiente.</li>
+        </ul>
+        <p><em>Nota:</em> estos dos botones se encuentran en el extremo derecho de la barra de herramientas.</p>
+    </section>
+
+    <section id="images-fichiers">
+        <h2>6. Gestión de imágenes y archivos adjuntos</h2>
+        <h3 id="bookmarks">6.1 Insertar un marcador</h3>
+        <p>La función «Marcador» le permite crear enlaces enriquecidos a páginas web. BlueNotebook comprueba la URL, obtiene el título de la página y genera un enlace Markdown con formato.</p>
+        <h4>¿Cómo funciona?</h4>
+        <ol>
+            <li><strong>Iniciar la acción:</strong> vaya a <code>Insertar > 🔖 Marcador</code> o haga clic derecho en el editor y elija <code>Enlaces > 🔖 Marcador</code>.</li>
+            <li><strong>Selección de la URL:</strong>
+                <ul>
+                    <li>Si ya ha seleccionado una URL en el editor, se usará automáticamente.</li>
+                    <li>Si no, se abrirá un cuadro de diálogo para que introduzca la URL.</li>
+                </ul>
+            </li>
+            <li><strong>Comprobación y formato:</strong> la aplicación comprueba la URL en segundo plano. Si es válida, se inserta un enlace con formato.
+                <ul>
+                    <li>Si se encuentra un título de página: <code>🔖 [Bookmark | Título de la página - URL](URL)</code></li>
+                    <li>Si no se encuentra ningún título: <code>🔖 [Bookmark | URL](URL)</code></li>
+                </ul>
+            </li>
+        </ol>
+        <h3 id="images-markdown">6.2 Insertar imágenes</h3>
+        <p>Para garantizar que su diario siga siendo completo y portátil, BlueNotebook gestiona de forma sólida e inteligente las imágenes que inserta, tanto si proceden de su ordenador como de una URL remota.</p>
+        <h4>El proceso automático</h4>
+        <p>Cuando usa <code>Insertar > Imagen</code> (<code>Ctrl+Shift+I</code>), la aplicación realiza siempre las siguientes acciones en segundo plano:</p>
+        <ol>
+            <li><strong>Copia sistemática en el diario:</strong> tanto si selecciona un archivo local como una URL remota, la imagen se copia siempre en el directorio <code>images/</code> de su diario.</li>
+            <li><strong>Cambio de nombre con marca de tiempo:</strong> para evitar conflictos y conservar un rastro cronológico, la imagen copiada recibe un nombre en formato <code>AAAAMMDDHHMMSS_nombre_original.extensión</code>. Por ejemplo, <code>foto.jpg</code> se convierte en <code>20251026103000_foto.jpg</code>.</li>
+            <li><strong>Generación de Markdown en el que se puede hacer clic:</strong> el código Markdown generado tiene la forma <code>[![alt_text](ruta/image.jpg)](ruta/image.jpg)</code>. En la vista previa HTML, al hacer clic en la imagen se abre en grande en su navegador.</li>
+            <li><strong>Visualización optimizada:</strong> las imágenes insertadas en Markdown se redimensionan automáticamente para no superar los 600 px de ancho o de alto en la vista previa, conservando sus proporciones.</li>
+        </ol>
+        <h3>Las ventajas</h3>
+        <ul>
+            <li><strong>Portabilidad:</strong> su diario es totalmente autónomo. Puede mover o copiar la carpeta de su diario a otro ordenador y todas sus imágenes se seguirán mostrando, porque están incluidas.</li>
+            <li><strong>Seguridad:</strong> la imagen original de su ordenador no se modifica.</li>
+            <li><strong>Durabilidad:</strong> los enlaces a imágenes de Internet ya no corren el riesgo de «romperse» si el sitio remoto desaparece.</li>
+            <li><strong>Organización:</strong> todos los recursos visuales de su diario están centralizados en una sola carpeta.</li>
+        </ul>
+    </section>
+
+    <section id="attachements">
+        <h3>6.3 Gestión de los archivos adjuntos</h3>
+        <p>Además de las imágenes, BlueNotebook le permite adjuntar a sus notas otros tipos de archivos (PDF, documentos, archivos comprimidos, etc.). Esta función está pensada para centralizar en un solo lugar todos los recursos relacionados con su diario.</p>
+        <h4>¿Cómo insertar un archivo adjunto?</h4>
+        <ol>
+            <li>Coloque el cursor donde desea insertar el enlace al archivo adjunto.</li>
+            <li>Vaya al menú <code>Insertar > 📎 Archivo adjunto</code>.</li>
+            <li>Se abrirá un cuadro de diálogo en el que puede:
+                <ul>
+                    <li>Pegar una <strong>URL</strong> de un archivo remoto (ej.: un PDF en línea).</li>
+                    <li>Hacer clic en <strong>«Examinar...»</strong> para seleccionar un archivo de su ordenador.</li>
+                </ul>
+            </li>
+        </ol>
+        <h4>¿Qué ocurre en segundo plano?</h4>
+        <p>Al validar, BlueNotebook realiza varias acciones para garantizar la portabilidad de su diario:</p>
+        <ul>
+            <li><strong>Creación de una carpeta específica:</strong> se crea una carpeta llamada <code>attachments</code> en la raíz del directorio de su diario (si aún no existe).</li>
+            <li><strong>Copia y cambio de nombre:</strong> el archivo seleccionado (local o remoto) se copia en la carpeta <code>attachments</code>. Para una mejor organización, recibe automáticamente un nombre en formato <code>AAAAMMDD_nombre_original.extensión</code>, donde <code>AAAAMMDD</code> es la fecha de la nota en la que inserta el archivo adjunto.</li>
+            <li><strong>Inserción de un enlace Markdown:</strong> se inserta un enlace con formato en el editor, por ejemplo:<br><code>📎 [Attachement | 20251026_informe.pdf](attachments/20251026_informe.pdf)</code></li>
+        </ul>
+        <p>Gracias a este sistema, aunque mueva la carpeta de su diario a otro ordenador, todos los enlaces a sus archivos adjuntos seguirán funcionando, porque los archivos están guardados en el propio diario.</p>
+    </section>
+
+    <section id="exif-data">
+        <h3>6.4 Insertar imágenes con datos EXIF</h3>
+        <p>Para enriquecer sus notas, sobre todo en un diario de viaje, BlueNotebook puede extraer y mostrar los datos EXIF (Exchangeable image file format) contenidos en sus fotos.</p>
+        <h4>¿Cómo funciona?</h4>
+        <ol>
+            <li>Use el menú <code>Insertar > Imagen</code> para elegir una imagen local.</li>
+            <li>Después de elegir el tamaño de la imagen, la aplicación analiza el archivo.</li>
+            <li>Si encuentra datos EXIF pertinentes (coordenadas GPS, fecha, modelo de cámara, etc.), un cuadro de diálogo le preguntará: <strong>«¿Desea insertarlos debajo de la imagen?»</strong></li>
+            <li>Si acepta, se añadirá debajo de la imagen una línea de metadatos en formato Markdown, que presenta la información de forma compacta y legible.</li>
+        </ol>
+        <h4>¿Qué información se muestra?</h4>
+        <p>Si está disponible en la imagen, podrá ver:</p>
+        <ul>
+            <li><strong>Lugar:</strong> la ciudad o el pueblo se obtiene automáticamente a partir de las coordenadas GPS.</li>
+            <li><strong>Coordenadas GPS:</strong> con un enlace directo a OpenStreetMap.</li>
+            <li><strong>Fecha y hora</strong> de la toma.</li>
+            <li><strong>Información técnica:</strong> modelo de la cámara, apertura, velocidad, focal y sensibilidad ISO.</li>
+        </ul>
+        <p>Esta función convierte una simple imagen en una ficha de información completa, perfecta para recordar los detalles de cada momento capturado.</p>
+    </section>
+
+    <section id="liens-locaux">
+        <h3>6.5 Gestión inteligente de los archivos locales</h3>
+
+        <h4>Insertar enlaces locales y remotos</h4>
+        <p>El menú <code>Insertar > 🔗 Enlace</code> le permite crear enlaces no solo a sitios web, sino también a cualquier archivo local de su ordenador, garantizando a la vez la portabilidad de su diario.</p>
+
+        <h5>¿Cómo crear un enlace?</h5>
+        <ol>
+            <li>Vaya al menú <code>Insertar > 🔗 Enlace</code>. Se abre un cuadro de diálogo.</li>
+            <li><strong>Para un enlace web:</strong> rellene el campo «Texto del enlace» y pegue la URL (<code>http://...</code>) en el campo «URL o ruta».</li>
+            <li><strong>Para un archivo local:</strong>
+                <ul>
+                    <li>Haga clic en el botón <strong>«Examinar...»</strong>. Se abrirá un selector de archivos, situado de forma predeterminada en la raíz de su diario.</li>
+                    <li>Seleccione cualquier archivo (documento, imagen, nota, etc.). El campo «Texto del enlace» se rellenará automáticamente con el nombre del archivo.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h5>Gestión de la portabilidad</h5>
+        <ul>
+            <li><strong>Si el archivo ya está en su diario:</strong> se crea un enlace relativo. Su diario sigue siendo portátil.</li>
+            <li><strong>Si el archivo está fuera de su diario:</strong> un cuadro de diálogo le preguntará si desea copiarlo en el diario. Si acepta, podrá elegir una carpeta de destino (de forma predeterminada <code>notes/</code> o <code>attachments/</code>). El archivo se copiará en ella y se creará un enlace relativo. Así nunca perderá un enlace si mueve su diario.</li>
+        </ul>
+
+        <p>El enlace generado para un archivo local tiene el siguiente formato: <code>🔗 [[[Texto del enlace]]](ruta/relativa/al/archivo)</code>. El emoji 🔗 le permite identificar de un vistazo los enlaces a archivos locales, y el editor reconoce la sintaxis <code>[[[...]]]</code> para el resaltado de sintaxis, sin que deje de ser un enlace plenamente funcional en la vista previa.</p>
+        <p>Esta función le permite enlazar entre sí sus notas, documentos de referencia e imágenes de forma sencilla y sólida.</p>
+
+        <h4>Comportamiento inteligente al abrir enlaces locales</h4>
+        <p>Cuando hace clic en un enlace local en la vista previa HTML, BlueNotebook abre el archivo según su tipo. Por motivos de seguridad, siempre se le pide confirmación antes de abrirlo.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Extensión</th>
+                    <th>Acción</th>
+                    <th>Confirmación</th>
+                    <th>Ventana</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Markdown</strong></td>
+                    <td><code>.md</code>, <code>.markdown</code></td>
+                    <td>Se abre en el editor</td>
+                    <td>✓</td>
+                    <td>Editor principal</td>
+                </tr>
+                <tr>
+                    <td><strong>PDF</strong></td>
+                    <td><code>.pdf</code></td>
+                    <td>Se abre en el lector de PDF/EPUB</td>
+                    <td>✓</td>
+                    <td>Panel Lector</td>
+                </tr>
+                <tr>
+                    <td><strong>Imagen</strong></td>
+                    <td><code>.jpg</code>, <code>.png</code>, <code>.gif</code>, <code>.bmp</code>, <code>.svg</code>, <code>.webp</code></td>
+                    <td>Se abre en el visor de imágenes</td>
+                    <td>✓</td>
+                    <td>Ventana aparte</td>
+                </tr>
+                <tr>
+                    <td><strong>HTML</strong></td>
+                    <td><code>.html</code>, <code>.htm</code></td>
+                    <td>Se abre en el visor de documentos</td>
+                    <td>✓</td>
+                    <td>Ventana aparte</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>Este comportamiento garantiza una navegación fluida entre los distintos tipos de documentos de su diario. Tanto si trabaja con notas Markdown como si consulta PDF de referencia, imágenes o páginas HTML, BlueNotebook selecciona automáticamente la mejor interfaz para cada tipo de contenido.</p>
+    </section>
+
+    <section id="lecteur-epub">
+        <h2>7. El panel Lector (EPUB y PDF)</h2>
+        <p>BlueNotebook integra un potente lector de documentos que le permite consultar libros en formato <strong>EPUB</strong> y documentos <strong>PDF</strong> directamente junto a sus notas. Es la herramienta ideal para investigar, tomar notas a partir de fuentes o simplemente leer.</p>
+        <h3>Activación y apertura</h3>
+        <ul>
+            <li><strong>Activación:</strong> haga clic en el botón <strong>«Lector»</strong> de la barra de herramientas de paneles o use el atajo <code>F8</code>.</li>
+            <li><strong>Abrir un documento:</strong> vaya al menú <code>Archivo > Abrir...</code> para seleccionar un archivo <code>.epub</code> o <code>.pdf</code> de su ordenador.</li>
+            <li><strong>Comportamiento inteligente:</strong> si activa el panel «Lector» sin que haya ningún documento cargado, la aplicación le pedirá automáticamente que elija uno. La aplicación también recuerda el último documento abierto para volver a cargarlo en el próximo inicio.</li>
+        </ul>
+        <h3>Funciones del lector</h3>
+        <p>El panel Lector está dividido en dos partes: el índice a la izquierda y la zona de lectura a la derecha.</p>
+        <ul>
+            <li><strong>Navegación múltiple:</strong> navegue por el documento haciendo clic en un capítulo del <strong>índice</strong>, usando la <strong>lista desplegable</strong> situada debajo del texto o con los botones <strong>◀◀ Inicio</strong>, <strong>◀</strong>, <strong>▶</strong> y <strong>Fin ▶▶</strong>.</li>
+            <li><strong>Búsqueda integrada:</strong> use la barra de búsqueda de la parte superior para encontrar texto en todo el documento. Los botones «Siguiente» y «Anterior» le permiten recorrer las coincidencias, que aparecen resaltadas.</li>
+            <li><strong>Selección de texto y copia:</strong> puede seleccionar texto con el ratón en los documentos EPUB y PDF. Al hacer clic derecho se abre un menú contextual con opciones para copiar el texto seleccionado o seleccionarlo todo. En los PDF, también puede copiar el texto de la página entera.</li>
+            <li><strong>Gestión de las imágenes:</strong> si hace clic derecho en una imagen (en un EPUB o un PDF), el menú contextual le propone guardarla (convertida a JPEG de forma predeterminada) o copiarla al portapapeles. La aplicación recuerda la última carpeta utilizada.</li>
+            <li><strong>Optimización del espacio:</strong> haga clic en el botón <code>◀</code> o <code>▶</code>, a la izquierda de la barra de búsqueda, para ocultar o mostrar el índice y ampliar el espacio de lectura.</li>
+            <li><strong>Información contextual:</strong> el título del documento, su autor y su posición actual (Capítulo: X / Y) se muestran de forma permanente.</li>
+            <li><strong>Zoom dinámico:</strong> mantenga pulsada la tecla <code>Ctrl</code> y use la <strong>rueda del ratón</strong> para ampliar o reducir la página.</li>
+        </ul>
+    </section>
+
+    <section id="gestion-notes">
+        <h2>8. La gestión de las notas (explorador de archivos)</h2>
+        <p>El panel «Notas» (<code>F9</code>), situado en el extremo izquierdo, es un auténtico explorador de archivos integrado en BlueNotebook, pensado para organizar todos los documentos, ideas y recursos que no están vinculados a una fecha concreta. Convierte su diario en un verdadero «segundo cerebro».</p>
+
+        <h4>Funciones clave del panel «Notas»</h4>
+        <ul>
+            <li><strong>Exploración de archivos:</strong> muestra una vista en árbol de la carpeta especial <code>notes/</code> de su diario. En ella puede crear una jerarquía de subcarpetas para organizar sus proyectos, investigaciones o colecciones de documentos. El ancho del panel se puede ajustar a sus necesidades.</li>
+            <li><strong>Filtrado inteligente:</strong> la vista solo muestra los tipos de archivos pertinentes:
+                <ul>
+                    <li><strong>Texto:</strong> <code>.md</code>, <code>.txt</code></li>
+                    <li><strong>Documentos:</strong> <code>.pdf</code>, <code>.epub</code>, <code>.html</code> (se puede abrir en el editor)</li>
+                    <li><strong>Multimedia:</strong> imágenes (<code>.jpg</code>, <code>.png</code>), vídeos (<code>.mp4</code>) y audio (<code>.mp3</code>).</li>
+                </ul>
+            </li>
+            <li><strong>Personalización visual:</strong>
+                <ul>
+                    <li><strong>Color de las carpetas:</strong> haga clic derecho en una carpeta y elija <code>🎨 Color de la carpeta</code> para distinguirla visualmente con uno de los 10 colores. La elección se guarda.</li>
+                    <li><strong>Zoom:</strong> mantenga pulsada la tecla <code>Ctrl</code> y use la rueda del ratón para aumentar o reducir el tamaño del texto del árbol.</li>
+                </ul>
+            </li>
+            <li><strong>Persistencia:</strong> la aplicación recuerda la última carpeta seleccionada y la vuelve a abrir automáticamente en el próximo inicio.</li>
+        </ul>
+
+        <h3 id="notes-recherche">8.1 Búsqueda y ordenación</h3>
+        <p>Para moverse mejor por sus notas, el panel incluye herramientas de búsqueda y ordenación.</p>
+        <ul>
+            <li><strong>Barra de búsqueda:</strong> situada en la parte superior del panel, le permite filtrar el árbol. La búsqueda no distingue mayúsculas ni acentos. Pulse <code>Intro</code> o el botón «Buscar» para aplicar el filtro. Un botón de borrado restablece la vista.</li>
+            <li><strong>Ordenación por columna:</strong> haga clic en los encabezados de las columnas («Nombre», «Tamaño», «Última modificación») para ordenar los archivos y las carpetas. Un segundo clic en el mismo encabezado invierte el orden.</li>
+        </ul>
+
+        <h3 id="notes-colonnes">8.2 Mostrar las columnas de detalles</h3>
+        <p>De forma predeterminada, solo se muestra el nombre de los archivos. Puede mostrar información adicional:</p>
+        <ul>
+            <li>Use el atajo de teclado <code>Ctrl+M</code> para mostrar u ocultar las columnas «Tamaño», «Tipo» y «Última modificación».</li>
+        </ul>
+
+        <h3 id="notes-operations">8.3 Operaciones con archivos y carpetas (menú contextual)</h3>
+        <p>Al hacer clic derecho en el panel «Notas» se abre un menú contextual que se adapta a lo que haya seleccionado.</p>
+        <p><strong>En una carpeta:</strong></p>
+        <ul>
+            <li><strong><code>Nueva nota...</code>:</strong> crea un archivo <code>.md</code>, le pide un nombre y lo abre en el editor.</li>
+            <li><strong><code>Crear una subcarpeta...</code>:</strong> crea un directorio nuevo dentro de la carpeta seleccionada.</li>
+            <li><strong><code>Importar un archivo...</code>:</strong> copia un archivo de su ordenador, o lo descarga desde una URL, en la carpeta seleccionada.</li>
+            <li><strong><code>Importar PDF -> Markdown</code> / <code>Importar HTML -> Markdown</code>:</strong> convierte un documento y guarda el resultado en la carpeta seleccionada.</li>
+            <li><strong><code>Expandir todo</code> / <code>Contraer todo</code>:</strong> expande o contrae todo el árbol de una carpeta.</li>
+            <li><strong><code>Cortar</code> / <code>Copiar</code> / <code>Pegar</code>:</strong> gestione sus archivos con las operaciones habituales del portapapeles.</li>
+            <li><strong><code>Cambiar nombre...</code> / <code>Eliminar...</code>:</strong> al eliminar se muestra una confirmación que le avisa si la carpeta no está vacía y cuántos elementos contiene.</li>
+        </ul>
+        <p><strong>En un archivo:</strong></p>
+        <ul>
+            <li><strong><code>Abrir</code>:</strong> abre el archivo en el panel adecuado (Editor, Lector) o, si es multimedia, con la aplicación predeterminada de su sistema.</li>
+            <li>Los archivos <code>.html</code> se abren directamente en el editor Markdown.</li>
+            <li>También están disponibles las opciones <code>Cortar</code>, <code>Copiar</code>, <code>Cambiar nombre...</code> y <code>Eliminar...</code>.</li>
+        </ul>
+        <p><strong>En una zona vacía:</strong></p>
+        <ul>
+            <li><strong><code>Crear una carpeta...</code>:</strong> crea una carpeta nueva en la raíz del directorio <code>notes/</code>.</li>
+            <li><strong><code>Pegar</code>:</strong> pega un archivo o una carpeta copiados o cortados previamente.</li>
+        </ul>
+    </section>
+
+    <section id="integrations">
+        <h2>9. Integraciones (el tiempo, YouTube, etc.)</h2>
+        <p>BlueNotebook puede interactuar con servicios externos para enriquecer sus notas. Estas funciones se encuentran en el menú <code>Integraciones</code>.</p>
+
+        <h3 id="meteo">9.1 Insertar el tiempo del día</h3>
+        <p>Añada las condiciones meteorológicas actuales a sus notas diarias: perfecto para un cuaderno de bitácora o para dar contexto a sus textos.</p>
+        <ol>
+            <li><strong>Configuración inicial:</strong> antes de usar esta función, debe configurarla.
+                <ul>
+                    <li>Vaya a <code>Archivo > Preferencias... > Integraciones</code>.</li>
+                    <li>En la sección «Tiempo de Weatherapi.com», introduzca su <strong>Ciudad</strong> y su <strong>Clave API</strong>. Puede obtener una clave API gratuita en el sitio <a href="https://www.weatherapi.com" target="_blank">weatherapi.com</a>.</li>
+                    <li>Valide las preferencias. Estos datos se guardan localmente.</li>
+                </ul>
+            </li>
+            <li><strong>Inserción:</strong>
+                <ul>
+                    <li>Coloque el cursor en el lugar deseado del editor.</li>
+                    <li>Vaya al menú <code>Integraciones > Tiempo de Weatherapi.com</code>.</li>
+                    <li>Se insertará en su nota una línea en formato Markdown con un emoji y la información del tiempo (temperatura, condiciones, viento, humedad).</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3 id="gpx-trace">9.2 Integrar un recorrido GPX</h3>
+        <p>Para los aficionados al senderismo, la bicicleta o los viajes, BlueNotebook permite integrar un mapa de su recorrido directamente desde un archivo GPX.</p>
+        <ol>
+            <li>Vaya al menú <code>Integraciones > Recorrido GPX</code>.</li>
+            <li>Se abre un cuadro de diálogo en el que puede:
+                <ul>
+                    <li>Pegar una <strong>URL</strong> de un archivo GPX en línea.</li>
+                    <li>Hacer clic en <strong>«Examinar...»</strong> para seleccionar un archivo GPX de su ordenador.</li>
+                </ul>
+            </li>
+            <li>Elija después el <strong>ancho</strong> de la imagen del mapa en píxeles.</li>
+            <li>La aplicación hará automáticamente lo siguiente:
+                <ul>
+                    <li>Analizar el archivo GPX para extraer el trazado y la fecha y hora de inicio y fin.</li>
+                    <li>Guardar una copia del archivo GPX en la carpeta <code>gpx/</code> de su diario.</li>
+                    <li>Generar una imagen de mapa estático (<code>.png</code>) con el trazado y un marcador de salida, y guardarla en la carpeta <code>images/</code>.</li>
+                    <li>Insertar un bloque de texto en formato Markdown en su nota.</li>
+                </ul>
+            </li>
+        </ol>
+        <p>El resultado es una imagen de su recorrido en la que puede hacer clic para abrir el mapa en OpenStreetMap, con un marcador en el punto de salida. La leyenda contiene el nombre del lugar (con enlace), la fecha y hora de salida y la duración total del recorrido.</p>
+
+        <h3 id="cartes-gps">9.3 Integrar un mapa estático (GPS)</h3>
+        <p>Puede generar e insertar un mapa estático directamente en sus notas a partir de coordenadas GPS. Esta función es ideal para documentar lugares de viaje, excursiones o puntos de interés.</p>
+        <ol>
+            <li>Vaya al menú <code>Integraciones > Mapa GPS</code>.</li>
+            <li>Un cuadro de diálogo le pedirá la <strong>Latitud</strong> y la <strong>Longitud</strong>. También puede seleccionar un texto con el formato <code>[46.514, 0.338]</code> en el editor antes de iniciar la acción para rellenar los campos.</li>
+            <li>Elija después el <strong>ancho</strong> de la imagen del mapa en píxeles.</li>
+            <li>La aplicación hará lo siguiente:
+                <ul>
+                    <li>Contactar con un servicio de geolocalización para encontrar el nombre del lugar más cercano (ej.: «Ligugé»).</li>
+                    <li>Generar una imagen de mapa estático (un archivo <code>.png</code>) y guardarla en la carpeta <code>images/</code> de su diario.</li>
+                    <li>Insertar un bloque de texto en formato Markdown en su nota.</li>
+                </ul>
+            </li>
+        </ol>
+        <p>El resultado es una imagen con un enlace a OpenStreetMap (con un marcador en el lugar), acompañada de una leyenda clara que indica las coordenadas y el nombre del lugar, también con enlace.</p>
+        <pre><code>[![Mapa de Poitiers...](images/20251026_carte_Poitiers.png)](https://www.openstreetmap.org/...)
+
+**GPS:** [46.58, 0.34] - [Poitiers](https://www.openstreetmap.org/...)</code></pre>
+
+        <h3 id="youtube-video">9.4 Integrar un vídeo de YouTube</h3>
+        <p>Puede integrar fácilmente un vídeo o una lista de reproducción de YouTube en sus notas, con una miniatura que enlaza con el sitio de YouTube.</p>
+        <ol>
+            <li>Vaya al menú <code>Integraciones > Vídeo de YouTube</code>.</li>
+            <li>Si ya ha seleccionado una URL de YouTube (vídeo o lista de reproducción) en el editor, se usará automáticamente.</li>
+            <li>Si no, se abrirá un cuadro de diálogo con el mensaje «Introduzca la URL del vídeo o de la lista de reproducción de YouTube:». Pegue en él su enlace.</li>
+            <li>La aplicación detecta automáticamente si se trata de un vídeo o de una lista de reproducción e inserta un bloque de texto en formato Markdown con:
+                <ul>
+                    <li>Para un <strong>vídeo</strong>: el título y la miniatura.</li>
+                    <li>Para una <strong>lista de reproducción</strong>: el título, el autor, el número de pistas y la miniatura.</li>
+                </ul>
+            </li>
+        </ol>
+        <p><strong>Consejo:</strong> puede activar o desactivar esta función en <code>Archivo > Preferencias... > Integraciones</code>.</p>
+
+        <h4 id="youtube-transcript">9.4.1 Obtener la transcripción</h4>
+        <p>Para enriquecer aún más sus notas, BlueNotebook puede obtener automáticamente la transcripción de un vídeo de YouTube, si está disponible.</p>
+        <ol>
+            <li><strong>Proceso automático:</strong> cuando integra un vídeo, la aplicación comprueba en segundo plano si existe una transcripción (en francés o en inglés). Esta búsqueda no bloquea la interfaz, y el mensaje <code>Obteniendo la transcripción...</code> aparece en la barra de estado.</li>
+            <li><strong>Propuesta al usuario:</strong> si se encuentra una transcripción, aparece un cuadro de diálogo: <code>Existe una transcripción en '{idioma}' para este vídeo. ¿Desea añadirla?</code></li>
+            <li><strong>Inserción con formato:</strong> si acepta, el texto de la transcripción, organizado en párrafos, se añade debajo del bloque del vídeo, precedido del título <code>**Transcripción del vídeo de YouTube**</code>.</li>
+        </ol>
+        <p>Esta función es muy útil para tomar notas, buscar palabras clave en un vídeo o conservar por escrito un contenido oral.</p>
+        <p><strong>Configuración:</strong> puede controlar esta función en <code>Archivo > Preferencias... > Integraciones</code> con la casilla <strong>«Permitir mostrar las transcripciones de vídeos de YouTube en el editor Markdown»</strong>. Esta opción solo está activa si la integración principal de YouTube está permitida.</p>
+
+        <h3 id="quote-of-the-day">9.5 Insertar la cita del día</h3>
+        <p><strong>Atención:</strong> este servicio solo está disponible cuando la aplicación está en francés. En español, el menú <code>Integraciones > Cita del día</code> muestra el mensaje «Este servicio no está disponible en su idioma.», y la opción «Mostrar la cita del día al iniciar» de las preferencias no tiene efecto.</p>
+        <p>Cuando la aplicación está en francés:</p>
+        <ul>
+            <li><strong>Al iniciar:</strong> si la opción está activada, una ventana muestra la cita del día.</li>
+            <li><strong>Manualmente:</strong> el menú inserta la cita del día (con formato de cita Markdown) en la posición del cursor.</li>
+        </ul>
+
+        <h3 id="astro-du-jour">9.6 Insertar los datos astronómicos del día</h3>
+        <p>Añada las horas de salida y puesta del sol y la fase de la luna para la ciudad que elija: ideal para un cuaderno de bitácora o para anotar las condiciones del día.</p>
+        <ol>
+            <li><strong>Configuración inicial:</strong> antes de usar esta función, debe configurarla.
+                <ul>
+                    <li>Vaya a <code>Archivo > Preferencias... > Integraciones</code>.</li>
+                    <li>En el campo «Ciudad para Sol y Luna», introduzca el nombre de su ciudad y haga clic en <strong>«Buscar»</strong>. La aplicación encontrará automáticamente la latitud y la longitud.</li>
+                    <li>Valide las preferencias. Estos datos se guardan localmente.</li>
+                </ul>
+            </li>
+            <li><strong>Inserción:</strong>
+                <ul>
+                    <li>Coloque el cursor en el lugar deseado del editor.</li>
+                    <li>Vaya al menú <code>Integraciones > Astronomía del día</code>.</li>
+                    <li>Se insertará en su nota un bloque de texto en formato Markdown con la información de su ciudad (salida y puesta del sol, fase de la luna).</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3 id="pdf-to-markdown">9.7 Convertir un PDF a Markdown</h3>
+        <p>Esta potente integración le permite transformar el texto de un archivo PDF (local o remoto) en un documento Markdown limpio y editable. Es la herramienta perfecta para extraer el contenido de artículos, informes o documentos que desee archivar y consultar en su diario.</p>
+        <ol>
+            <li>Vaya al menú <code>Integraciones > Conversión PDF-Markdown</code> o haga clic derecho en una carpeta del panel «Notas» y elija <code>Importar PDF -> Markdown</code>.</li>
+            <li>Se abre un cuadro de diálogo en el que puede indicar la ruta de un archivo PDF local (con el botón «Examinar...») o pegar la URL de un PDF en línea.</li>
+            <li>Después de validar, la aplicación descarga y analiza el PDF en segundo plano.</li>
+            <li>Al terminar la conversión, el contenido Markdown se carga en el editor o se guarda como un archivo nuevo en la carpeta que haya elegido, listo para modificarlo y anotarlo.</li>
+        </ol>
+        <p><strong>Nota:</strong> esta función se basa en la biblioteca <code>pymupdf4llm</code>. La calidad de la conversión depende de la estructura del PDF original (los PDF basados en texto funcionan mejor que los basados en imágenes).</p>
+
+        <h3 id="url-to-markdown">9.8 Convertir una URL/HTML a Markdown</h3>
+        <p>Transforme cualquier página web o archivo HTML local en una nota Markdown limpia y legible. Esta función es ideal para archivar artículos de blog, documentación técnica o cualquier otra página web que desee conservar y anotar.</p>
+        <ol>
+            <li>Vaya al menú <code>Integraciones > Conversión URL(HTML)-Markdown</code>.</li>
+            <li>Se abre un cuadro de diálogo. Si había seleccionado una URL en el editor, ya aparecerá rellenada. También puede pegar una URL o buscar en su disco un archivo <code>.html</code>.</li>
+            <li>Puede ajustar la conversión con varias opciones:
+                <ul>
+                    <li><strong>Añadir el título con #:</strong> añade automáticamente el título de la página como título de nivel 1 al principio del documento.</li>
+                    <li><strong>Conservar los enlaces Markdown:</strong> conserva todos los hipervínculos de la página original.</li>
+                    <li><strong>Usar Readability para limpiar:</strong> es la opción más potente. Usa un algoritmo para extraer solo el contenido principal del artículo, eliminando publicidad, menús y otros elementos superfluos.</li>
+                </ul>
+            </li>
+            <li>Después de validar, una ventana le pregunta dónde guardar el nuevo archivo <code>.md</code> (de forma predeterminada, en la carpeta <code>notes/</code> de su diario).</li>
+            <li>El archivo se crea y se abre inmediatamente en el editor, listo para usarlo.</li>
+        </ol>
+
+        <h3 id="livre-isbn">9.9 Libro por ISBN — Metadatos de Google Books</h3>
+        <p>Inserte automáticamente en la nota del día una ficha completa de un libro (portada, autor, editorial, resumen, etc.) con solo introducir su ISBN.</p>
+        <p>Esta función usa la <strong>API de Google Books</strong> (sin clave ni autenticación). Si el libro no se encuentra en Google Books, se <strong>busca automáticamente en Open Library</strong>.</p>
+        <h4>Uso</h4>
+        <ol>
+            <li>Vaya al menú <code>Integraciones &gt; Libro por ISBN</code>.</li>
+            <li>Un cuadro de diálogo le pide el ISBN del libro (10 o 13 dígitos, con o sin guiones).</li>
+            <li>Valide. BlueNotebook inicia la búsqueda en segundo plano.</li>
+            <li>Si se encuentra el libro, se inserta en el editor un bloque Markdown con:
+                <ul>
+                    <li>El <strong>título</strong> del libro (con enlace a la ficha de Google Books u Open Library)</li>
+                    <li>La <strong>portada</strong> en miniatura</li>
+                    <li>El <strong>autor</strong>, la <strong>editorial</strong>, la <strong>fecha de publicación</strong> y el número de <strong>páginas</strong></li>
+                    <li>El <strong>ISBN-13</strong> (y el ISBN-10 si está disponible)</li>
+                    <li>Un <strong>resumen</strong> (limitado a 500 caracteres, con el enlace «Leer más»)</li>
+                    <li>La <strong>fuente</strong> utilizada (Google Books u Open Library)</li>
+                </ul>
+            </li>
+        </ol>
+        <p><strong>Nota:</strong> no se necesita ninguna configuración previa. Esta integración funciona sin clave API.</p>
+
+        <h3 id="discogs-album">9.10 Álbum de música — Metadatos de Discogs</h3>
+        <p>Inserte automáticamente en su nota una ficha completa de un álbum de música (portada, artista, sello, lista de pistas, vídeos de YouTube, etc.) con solo introducir el código de barras del álbum o su identificador de Discogs.</p>
+        <p>Esta función usa la <strong>API de Discogs</strong>. Se necesita un <strong>token de Discogs</strong>: configúrelo en <code>Archivo &gt; Preferencias... &gt; Integraciones</code>, en el campo <strong>DISCOGS TOKEN</strong>.</p>
+        <h4>Uso</h4>
+        <ol>
+            <li>Vaya al menú <code>Integraciones &gt; Álbum de música Discogs</code>.</li>
+            <li>Un cuadro de diálogo le pide que introduzca:
+                <ul>
+                    <li>El <strong>código de barras</strong> del álbum (EAN/UPC, ej.: <code>5 099703 203226</code>, con o sin espacios)</li>
+                    <li>O el <strong>release ID de Discogs</strong> (ej.: <code>r29696215</code>, <code>[r29696215]</code> o simplemente <code>29696215</code>)</li>
+                </ul>
+            </li>
+            <li>Valide. BlueNotebook inicia la búsqueda en segundo plano.</li>
+            <li>Si se encuentra el álbum, se inserta en el editor un bloque Markdown con:
+                <ul>
+                    <li>La <strong>etiqueta</strong> <code>@@Musique</code>, el <strong>nombre del artista</strong> en negrita y el <strong>título del álbum</strong> con enlace a la ficha de Discogs</li>
+                    <li>La <strong>portada</strong> del álbum</li>
+                    <li>El <strong>sello</strong>, el <strong>formato</strong>, el <strong>país</strong>, el <strong>año de lanzamiento</strong> y el género o los <strong>géneros</strong></li>
+                    <li>La <strong>lista de pistas</strong> en forma de tabla (posición, título, artista, álbum, duración)</li>
+                    <li>La <strong>lista de vídeos de YouTube</strong> proporcionados por Discogs</li>
+                </ul>
+            </li>
+        </ol>
+        <h4>Configuración</h4>
+        <p>Antes de usar esta integración, introduzca su token en <code>Archivo &gt; Preferencias... &gt; Integraciones</code>, en el campo <strong>DISCOGS TOKEN</strong> (campo de 50 caracteres, con el contenido oculto).</p>
+        <p>Para obtener un token gratuito, cree una cuenta en <a href="https://www.discogs.com" target="_blank">discogs.com</a> y vaya a los ajustes para desarrolladores (<em>Developers settings</em>) para generar un <em>Personal access token</em>.</p>
+    </section>
+
+    <section id="recherche-avancee">
+        <h2>10. Búsqueda y navegación avanzadas por etiquetas</h2>
+        <p>El panel «Navegación» incluye potentes herramientas para encontrar su información: la nube de etiquetas y un campo de búsqueda.</p>
+
+        <h3>La nube de etiquetas</h3>
+        <p>Debajo del calendario encontrará la nube de etiquetas:</p>
+        <ul>
+            <li><strong>☁️ Nube de etiquetas:</strong> muestra las etiquetas (<code>@@palabra</code>) que usa con más frecuencia. Cuanto más frecuente es una etiqueta, más grande aparece.</li>
+        </ul>
+        <p><strong>Interacción:</strong> haga clic en una etiqueta de la nube para insertarla automáticamente en el campo de búsqueda e <strong>iniciar la búsqueda de inmediato</strong>.</p>
+        <p><strong>Atención:</strong> no todas las etiquetas aparecen en la nube, solo las más frecuentes. No obstante, puede buscar cualquier etiqueta escribiéndola directamente en el campo de búsqueda.</p>
+
+        <h3>El campo de búsqueda</h3>
+        <p>Situado debajo del calendario, este campo le permite hacer una búsqueda precisa. Está pensado para ser rápido y eficaz.</p>
+        <ul>
+            <li><strong>Buscar una etiqueta:</strong> debe empezar su búsqueda con <code>@@</code> (ej.: <code>@@proyecto</code>).</li>
+            <li><strong>Lista de etiquetas:</strong> haga clic en el botón <code>▼</code>, a la derecha del campo, para mostrar la lista de todas sus etiquetas. Al hacer clic en una etiqueta de la lista, se selecciona y la <strong>búsqueda se inicia automáticamente</strong>.</li>
+            <li><strong>Borrar la búsqueda:</strong> haga clic en el icono que aparece a la derecha, dentro del campo, para borrar su contenido.</li>
+        </ul>
+
+        <h3>El panel de resultados de búsqueda</h3>
+        <p>El panel de resultados siempre está visible en el panel «Navegación», justo debajo de la nube de etiquetas, y ocupa todo el espacio restante. Cada línea corresponde a una coincidencia y tiene dos columnas: «Fecha» y «Texto». El texto mostrado es <strong>todo el final de la línea</strong> donde se ha encontrado la etiqueta. De forma predeterminada, los resultados se ordenan del más reciente al más antiguo (puede invertir el orden haciendo clic en el encabezado «Fecha»).</p>
+        <p><strong>Varias etiquetas en la misma línea:</strong> cada etiqueta se indexa por separado. Por ejemplo, la línea <code>@@TODO @@Darktable Ordenar las fotos</code> se encuentra al buscar <code>@@TODO</code> (texto mostrado: «@@Darktable Ordenar las fotos»), pero también al buscar <code>@@Darktable</code> (texto mostrado: «Ordenar las fotos»). Si no hay nada después de la etiqueta, se muestra el texto que la precede: <code>Comprar pan @@TODO</code> da «Comprar pan».</p>
+        <p><strong>Comportamiento predeterminado y búsqueda:</strong></p>
+        <ul>
+            <li><strong>De forma predeterminada</strong>, si no se ha hecho ninguna búsqueda, este panel muestra la lista de tareas <code>@@TODO</code> con el título «✔ Lista de tareas @@TODO».</li>
+            <li>En cuanto se <strong>inicia una búsqueda</strong>, el título pasa a ser «🔍 Resultados de la búsqueda» y el panel muestra los resultados correspondientes.</li>
+            <li>Si vuelve a buscar la etiqueta <code>@@TODO</code>, el título vuelve a ser «✔ Lista de tareas @@TODO».</li>
+        </ul>
+        <p><strong>Interacción:</strong> haga doble clic en una línea de resultado para abrir la nota correspondiente <strong>directamente en la línea correcta</strong> en el editor.</p>
+        <p><strong>Actualizar el índice:</strong> puede volver a indexar las etiquetas manualmente haciendo clic en:</p>
+        <ul>
+            <li>El título principal del panel: <strong>«Navegación del diario»</strong>.</li>
+            <li>El título del panel de resultados: <strong>«✔ Lista de tareas @@TODO»</strong> o <strong>«🔍 Resultados de la búsqueda»</strong>.</li>
+        </ul>
+
+        <h3>Búsqueda de texto completo en el diario</h3>
+        <p>Para encontrar una palabra o una expresión en todo el diario, y no solo una etiqueta, use el campo «Buscar en el diario», precedido de una lupa, en el centro de la barra de herramientas. Escriba su texto y pulse <strong>Intro</strong>: se abre la ventana de búsqueda con los resultados.</p>
+        <ul>
+            <li><strong>Notas (<code>.md</code>, <code>.markdown</code>, <code>.txt</code>):</strong> se busca en su contenido.</li>
+            <li><strong>Documentos PDF, EPUB y HTML:</strong> se busca solo en el nombre del archivo.</li>
+            <li><strong>Opciones de búsqueda:</strong> de forma predeterminada, se ignoran las mayúsculas y los acentos (<code>jardin</code> encuentra «Jardín» y <code>manana</code> encuentra «mañana»). Marque <strong>Distinguir mayúsculas y minúsculas</strong> o <strong>Distinguir acentos</strong> para tenerlos en cuenta y vuelva a iniciar la búsqueda.</li>
+            <li><strong>Vista previa:</strong> seleccione una línea para mostrar la nota. La primera coincidencia se resalta en verde y las siguientes en rojo, sea cual sea la palabra buscada.</li>
+            <li><strong>Abrir un resultado:</strong> haga doble clic en una línea o use el botón <strong>Abrir</strong>. Una nota se abre en el editor, en la primera coincidencia; un PDF o un EPUB se abre en el lector; un archivo HTML se abre en una ventana aparte.</li>
+            <li><strong>Mostrar todo:</strong> en la ventana de búsqueda, inicie una búsqueda con el campo vacío o con <code>*</code>.</li>
+        </ul>
+        <h4>Combinar varias palabras</h4>
+        <table>
+            <thead>
+                <tr><th>Texto introducido</th><th>Documentos encontrados</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>pan levadura</code></td><td>Contienen las dos palabras, en cualquier lugar y en cualquier orden (equivale a <code>pan AND levadura</code>)</td></tr>
+                <tr><td><code>pan OR bollo</code></td><td>Contienen al menos una de las dos palabras</td></tr>
+                <tr><td><code>"pan de masa madre"</code></td><td>Contienen la expresión exacta</td></tr>
+                <tr><td><code>pan -levadura</code></td><td>Contienen «pan» pero no «levadura» (equivale a <code>pan NOT levadura</code>)</td></tr>
+                <tr><td><code>pan levadura OR bollo</code></td><td>Contienen «pan» y «levadura», o bien «bollo»</td></tr>
+                <tr><td><code>@@TODO pan</code></td><td>Contienen la etiqueta y la palabra</td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li>Los operadores <code>AND</code>, <code>OR</code> y <code>NOT</code> se escriben en inglés y en mayúsculas. También se admiten las formas francesas <code>ET</code>, <code>OU</code> y <code>SAUF</code>, pero no existe una forma española: <code>Y</code>, <code>O</code> y <code>NO</code> se buscan como palabras normales.</li>
+            <li>Sin comillas, <code>pan de masa madre</code> encuentra los documentos que contienen las cuatro palabras por separado. Ponga entre comillas dobles (<code>"</code>) una expresión o un texto Markdown como <code>"- [ ]"</code>. Las comillas « » no sirven para esto.</li>
+            <li>Una palabra también se encuentra dentro de otra: <code>arte</code> encuentra «cartel».</li>
+        </ul>
+        <p>La ventana se cierra al abrir un documento, pero los resultados se conservan: pulse <code>Ctrl+R</code> en cualquier momento para volver a mostrarla. Solo se tiene en cuenta el texto guardado: guarde su nota antes de buscar en ella.</p>
+    </section>
+
+    <section id="menus">
+        <h2>11. Recorrido por los menús</h2>
+        <p>Esta es una guía visual de todas las funciones accesibles desde la barra de menús.</p>
+        <pre><code>
+Archivo
+├── Nuevo (Ctrl+N): crea un archivo nuevo, en blanco o a partir de una plantilla.
+├── Abrir... (Ctrl+O): abre un archivo (Markdown, EPUB, PDF) y lo muestra en el panel adecuado (editor o lector).
+├── ---
+├── Guardar en el diario (Ctrl+S): guarda la nota en el directorio del diario.
+├── Guardar como plantilla...: guarda el documento actual como una plantilla nueva reutilizable.
+├── Guardar como... (Ctrl+Shift+S): guarda la nota actual en un archivo nuevo de su elección.
+├── ---
+├── Abrir diario: permite seleccionar una carpeta nueva que servirá de diario.
+├── Copia de seguridad del diario...: crea un archivo ZIP completo de su diario actual.
+├── Restaurar diario...: restaura un diario desde un archivo ZIP.
+├── ---
+├── Exportar a HTML...: exporta la nota a un archivo HTML.
+├── Exportar a PDF...: exporta la nota actual a un archivo PDF.
+├── Exportar diario a EPUB...: crea un libro electrónico en formato EPUB de su diario.
+├── Exportar diario a PDF...: crea un documento PDF de su diario, con selección de fechas, título y autor.
+├── ---
+├── Preferencias...: abre la ventana de personalización de la aplicación.
+├── ---
+└── Salir (Ctrl+Q): cierra BlueNotebook.
+
+Edición
+├── Insertar una plantilla...: inserta el contenido de una plantilla en la posición del cursor.
+├── ---
+├── Deshacer (Ctrl+Z): deshace la última acción.
+├── Rehacer (Ctrl+Y): restablece la última acción deshecha.
+├── ---
+├── Buscar (Ctrl+F): busca texto en el editor.
+└── Buscar en el diario... (Ctrl+R): muestra la ventana de búsqueda de texto completo.
+
+Formato
+├── Títulos
+│   ├── Nivel 1 (#)
+│   ├── Nivel 2 (##)
+│   ├── Nivel 3 (###)
+│   ├── Nivel 4 (####)
+│   └── Nivel 5 (#####)
+├── Estilo de texto
+│   ├── Negrita (**texto**) (Ctrl+B)
+│   ├── Cursiva (*texto*)
+│   ├── Tachado (~~texto~~)
+│   └── Resaltado (==texto==)
+├── Código
+│   ├── Monoespaciado (en línea)
+│   └── Bloque de código
+├── Listas
+│   ├── • Lista sin ordenar
+│   ├── 1. Lista ordenada
+│   └── ☑️ Lista de tareas
+├── ---
+└── Restablecer (borrar el formato): elimina todo el formato Markdown de la selección.
+
+Insertar
+├── Imagen (Ctrl+Shift+I): inserta una imagen con la sintaxis Markdown `!`. Copia las imágenes en el diario.
+├── 🔗 Enlace: abre un cuadro de diálogo para crear un enlace a un sitio web o a un archivo local (con copia en el diario si es necesario).
+├── &lt;&gt; Enlace URL/correo electrónico: encierra entre `&lt; &gt;` la URL o el correo electrónico seleccionado para que se pueda hacer clic en él.
+├── 📎 Archivo adjunto: inserta un enlace a un archivo adjunto (local o remoto), copiado en el directorio `attachments` del diario.
+├── 🔖 Marcador: crea un enlace enriquecido a una página web y obtiene automáticamente su título.
+├── ---
+├── Línea horizontal: inserta una línea de separación `---`.
+├── Comentario HTML
+├── Tabla
+├── Cita
+├── ---
+├── Etiqueta (@@): inserta una etiqueta `@@` o convierte la selección en etiqueta.
+├── Marca de hora: inserta la hora actual (HH:MM).
+├── ---
+└── Emoji: abre un submenú para insertar emojis.
+
+Integraciones
+├── Cita del día: inserta la cita del día (solo disponible cuando la aplicación está en francés).
+├── Recorrido GPX: genera un mapa a partir de un archivo GPX.
+├── Mapa GPS: genera e inserta un mapa estático a partir de coordenadas GPS.
+├── Vídeo de YouTube: inserta un vídeo o una lista de reproducción de YouTube con su miniatura a partir de una URL.
+├── Tiempo de Weatherapi.com: inserta las condiciones meteorológicas actuales (temperatura, condiciones, viento, humedad).
+├── Astronomía del día: inserta los datos astronómicos del día (salida y puesta del sol, fase lunar).
+├── Libro por ISBN: inserta una ficha completa de un libro (portada, autor, editorial, resumen, etc.) a partir de su ISBN mediante Google Books.
+├── Álbum de música Discogs: inserta una ficha completa de un álbum de música (portada, sello, lista de pistas, vídeos de YouTube) mediante la API de Discogs, a partir de un código de barras o de un release ID.
+├── Conversión PDF-Markdown: convierte un archivo PDF en texto Markdown.
+└── Conversión URL(HTML)-Markdown: convierte una página web en texto Markdown.
+
+Ayuda
+├── Documentación en línea: abre este manual.
+└── Acerca de: muestra información sobre la aplicación, su versión y su licencia.
+        </code></pre>
+    </section>
+
+    <section id="exportation-fichiers">
+        <h2>12. Exportación</h2>
+
+        <h3 id="export-html-single">12.1 Exportar a HTML (archivo individual)</h3>
+        <p>Esta función le permite exportar el contenido de la nota Markdown abierta a un archivo HTML estático. Es ideal para compartir rápidamente una nota o consultarla en un navegador web.</p>
+        <ul>
+            <li><strong>Acceso:</strong> menú <code>Archivo > Exportar a HTML...</code>.</li>
+            <li><strong>Nombre del archivo:</strong> se sugiere un nombre predeterminado, basado en el nombre de su nota y la fecha del día.</li>
+            <li><strong>Memorización:</strong> la aplicación recuerda el último directorio de exportación utilizado para facilitar las próximas exportaciones.</li>
+            <li><strong>Apariencia:</strong> el archivo HTML generado usa el mismo tema visual que la vista previa de la aplicación.</li>
+        </ul>
+
+        <h3 id="export-pdf-single">12.2 Exportar a PDF (archivo individual)</h3>
+        <p>Exporte la nota Markdown abierta a un documento PDF. Esta opción es útil para archivar una nota concreta o compartirla en un formato universal.</p>
+        <ul>
+            <li><strong>Acceso:</strong> menú <code>Archivo > Exportar a PDF...</code>.</li>
+            <li><strong>Tecnología:</strong> la exportación se realiza con la biblioteca <code>WeasyPrint</code>, que garantiza una representación fiel del contenido.</li>
+            <li><strong>Gestión de las imágenes:</strong> las rutas de las imágenes (incluidas las de la carpeta <code>images/</code> del diario o sus subdirectorios) se resuelven correctamente, por lo que aparecen en el PDF.</li>
+            <li><strong>Nombre del archivo:</strong> se sugiere un nombre predeterminado, basado en el nombre de su nota.</li>
+            <li><strong>Memorización:</strong> la aplicación recuerda el último directorio de exportación utilizado.</li>
+        </ul>
+
+        <h3 id="export-journal-pdf">12.3 Exportar el diario a PDF</h3>
+        <p>BlueNotebook le permite crear un documento PDF profesional y paginado de su diario, ideal para archivarlo, imprimirlo o compartirlo. Esta función está disponible en <code>Archivo > Exportar diario a PDF...</code>.</p>
+        <p>Al iniciar esta acción aparece un cuadro de diálogo que le da un control total sobre el contenido de la exportación:</p>
+        <ul>
+            <li><strong>Intervalo de fechas:</strong> puede elegir la primera y la última nota para exportar solo un período concreto de su diario. De forma predeterminada, la aplicación propone exportar todas sus notas.</li>
+            <li><strong>Título del diario:</strong> personalice el título que aparecerá en la portada de su PDF. De forma predeterminada se usa «BlueNotebook Journal».</li>
+            <li><strong>Nombre del autor:</strong> puede añadir su nombre en la portada.</li>
+            <li><strong>Imagen de portada:</strong> añada un toque personal seleccionando una imagen (PNG, JPG) que se mostrará en la portada (tamaño máximo 400x400 px).</li>
+            <li><strong>Filtrar por etiqueta:</strong> una lista desplegable le permite seleccionar una de las etiquetas indexadas en su diario. Si elige una etiqueta, solo se exportarán las notas que la contengan (y que estén dentro del intervalo de fechas). Deje «(Ninguna etiqueta)» para exportar todas las notas del período.</li>
+        </ul>
+        <p><strong>Memorización inteligente:</strong> para ahorrarle tiempo, BlueNotebook recuerda la última carpeta de destino, así como el título y el nombre del autor que haya introducido.</p>
+        <h4>Estructura del PDF generado:</h4>
+        <ol>
+            <li><strong>Portada:</strong> muestra el título, el nombre del autor, su foto (si la ha elegido) o el logotipo de BlueNotebook y el intervalo de fechas. Si ha filtrado por una etiqueta, también se menciona en esta página.</li>
+            <li><strong>Notas del diario:</strong> cada nota diaria se añade en una página nueva, respetando el formato de la vista previa HTML.</li>
+            <li><strong>Paginación:</strong> todas las páginas están numeradas al pie para facilitar la lectura.</li>
+        </ol>
+        <p>Una vez elegidas las opciones, la aplicación genera el archivo PDF en segundo plano. Durante el proceso, el mensaje «Espere...» parpadea en la barra de estado.</p>
+
+        <h3 id="export-journal-epub">12.4 Exportar el diario a EPUB</h3>
+        <p>Además del PDF, BlueNotebook le permite convertir su diario en un verdadero libro electrónico en formato EPUB, compatible con los lectores de libros electrónicos (Kobo, Kindle, etc.) y las aplicaciones de lectura. Esta función está disponible en <code>Archivo > Exportar diario a EPUB...</code>.</p>
+        <p>La exportación a EPUB está pensada para ofrecer una experiencia de lectura óptima e incluye numerosas funciones avanzadas:</p>
+        <ul>
+            <li><strong>Configuración similar a la del PDF:</strong> puede elegir el intervalo de fechas, el título del libro, el nombre del autor y una imagen de base para la portada.</li>
+            <li><strong>Portada personalizada:</strong> la aplicación genera una portada de libro profesional que combina la imagen elegida con el título, el autor y el intervalo de fechas sobre un fondo elegante.</li>
+            <li><strong>Índice:</strong> se crea automáticamente un índice con enlaces, con una entrada por cada nota diaria, para que pueda navegar fácilmente por su libro.</li>
+            <li><strong>Integración de las imágenes:</strong> todas las imágenes de sus notas (locales o web) se descargan, redimensionan, comprimen e integran automáticamente en el archivo EPUB. Así, su libro es 100 % autónomo.</li>
+            <li><strong>Índice de etiquetas:</strong> para una navegación temática, al final del libro se genera un índice de todas sus etiquetas (<code>@@etiqueta</code>). Cada etiqueta va seguida de una lista de enlaces que llevan directamente a cada una de sus apariciones en el diario.</li>
+        </ul>
+        <p>El resultado es un archivo <code>.epub</code> de gran calidad, listo para transferirlo a su lector y releer cómodamente sus recuerdos.</p>
+        <p><strong>Nota:</strong> para usar esta función deben estar instaladas las bibliotecas de Python <code>EbookLib</code>, <code>Pillow</code>, <code>BeautifulSoup4</code>, <code>requests</code> y <code>cairosvg</code>.</p>
+    </section>
+
+    <section id="backup-restore">
+        <h2>13. Copia de seguridad y restauración del diario</h2>
+        <p>BlueNotebook dispone de un sistema completo de copia de seguridad y restauración de su diario, con funciones avanzadas de fusión inteligente y de seguridad.</p>
+
+        <h3>Copia de seguridad del diario</h3>
+        <h4>Cómo crear una copia de seguridad</h4>
+        <ol>
+            <li><strong>Abrir el menú:</strong> <code>Archivo > Copia de seguridad del diario...</code></li>
+            <li><strong>Elegir la ubicación:</strong> de forma predeterminada, BlueNotebook propone el último directorio utilizado. El nombre del archivo se genera automáticamente: <code>BlueNotebook-Backup-2026-01-24-15-30.zip</code>. Puede cambiar el nombre y la ubicación según sus necesidades.</li>
+            <li><strong>Iniciar la copia:</strong> valide la ubicación. El mensaje <em>«Copia de seguridad en curso...»</em> parpadea en la barra de estado. Puede seguir usando la interfaz durante la copia. Al final aparece un mensaje de confirmación con la ruta completa.</li>
+        </ol>
+
+        <h4>Contenido de la copia de seguridad</h4>
+        <p>El archivo ZIP contiene:</p>
+        <ul>
+            <li>Todos sus archivos <code>.md</code> (notas diarias)</li>
+            <li>La carpeta <code>notes/</code> (notas adicionales)</li>
+            <li>La carpeta <code>images/</code> (imágenes insertadas)</li>
+            <li>La carpeta <code>attachments/</code> (archivos adjuntos)</li>
+            <li>La carpeta <code>gpx/</code> (recorridos GPS)</li>
+            <li>Los archivos de índice (etiquetas, etc.)</li>
+        </ul>
+        <p><strong>Exclusiones automáticas:</strong> directorios <code>__pycache__</code> (caché de Python)</p>
+
+        <h3>Restauración del diario</h3>
+        <h4>Cómo restaurar un diario</h4>
+        <ol>
+            <li><strong>Abrir el menú:</strong> <code>Archivo > Restaurar diario...</code></li>
+            <li><strong>Seleccionar la copia:</strong> elija el archivo <code>.zip</code> que desea restaurar. De forma predeterminada, el cuadro de diálogo se abre en el último directorio de copias de seguridad utilizado.</li>
+            <li><strong>Elegir la estrategia de restauración:</strong> un cuadro de diálogo muestra dos opciones:
+                <ul>
+                    <li><strong>Opción 1: Fusión inteligente (recomendado)</strong>
+                        <p><strong>Comportamiento:</strong></p>
+                        <ul>
+                            <li>Los <strong>archivos nuevos</strong> de la copia se <strong>añaden</strong> al diario actual</li>
+                            <li>Los <strong>archivos existentes</strong> se <strong>conservan</strong></li>
+                            <li>En caso de <strong>conflicto</strong> (mismo nombre de archivo): su archivo actual se <strong>conserva</strong> y el archivo de la copia se <strong>renombra</strong> con la extensión <code>.restored</code></li>
+                        </ul>
+                        <p><strong>Ventajas:</strong> no se pierde ningún dato, puede comparar las versiones en conflicto y fusionarlas manualmente.</p>
+                    </li>
+                    <li><strong>Opción 2: Reemplazo completo</strong>
+                        <p><strong>Comportamiento:</strong> el contenido <strong>actual</strong> del diario se <strong>elimina por completo</strong> y el contenido de la <strong>copia</strong> lo <strong>reemplaza íntegramente</strong>.</p>
+                        <p><strong>Atención:</strong> se eliminarán todos sus datos actuales (se creará automáticamente una copia de seguridad previa).</p>
+                        <p><strong>Use esta opción:</strong> para restaurar una copia completa, para migrar a un diario nuevo o cuando esté seguro de querer reemplazar todo el contenido.</p>
+                    </li>
+                </ul>
+            </li>
+            <li><strong>Seguir el progreso:</strong> un cuadro de diálogo muestra el progreso en 5 fases:
+                <ol>
+                    <li>Validación del archivo comprimido (0-10 %): comprobación de la integridad del ZIP</li>
+                    <li>Copia de seguridad del diario actual (10-30 %): creación de la copia de seguridad previa</li>
+                    <li>Extracción del archivo comprimido (30-70 %): descompresión de los archivos</li>
+                    <li>Fusión inteligente o reemplazo completo (70-95 %)</li>
+                    <li>Finalización (95-100 %): limpieza y comprobación</li>
+                </ol>
+                <p>El mensaje <em>«Restauración en curso...»</em> parpadea en la barra de estado. La interfaz sigue respondiendo.</p>
+            </li>
+            <li><strong>Resultado:</strong> al final de la restauración, un mensaje de resumen indica el número de archivos añadidos, de conflictos resueltos y de archivos conservados, así como la ruta de la copia de seguridad previa.</li>
+            <li><strong>Reinicio necesario:</strong> la aplicación se cierra automáticamente después de la restauración. <strong>Vuelva a iniciar BlueNotebook</strong> para usar el diario restaurado.</li>
+        </ol>
+
+        <h3>Copia de seguridad previa automática</h3>
+        <p>Antes de <strong>cualquier</strong> restauración (fusión o reemplazo), BlueNotebook crea automáticamente una copia de su diario actual.</p>
+        <p><strong>Formato del nombre:</strong> <code>{journal_directory}.bak-YYYYMMDD-HHMMSS</code></p>
+        <p><strong>Ejemplo:</strong> <code>/home/user/BlueNotebookJournal.bak-20260124-153045</code></p>
+        <p><strong>¿Dónde está la copia?</strong> En el mismo directorio que contiene su diario actual, con el nombre del diario seguido de la fecha y la hora.</p>
+        <p><strong>¿Por qué es importante?</strong> En caso de error, o si restaura la copia equivocada, su diario actual queda intacto en esta copia. Para recuperarlo, basta con copiar el contenido de <code>.bak-*</code> a su diario.</p>
+        <p><strong>Nota:</strong> estas copias <strong>no se eliminan automáticamente</strong>. Recuerde borrarlas manualmente de vez en cuando.</p>
+
+        <h3>Validación del archivo ZIP</h3>
+        <p>Antes de cualquier restauración, BlueNotebook valida el archivo ZIP:</p>
+        <ul>
+            <li><strong>Integridad del ZIP:</strong> comprueba que ni el archivo ni ninguno de los elementos que contiene están dañados</li>
+            <li><strong>Estructura del diario:</strong> presencia de archivos <code>.md</code> (notas) y detección de los directorios estándar</li>
+            <li><strong>Seguridad:</strong> ausencia de rutas peligrosas (enlaces simbólicos, <code>..</code>, rutas absolutas)</li>
+        </ul>
+        <p><strong>Resultados posibles:</strong></p>
+        <ul>
+            <li><strong>Archivo válido:</strong> la restauración puede continuar</li>
+            <li><strong>Archivo sospechoso:</strong> aparece una advertencia, pero puede continuar</li>
+            <li><strong>Archivo dañado:</strong> la restauración se bloquea con un mensaje de error</li>
+        </ul>
+    </section>
+
+    <section id="preferences">
+        <h2>14. Personalización (Preferencias)</h2>
+        <p>La ventana Preferencias, disponible en <code>Archivo > Preferencias...</code>, es el centro de control para adaptar BlueNotebook a sus gustos. Los cambios se aplican al hacer clic en «Aceptar».</p>
+
+        <h3>Pestaña «General»</h3>
+        <ul>
+            <li><strong>Idioma de la aplicación:</strong> permite elegir entre francés, inglés y español. Es necesario reiniciar la aplicación.</li>
+            <li><strong>Fuente de la aplicación:</strong> permite elegir la fuente y el tamaño que se aplicarán a toda la interfaz (menús, botones, paneles, etc.). Es ideal para mejorar la legibilidad o adaptar la aplicación a sus preferencias. Es necesario reiniciar la aplicación para que el cambio se aplique en todas partes.</li>
+            <li><strong>Mostrar las estadísticas de indexación (palabras y etiquetas) en la barra de estado:</strong> marque esta casilla para mostrarlas de forma permanente.</li>
+            <li><strong>Etiquetas excluidas de la nube:</strong> permite ocultar algunas etiquetas de la nube sin quitarlas del índice de búsqueda.</li>
+        </ul>
+
+        <h3>Pestaña «Visualización»</h3>
+        <p>Esta pestaña es el centro de la personalización visual. Está dividida a su vez en tres pestañas: «Editor Markdown», «Vista previa HTML» y «Exportación a PDF».</p>
+
+        <h4 id="themes-editeur">14.1 Temas del editor</h4>
+        <p>En la pestaña <strong>«Editor Markdown»</strong> puede cambiar todos los aspectos de la zona de escritura, tanto si desea usar un tema ya preparado como crear el suyo.</p>
+
+        <p><strong>¿Mostrar los números de línea?</strong></p>
+        <p>Marque esta casilla para mostrar un margen con los números de línea a la izquierda del editor. Es práctico para orientarse en documentos largos.</p>
+
+        <p><strong>Temas del editor (claros y oscuros)</strong></p>
+        <p>Para empezar rápidamente, BlueNotebook incluye temas propios y otros inspirados en el excelente editor Markdown <a href="https://ghostwriter.kde.org/es/" target="_blank">Ghostwriter</a>.</p>
+        <ul>
+            <li><strong>Seleccionar un tema:</strong> haga clic en este botón para elegir un tema ya preparado (como «Classic Light» o «Classic Dark»). Los colores de la ventana de preferencias se actualizan al instante para que pueda ver el resultado.</li>
+        </ul>
+
+        <p><strong>Personalización avanzada y creación de temas</strong></p>
+        <p>Si desea ir más allá, puede ajustar cada color por separado (fondo, texto, títulos, código, etc.) e incluso la fuente.</p>
+        <ul>
+            <li><strong>Guardar como tema:</strong> cuando haya creado una paleta de colores que le guste, haga clic en este botón para guardarla como un tema nuevo. Estará disponible en la lista de selección.</li>
+        </ul>
+
+        <h4 id="themes-apercu">14.2 Temas de la vista previa HTML</h4>
+        <p>En la pestaña <strong>«Vista previa HTML»</strong> puede cambiar por completo la apariencia del panel de vista previa, lo que también afecta a sus <strong>exportaciones a HTML</strong>.</p>
+        <p>La apariencia se controla mediante hojas de estilo CSS. Para ayudarle a elegir, la ventana de preferencias incluye una muestra del resultado.</p>
+        <ul>
+            <li><strong>Seleccionar un tema CSS:</strong> haga clic en este botón para elegir uno de los estilos propuestos. Encontrará temas claros y oscuros inspirados en la apariencia de GitHub.</li>
+            <li><strong>Muestra instantánea:</strong> en cuanto selecciona un tema de la lista, una pequeña ventana de muestra se actualiza para enseñarle el aspecto de los títulos, párrafos, enlaces y bloques de código. Así puede juzgar la apariencia antes de validar su elección.</li>
+        </ul>
+        <p>El tema que valide se guarda y se aplicará automáticamente en cada inicio de BlueNotebook.</p>
+
+        <h4 id="themes-pdf">14.3 Temas de la exportación a PDF</h4>
+        <p>Del mismo modo, puede elegir un tema CSS <strong>específico para sus exportaciones a PDF</strong>. Es muy útil para usar un tema oscuro al escribir en pantalla y un tema claro, optimizado para la impresión, en sus documentos PDF.</p>
+        <ul>
+            <li><strong>Acceso:</strong> vaya a <code>Archivo > Preferencias... > Visualización > Exportación a PDF</code>.</li>
+            <li><strong>Seleccionar un tema CSS para el PDF:</strong> haga clic en este botón para elegir un estilo de la carpeta <code>resources/css_pdf/</code>. Estos temas están pensados especialmente para la maquetación de documentos PDF.</li>
+            <li><strong>Muestra instantánea:</strong> como en la vista previa HTML, una pequeña ventana le enseña el aspecto del tema seleccionado antes de validar su elección.</li>
+        </ul>
+        <p>Esta separación le ofrece la máxima flexibilidad para que sus documentos finales tengan exactamente la apariencia que desea, sea cual sea su tema de trabajo diario.</p>
+
+        <p>El botón <strong>«Valores de visualización predeterminados»</strong>, en la pestaña «Visualización», restablece todas las opciones de esta pestaña (colores del editor, tema de la vista previa, etc.) a sus valores de origen.</p>
+
+        <h3>Pestaña «Paneles»</h3>
+        <p>Controle qué paneles se muestran de forma predeterminada al iniciar la aplicación para tener un espacio de trabajo a su medida:</p>
+        <ul>
+            <li><strong>Mostrar el panel 'Notas' (<code>F9</code>)</strong></li>
+            <li><strong>Mostrar el panel de navegación (<code>F6</code>)</strong></li>
+            <li><strong>Mostrar el panel 'Esquema del documento' (<code>F7</code>)</strong></li>
+            <li><strong>Mostrar el panel del editor</strong></li>
+            <li><strong>Mostrar el panel 'Vista previa HTML' (<code>F5</code>)</strong></li>
+            <li><strong>Mostrar el panel 'Lector' (<code>F8</code>)</strong></li>
+        </ul>
+
+        <h3>Pestaña «Integraciones»</h3>
+        <p>Gestione las funciones adicionales: cita del día, vídeos de YouTube y sus transcripciones, el tiempo, astronomía y Discogs. Cada una se describe en la <a href="#integrations">sección 9</a>.</p>
+
+        <h3>El archivo <code>settings.json</code></h3>
+        <p>Todos los cambios que hace en la ventana Preferencias se guardan en un archivo de texto llamado <code>settings.json</code>. Este archivo contiene su configuración personal.</p>
+        <h4>¿Para qué sirve?</h4>
+        <p>Conserva todas sus opciones de personalización:</p>
+        <ul>
+            <li>Las fuentes y los colores del editor.</li>
+            <li>La visibilidad predeterminada de los paneles.</li>
+            <li>Las etiquetas que desea excluir de la nube.</li>
+            <li>Las opciones de integración, como los vídeos de YouTube.</li>
+        </ul>
+        <p>Gracias a este archivo, BlueNotebook recuerda sus preferencias cada vez que lo inicia. Incluso puede hacer una copia de él para trasladar su configuración a otro ordenador.</p>
+        <h4>¿Dónde se encuentra?</h4>
+        <p>La ubicación depende de su sistema operativo:</p>
+        <ul><li><strong>En Linux:</strong> <code>~/.config/BlueNotebook/settings.json</code> (donde <code>~</code> es su carpeta personal).</li><li><strong>En Windows:</strong> <code>C:\Users\SuNombre\.config\BlueNotebook\settings.json</code></li></ul>
+        <p><strong>Atención:</strong> no se recomienda modificar este archivo manualmente, salvo que sepa lo que hace. Un error de sintaxis podría restablecer sus preferencias. Use siempre la ventana Preferencias para cambiar los ajustes de forma segura.</p>
+    </section>
+
+    <section id="raccourcis-clavier">
+        <h2>15. Atajos de teclado</h2>
+        <table>
+            <thead><tr><th>Acción</th><th>Atajo</th></tr></thead>
+            <tbody>
+                <tr><td>Nuevo</td><td><code>Ctrl+N</code></td></tr>
+                <tr><td>Abrir...</td><td><code>Ctrl+O</code></td></tr>
+                <tr><td>Guardar en el diario</td><td><code>Ctrl+S</code></td></tr>
+                <tr><td>Guardar como...</td><td><code>Ctrl+Shift+S</code></td></tr>
+                <tr><td>Salir</td><td><code>Ctrl+Q</code></td></tr>
+                <tr><td>Deshacer</td><td><code>Ctrl+Z</code></td></tr>
+                <tr><td>Rehacer</td><td><code>Ctrl+Y</code></td></tr>
+                <tr><td>Buscar</td><td><code>Ctrl+F</code></td></tr>
+                <tr><td>Buscar en el diario...</td><td><code>Ctrl+R</code></td></tr>
+                <tr><td>Negrita</td><td><code>Ctrl+B</code></td></tr>
+                <tr><td>Insertar una imagen</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Mostrar/Ocultar los detalles de las notas</td><td><code>Ctrl+M</code></td></tr>
+                <tr><td>Mostrar/Ocultar vista previa HTML</td><td><code>F5</code></td></tr>
+                <tr><td>Mostrar/Ocultar navegación del diario</td><td><code>F6</code></td></tr>
+                <tr><td>Mostrar/Ocultar esquema del documento</td><td><code>F7</code></td></tr>
+                <tr><td>Mostrar/Ocultar lector</td><td><code>F8</code></td></tr>
+                <tr><td>Mostrar/Ocultar explorador de notas</td><td><code>F9</code></td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="faq">
+        <h2>16. Preguntas frecuentes (FAQ)</h2>
+        <p>Aquí encontrará las respuestas a las preguntas más frecuentes sobre el uso de la aplicación.</p>
+
+        <h3>Gestión del diario y de las notas</h3>
+        <dl>
+            <dt>P: ¿Cómo creo una nota nueva para el día?</dt>
+            <dd><strong>R:</strong> ¡Es automático! Al iniciarse, BlueNotebook abre la nota correspondiente a la fecha del día (ej.: <code>20250927.md</code>) o le presenta una página nueva. Solo tiene que empezar a escribir.</dd>
+
+            <dt>P: ¿Cómo añado información a la nota del día si ya existe?</dt>
+            <dd><strong>R:</strong> Abra la nota del día con el botón <strong>📅 Hoy</strong>, escriba a continuación del texto existente y guarde (<code>Ctrl+S</code>). Recuerde que, al guardar, el contenido del editor reemplaza por completo el del archivo.</dd>
+
+            <dt>P: ¿Cómo puedo consultar o modificar la nota de otro día?</dt>
+            <dd><strong>R:</strong> Tiene dos opciones principales:
+                <ol>
+                    <li><strong>Use el calendario</strong> del panel «Navegación». Los días con una nota aparecen destacados. Haga clic en una fecha para abrir la nota correspondiente.</li>
+                    <li>Use el menú <code>Archivo > Abrir...</code> (<code>Ctrl+O</code>) para buscar manualmente en la carpeta de su diario.</li>
+                </ol>
+            </dd>
+        </dl>
+
+        <h3>El editor Markdown</h3>
+        <dl>
+            <dt>P: ¿Qué es Markdown?</dt>
+            <dd><strong>R:</strong> Markdown es una sintaxis muy sencilla para dar formato al texto. En lugar de hacer clic en botones, usa símbolos para indicar el formato, sin apartar las manos del teclado. La vista previa le muestra el resultado en tiempo real.</dd>
+
+            <dt>P: ¿Cómo pongo texto en negrita o en cursiva?</dt>
+            <dd><strong>R:</strong> Para la <strong>negrita</strong>, rodee el texto con dos asteriscos: <code>**texto en negrita**</code>. Para la <em>cursiva</em>, rodéelo con un solo asterisco: <code>*texto en cursiva*</code>. También puede usar el menú <code>Formato &gt; Estilo de texto</code>.</dd>
+
+            <dt>P: ¿Hay una forma rápida de dar formato al texto sin usar los menús?</dt>
+            <dd><strong>R:</strong> ¡Sí! Además de los atajos de teclado, puede hacer <strong>clic derecho</strong> en el texto seleccionado. Aparecerá un menú contextual con acceso directo a las opciones de formato, incluidos los submenús <strong>Títulos</strong>, <strong>Listas</strong>, <strong>Estilo de texto</strong> y <strong>Código</strong>.</dd>
+
+            <dt>P: ¿Qué diferencia hay entre «🔗 Enlace» y «&lt;&gt; Enlace URL/correo electrónico»?</dt>
+            <dd><strong>R:</strong>
+                <ul><li><strong>🔗 Enlace</strong>: abre un cuadro de diálogo para crear un enlace con un texto personalizado (ej.: <code>Visite nuestro sitio</code>). Si no ha seleccionado nada, los campos están vacíos. Si ha seleccionado un texto, se usa como texto del enlace.</li>
+                <li><strong>&lt;&gt; Enlace URL/correo electrónico</strong>: es una acción rápida. Seleccione una URL o una dirección de correo electrónico en su texto y esta acción la encerrará entre los signos <code>&lt; &gt;</code> (<code>&lt;https://example.com&gt;</code>) para que se pueda hacer clic en ella en la vista previa.</li></ul>
+            </dd>
+
+            <dt>P: ¿Cómo limpio un párrafo con mal formato (por ejemplo, después de convertir un PDF)?</dt>
+            <dd><strong>R:</strong> Seleccione el párrafo que contiene saltos de línea o espacios superfluos, haga clic derecho y elija <code>Formato > Limpiar el párrafo</code>. La aplicación unirá las líneas en un solo párrafo fluido y eliminará los espacios sobrantes.</dd>
+        </dl>
+
+        <h3>Búsqueda y navegación</h3>
+        <dl>
+            <dt>P: ¿Cómo encuentro rápidamente una información en mi diario?</dt>
+            <dd><strong>R:</strong> Para buscar una palabra o una expresión, use el campo «Buscar en el diario» de la barra de herramientas. Para buscar una etiqueta, use el campo de búsqueda del panel «Navegación», debajo del calendario.</dd>
+
+            <dt>P: ¿Cómo busco una etiqueta concreta (ej.: <code>@@proyecto</code>)?</dt>
+            <dd><strong>R:</strong> Escriba <code>@@proyecto</code> en el campo de búsqueda del panel «Navegación» y pulse <code>Intro</code>. La búsqueda no distingue mayúsculas. Las etiquetas se indexan en mayúsculas y sin acentos (<code>@@jardín</code> aparece como <code>@@JARDIN</code>), así que escriba su búsqueda sin acentos: <code>@@jardin</code>. También puede hacer clic en el botón <code>▼</code> para ver la lista de todas sus etiquetas.</dd>
+
+            <dt>P: ¿Para qué sirve la «Nube de etiquetas»?</dt>
+            <dd><strong>R:</strong> Le muestra las etiquetas que usa con más frecuencia. Es una forma de ver los temas principales de su diario. <strong>¡Haga clic en una etiqueta de la nube para buscarla de inmediato!</strong></dd>
+
+            <dt>P: ¿Qué ocurre cuando hago doble clic en un resultado de búsqueda?</dt>
+            <dd><strong>R:</strong> La aplicación abre la nota correspondiente y coloca el cursor <strong>directamente en la línea</strong> donde se ha encontrado la coincidencia. Es una forma rapidísima de recuperar el contexto exacto de una información.</dd>
+        </dl>
+
+        <h3>Copia de seguridad y protección</h3>
+        <dl>
+            <dt>P: ¿Cómo hago una copia de seguridad completa de todo mi diario?</dt>
+            <dd><strong>R:</strong> Vaya a <code>Archivo &gt; Copia de seguridad del diario...</code>. Se creará un archivo <code>.zip</code> con todas sus notas y los archivos de índice. Es una buena costumbre hacerlo con regularidad.</dd>
+
+            <dt>P: ¿Cómo restauro mi diario desde una copia de seguridad?</dt>
+            <dd><strong>R:</strong> Use <code>Archivo > Restaurar diario...</code>. El procedimiento es muy seguro: antes de restaurar, BlueNotebook hace una copia de su diario actual (ej.: <code>MiDiario.bak-20250927-103000</code>). <strong>Así siempre podrá recuperar sus datos actuales.</strong> Solo tendrá que reiniciar la aplicación después de la restauración.</dd>
+        </dl>
+
+        <h3>Exportar y compartir</h3>
+        <dl>
+            <dt>P: ¿Cómo puedo compartir una de mis notas?</dt>
+            <dd><strong>R:</strong> La mejor forma de compartir una nota es exportarla a HTML. Vaya a <code>Archivo &gt; Exportar a HTML...</code>. Se abrirá un cuadro de diálogo que propone un nombre de archivo (<code>BlueNotebook-nombre-fecha.html</code>) y recuerda la última carpeta utilizada. El archivo HTML generado usa el mismo tema visual que la vista previa de la aplicación.</dd>
+
+            <dt>P: ¿Cómo puedo crear un PDF de todo mi diario o de una parte?</dt>
+            <dd><strong>R:</strong> Use la función <code>Archivo &gt; Exportar diario a PDF...</code>. Es una herramienta potente que le permite crear un documento PDF profesional. En el cuadro de diálogo podrá:
+                <ul>
+                    <li>Seleccionar un <strong>intervalo de fechas</strong> para incluir solo algunas notas.</li>
+                    <li>Definir un <strong>título</strong>, un <strong>nombre de autor</strong> e incluso una <strong>imagen de portada</strong>.</li>
+                </ul>
+            La aplicación recuerda sus elecciones (carpeta, título, autor) para ahorrarle tiempo en las próximas exportaciones. El resultado es un documento paginado, perfecto para archivarlo o imprimirlo.</dd>
+
+            <dt>P: ¿Cómo convierto mi diario en un libro electrónico (EPUB)?</dt>
+            <dd><strong>R:</strong> Use <code>Archivo > Exportar diario a EPUB...</code>. Esta función convierte su diario en un verdadero libro electrónico. Además de las opciones de fechas, título y autor, la exportación a EPUB incluye:
+                <ul>
+                    <li>Una <strong>portada personalizada</strong> generada automáticamente.</li>
+                    <li>Un <strong>índice</strong> con enlaces.</li>
+                    <li>La <strong>integración de todas sus imágenes</strong>, redimensionadas y comprimidas.</li>
+                    <li>Un <strong>índice de etiquetas</strong> al final del libro para navegar por temas.</li>
+                </ul>
+            Es la solución ideal para releer cómodamente sus recuerdos en cualquier lector de libros electrónicos.</dd>
+        </dl>
+
+        <h3>Personalización y temas</h3>
+        <dl>
+            <dt>P: ¿Cómo puedo crear mi propio tema de colores para el editor Markdown?</dt>
+            <dd><strong>R:</strong> ¡Es muy sencillo!
+                <ol>
+                    <li>Vaya a <code>Archivo > Preferencias... > Visualización > Editor Markdown</code>.</li>
+                    <li>Ajuste los distintos colores (fondo, texto, títulos, etc.) y la fuente hasta obtener un resultado que le guste.</li>
+                    <li>Haga clic en el botón <code>Guardar como tema</code>.</li>
+                    <li>Dé un nombre a su tema (ej.: «Mi tema oscuro») y valide.</li>
+                </ol>
+                Su tema queda guardado y puede seleccionarlo en cualquier momento con el botón <code>Seleccionar un tema</code>.
+            </dd>
+
+            <dt>P: ¿Cómo modifico un tema existente?</dt>
+            <dd><strong>R:</strong>
+                <ol>
+                    <li>Vaya a <code>Archivo > Preferencias... > Visualización > Editor Markdown</code>.</li>
+                    <li>Haga clic en <code>Seleccionar un tema</code> y elija el tema que desea modificar. Sus colores se cargan en la interfaz.</li>
+                    <li>Cambie los colores o la fuente que desee ajustar.</li>
+                    <li>Haga clic en <code>Guardar como tema</code>. Puede darle un nombre nuevo para crear una variante, o usar el mismo nombre para sobrescribir y actualizar el tema existente.</li>
+                </ol>
+            </dd>
+        </dl>
+    </section>
+
+    <section id="packages">
+        <h2>17. Principales paquetes de Python</h2>
+        <p>Esta es una lista de las principales bibliotecas de Python en las que se basa BlueNotebook, con una explicación de su función.</p>
+
+        <h3>Interfaz gráfica y componentes básicos</h3>
+        <ul>
+            <li><strong>PyQt5</strong>: es el corazón de la aplicación. Este framework se usa para crear toda la interfaz de usuario: ventanas, botones, menús y paneles. La parte <code>QWebEngineWidgets</code> se usa específicamente para la vista previa HTML en tiempo real.
+                <ul>
+                    <li><strong>Autor:</strong> Riverbank Computing</li>
+                    <li><strong>Sitio oficial:</strong> <a href="https://www.riverbankcomputing.com" target="_blank">www.riverbankcomputing.com</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Procesamiento de Markdown y HTML</h3>
+        <ul>
+            <li><strong>python-markdown</strong>: esta biblioteca es esencial para convertir el texto que escribe en Markdown al formato HTML que se muestra en el panel de vista previa.
+                <ul>
+                    <li><strong>Autor:</strong> Waylan Limberg y colaboradores</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/Python-Markdown/markdown" target="_blank">github.com/Python-Markdown/markdown</a></li>
+                </ul>
+            </li>
+            <li><strong>Pygments</strong>: la usa <code>python-markdown</code> para el resaltado de sintaxis de los bloques de código en la vista previa HTML, lo que hace el código mucho más legible.
+                <ul>
+                    <li><strong>Autor:</strong> Georg Brandl y colaboradores</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/pygments/pygments" target="_blank">github.com/pygments/pygments</a></li>
+                </ul>
+            </li>
+            <li><strong>pymdown-extensions</strong>: aporta funciones de Markdown que no están en la versión básica, como el resaltado (<code>==texto==</code>) o el texto tachado (<code>~~texto~~</code>).
+                <ul>
+                    <li><strong>Autor:</strong> Isaac Muse</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/facelessuser/pymdown-extensions" target="_blank">github.com/facelessuser/pymdown-extensions</a></li>
+                </ul>
+            </li>
+            <li><strong>BeautifulSoup4 (<code>bs4</code>)</strong>: una herramienta muy potente que se usa en varios lugares para analizar código HTML. Sirve, por ejemplo, para extraer la cita del día y para encontrar y procesar las imágenes y las etiquetas al exportar a EPUB.
+                <ul>
+                    <li><strong>Autor:</strong> Leonard Richardson</li>
+                    <li><strong>Sitio oficial:</strong> <a href="https://www.crummy.com/software/BeautifulSoup/" target="_blank">www.crummy.com/software/BeautifulSoup/</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Exportación de documentos</h3>
+        <ul>
+            <li><strong>WeasyPrint</strong>: es la biblioteca que genera las exportaciones a PDF de gran calidad. Toma el contenido HTML del diario y lo transforma en un documento PDF paginado.
+                <ul>
+                    <li><strong>Autor:</strong> Kozea</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/Kozea/WeasyPrint" target="_blank">github.com/Kozea/WeasyPrint</a></li>
+                </ul>
+            </li>
+            <li><strong>EbookLib</strong>: la biblioteca central para crear archivos en formato EPUB. Se encarga de ensamblar los capítulos, crear el índice e integrar la portada y las imágenes.
+                <ul>
+                    <li><strong>Autor:</strong> Aleksandar Erkalovic</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/aerkalov/ebooklib" target="_blank">github.com/aerkalov/ebooklib</a></li>
+                </ul>
+            </li>
+        </ul>
+        <h3>Gestión de los PDF</h3>
+        <ul>
+            <li><strong>PyMuPDF (<code>fitz</code>)</strong>: una biblioteca muy rápida y versátil para leer, representar y extraer datos de archivos PDF. Es la base del lector de PDF: gestiona la visualización de las páginas, la extracción del índice y la selección de texto.
+                <ul><li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/pymupdf/PyMuPDF" target="_blank">github.com/pymupdf/PyMuPDF</a></li></ul>
+            </li>
+        </ul>
+
+        <h3>Conversión de documentos</h3>
+        <ul>
+            <li><strong>pymupdf4llm</strong>: una biblioteca del ecosistema PyMuPDF que se usa para convertir PDF a Markdown. Está optimizada para extraer un contenido limpio y estructurado, adecuado para los grandes modelos de lenguaje (LLM).
+                <ul>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/pymupdf/pymupdf-llm" target="_blank">github.com/pymupdf/pymupdf-llm</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Tratamiento de imágenes</h3>
+        <ul>
+            <li><strong>Pillow</strong> (un fork de PIL): se usa para todo lo relacionado con el tratamiento de imágenes. Sirve sobre todo para crear la imagen de portada de la exportación a EPUB (combinando una imagen y texto) y para redimensionar y comprimir las imágenes antes de incluirlas en el libro electrónico.
+                <ul>
+                    <li><strong>Autor:</strong> Alex Clark y colaboradores</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/python-pillow/Pillow" target="_blank">github.com/python-pillow/Pillow</a></li>
+                </ul>
+            </li>
+            <li><strong>cairosvg</strong>: una biblioteca especializada que convierte las imágenes vectoriales SVG a formato PNG, ya que Pillow no puede leer los SVG de forma nativa. Es fundamental para la exportación a EPUB.
+                <ul>
+                    <li><strong>Autor:</strong> Kozea</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/Kozea/cairosvg" target="_blank">github.com/Kozea/cairosvg</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Integraciones y red</h3>
+        <ul>
+            <li><strong>requests</strong>: es la biblioteca de referencia para hacer peticiones por Internet. Se usa para obtener la cita del día, la información de los vídeos de YouTube y los datos del tiempo, y para descargar las imágenes desde sus URL al exportar a EPUB.
+                <ul>
+                    <li><strong>Autor:</strong> Python Software Foundation (responsable actual)</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/psf/requests" target="_blank">github.com/psf/requests</a></li>
+                </ul>
+            </li>
+            <li><strong>geopy</strong>: se usa para la geolocalización, sobre todo para convertir los nombres de ciudades en coordenadas geográficas (latitud y longitud) para la integración «Astronomía del día».
+                <ul>
+                    <li><strong>Autor:</strong> Geopy Contributors</li>
+                    <li><strong>Repositorio de GitHub:</strong> <a href="https://github.com/geopy/geopy" target="_blank">github.com/geopy/geopy</a></li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        <hr>
+        <p><em>Este manual se ha redactado para la versión V5.1.2 de BlueNotebook.</em></p>
+
+        <p>Si encuentra errores o fallos, puede notificarlos en el <a href="https://github.com/lephotographelibre/BlueNotebook/issues">sitio del desarrollador</a>.</p>
+        <p>BlueNotebook es un software libre distribuido bajo los términos de la <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licencia Pública General de GNU v3</a>.</p>
+    </footer>
+
+    </div> <!-- Fin content-container -->
+</div> <!-- Fin main-container -->
+
+<script>
+// ============================================
+// FONCTION DE RECHERCHE INTÉGRÉE AMÉLIORÉE
+// ============================================
+
+(function() {
+    const searchInput = document.getElementById('doc-search');
+    const clearBtn = document.getElementById('clear-search');
+    const resultsCount = document.getElementById('search-results-count');
+    const resultsList = document.getElementById('search-results-list');
+    const tocList = document.getElementById('toc-list');
+    const contentSections = document.querySelectorAll('.content-container section');
+
+    let searchTimeout;
+    let matchedSections = [];
+
+    // Fonction de recherche
+    function performSearch(query) {
+        query = query.trim().toLowerCase();
+
+        // Si la recherche est vide, tout afficher
+        if (!query) {
+            resetSearch();
+            return;
+        }
+
+        matchedSections = [];
+        let firstMatch = null;
+
+        // Recherche dans les sections de contenu
+        contentSections.forEach(section => {
+            const text = section.textContent.toLowerCase();
+            const heading = section.querySelector('h2, h3, h4');
+
+            if (text.includes(query)) {
+                section.classList.remove('hidden');
+                section.classList.add('search-match');
+
+                // Stocker les sections correspondantes
+                if (heading) {
+                    matchedSections.push({
+                        element: section,
+                        title: heading.textContent.trim(),
+                        id: section.id
+                    });
+
+                    if (!firstMatch) {
+                        firstMatch = section;
+                    }
+
+                    // Mettre en évidence le texte trouvé dans le titre
+                    const headingText = heading.textContent.toLowerCase();
+                    if (headingText.includes(query)) {
+                        heading.classList.add('highlight');
+                    }
+                }
+            } else {
+                section.classList.add('hidden');
+                section.classList.remove('search-match');
+            }
+        });
+
+        // Mettre à jour la TOC
+        const tocItems = tocList.querySelectorAll('li');
+        tocItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (text.includes(query)) {
+                item.classList.remove('hidden');
+                item.classList.add('toc-match');
+            } else {
+                item.classList.add('hidden');
+                item.classList.remove('toc-match');
+            }
+        });
+
+        // Afficher le nombre de résultats et la liste
+        displayResults(matchedSections.length);
+
+        // Scroll vers le premier résultat
+        if (firstMatch) {
+            setTimeout(() => {
+                firstMatch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // Afficher le bouton de suppression
+        clearBtn.style.display = 'block';
+    }
+
+    // Afficher la liste des résultats
+    function displayResults(count) {
+        if (count > 0) {
+            resultsCount.textContent = count + (count > 1 ? ' resultados encontrados' : ' resultado encontrado');
+            resultsCount.style.color = '#27ae60';
+
+            // Créer la liste des résultats cliquables
+            resultsList.innerHTML = '';
+            matchedSections.forEach((match, index) => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + match.id;
+                a.textContent = (index + 1) + '. ' + match.title;
+                a.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    match.element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                li.appendChild(a);
+                resultsList.appendChild(li);
+            });
+            resultsList.style.display = 'block';
+        } else {
+            resultsCount.textContent = 'No se ha encontrado ningún resultado';
+            resultsCount.style.color = '#e74c3c';
+            resultsList.style.display = 'none';
+        }
+    }
+
+    // Réinitialiser la recherche
+    function resetSearch() {
+        // Supprimer toutes les classes de recherche
+        contentSections.forEach(section => {
+            section.classList.remove('hidden', 'search-match');
+            const headings = section.querySelectorAll('h2, h3, h4');
+            headings.forEach(h => h.classList.remove('highlight'));
+        });
+
+        const tocItems = tocList.querySelectorAll('li');
+        tocItems.forEach(item => {
+            item.classList.remove('hidden', 'toc-match');
+        });
+
+        resultsCount.textContent = '';
+        resultsList.style.display = 'none';
+        resultsList.innerHTML = '';
+        clearBtn.style.display = 'none';
+        matchedSections = [];
+    }
+
+    // Événement de saisie avec debounce
+    searchInput.addEventListener('input', function() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            performSearch(this.value);
+        }, 300);
+    });
+
+    // Événement sur le bouton de suppression
+    clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        resetSearch();
+        searchInput.focus();
+    });
+
+    // Recherche au chargement si query string présente
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = urlParams.get('search');
+    if (initialQuery) {
+        searchInput.value = initialQuery;
+        performSearch(initialQuery);
+    }
+})();
+</script>
+
+</body>
+</html>

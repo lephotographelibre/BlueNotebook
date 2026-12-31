@@ -1111,7 +1111,7 @@ class MainWindow(QMainWindow):
         )
 
         self.undo_action = QAction(
-            self.tr("Annuler"),
+            self.tr("Annuler", "undo"),  # à distinguer du bouton Annuler
             self,
             shortcut=QKeySequence.Undo,
             triggered=self.editor.undo,
@@ -2305,9 +2305,10 @@ class MainWindow(QMainWindow):
         """Affiche la page d'aide HTML dans une fenêtre interne."""
         # Déterminer le fichier d'aide en fonction de la langue de l'application
         app_locale = QLocale()
-        # L'aide n'existe qu'en français et en anglais : l'espagnol utilise l'anglais
-        if app_locale.language() in (QLocale.English, QLocale.Spanish):
+        if app_locale.language() == QLocale.English:
             help_filename = "online_help.html"
+        elif app_locale.language() == QLocale.Spanish:
+            help_filename = "ayuda_en_linea.html"
         else:
             help_filename = "aide_en_ligne.html"  # Par défaut en français
 
@@ -2322,9 +2323,9 @@ class MainWindow(QMainWindow):
         else:
             # Si le fichier spécifique à la langue n'est pas trouvé, essayer l'autre en fallback
             fallback_filename = (
-                "aide_en_ligne.html"
-                if help_filename == "online_help.html"
-                else "online_help.html"
+                "online_help.html"
+                if help_filename != "online_help.html"
+                else "aide_en_ligne.html"
             )
             fallback_path = os.path.join(
                 base_path, "..", "resources", "html", fallback_filename

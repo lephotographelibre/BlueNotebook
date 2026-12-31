@@ -96,6 +96,8 @@ This level represents the application's ability to help the user organize, retri
 
 [🇫🇷 🇨🇦 BlueNotebook Aide en ligne - French](./bluenotebook/resources/html/aide_en_ligne.md)
 
+[🇪🇸 BlueNotebook Ayuda en línea - Spanish](./bluenotebook/resources/html/ayuda_en_linea.md)
+
  
 
 ## How to Run Bluenotebook 
