@@ -913,6 +913,7 @@
 
         <h3>The Search Results Panel</h3> 
         <p>The search results panel is always visible in the navigation panel, just below the tag cloud, and occupies all the remaining space. Each line corresponds to a found occurrence and contains two columns: "Date" and "Text". The displayed context corresponds to <strong>the entire end of the line</strong> where the tag was found, giving you a much more complete overview. The results are sorted by default from most recent to oldest (you can reverse the sort by clicking on the "Date" header).</p>
+        <p><strong>Several tags on the same line:</strong> each tag is indexed separately. For example, the line <code>@@TODO @@Darktable Sort the photos</code> is found by searching for <code>@@TODO</code> (displayed text: "@@Darktable Sort the photos"), and also by searching for <code>@@Darktable</code> (displayed text: "Sort the photos"). If nothing follows the tag, the text before it is displayed: <code>Buy some bread @@TODO</code> gives "Buy some bread".</p>
         <p><strong>Default behavior and search:</strong></p>
         <ul>
             <li><strong>By default</strong>, if no search has been performed, this panel displays the list of <code>@@TODO</code> tasks with the title "✔ @@TODO Task List".</li>

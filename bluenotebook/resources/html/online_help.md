@@ -575,6 +575,8 @@ Located under the calendar, this field allows you to launch a precise search. It
 
 The search results panel is always visible in the navigation panel, just below the tag cloud, and occupies all the remaining space. Each line corresponds to a found occurrence and contains two columns: "Date" and "Text". The displayed context corresponds to **the entire end of the line** where the tag was found, giving you a much more complete overview. The results are sorted by default from most recent to oldest (you can reverse the sort by clicking on the "Date" header).
 
+**Several tags on the same line:** each tag is indexed separately. For example, the line `@@TODO @@Darktable Sort the photos` is found by searching for `@@TODO` (displayed text: "@@Darktable Sort the photos"), and also by searching for `@@Darktable` (displayed text: "Sort the photos"). If nothing follows the tag, the text before it is displayed: `Buy some bread @@TODO` gives "Buy some bread".
+
 **Default behavior and search:**
 
 - **By default**, if no search has been performed, this panel displays the list of `@@TODO` tasks with the title "✔ @@TODO Task List".

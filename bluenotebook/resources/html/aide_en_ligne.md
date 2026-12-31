@@ -575,6 +575,8 @@ Situé sous le calendrier, ce champ vous permet de lancer une recherche précise
 
 Le panneau de résultats de recherche est toujours visible dans le panneau de navigation, juste en dessous du nuage de tags, et occupe tout l'espace restant. Chaque ligne correspond à une occurrence trouvée et contient deux colonnes : "Date" et "Texte". Le contexte affiché correspond à **toute la fin de la ligne** où le tag a été trouvé, vous donnant un aperçu beaucoup plus complet. Les résultats sont triés par défaut du plus récent au plus ancien (vous pouvez inverser le tri en cliquant sur l'en-tête "Date").
 
+**Plusieurs tags sur la même ligne :** chaque tag est indexé séparément. Par exemple, la ligne `@@TODO @@Darktable Trier les photos` est trouvée en recherchant `@@TODO` (texte affiché : « @@Darktable Trier les photos »), mais aussi en recherchant `@@Darktable` (texte affiché : « Trier les photos »). Si rien ne suit le tag, c'est le texte qui le précède qui est affiché : `Acheter du pain @@TODO` donne « Acheter du pain ».
+
 **Comportement par défaut et recherche :**
 
 - **Par défaut**, si aucune recherche n'a été effectuée, ce panneau affiche la liste des tâches `@@TODO` avec le titre "✔ Liste des Tâches @@TODO".

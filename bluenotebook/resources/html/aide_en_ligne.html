@@ -915,6 +915,7 @@
 
         <h3>Le Panneau de Résultats de Recherche</h3> 
         <p>Le panneau de résultats de recherche est toujours visible dans le panneau de navigation, juste en dessous du nuage de tags, et occupe tout l'espace restant. Chaque ligne correspond à une occurrence trouvée et contient deux colonnes : "Date" et "Texte". Le contexte affiché correspond à <strong>toute la fin de la ligne</strong> où le tag a été trouvé, vous donnant un aperçu beaucoup plus complet. Les résultats sont triés par défaut du plus récent au plus ancien (vous pouvez inverser le tri en cliquant sur l'en-tête "Date").</p>
+        <p><strong>Plusieurs tags sur la même ligne :</strong> chaque tag est indexé séparément. Par exemple, la ligne <code>@@TODO @@Darktable Trier les photos</code> est trouvée en recherchant <code>@@TODO</code> (texte affiché : « @@Darktable Trier les photos »), mais aussi en recherchant <code>@@Darktable</code> (texte affiché : « Trier les photos »). Si rien ne suit le tag, c'est le texte qui le précède qui est affiché : <code>Acheter du pain @@TODO</code> donne « Acheter du pain ».</p>
         <p><strong>Comportement par défaut et recherche :</strong></p>
         <ul>
             <li><strong>Par défaut</strong>, si aucune recherche n'a été effectuée, ce panneau affiche la liste des tâches <code>@@TODO</code> avec le titre "✔ Liste des Tâches @@TODO".</li>

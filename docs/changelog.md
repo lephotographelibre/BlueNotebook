@@ -4,6 +4,13 @@
 + Fix f-string restée en Français (Cinq messages restent en français, en anglais aussi : pylupdate5 ne les détecte pas car ils sont dans des f-strings. Ils se trouvent dans tag_cloud.py (lignes 90 et 104) et preview.py (lignes 394 à 396).)
 
 
+### Indexation de tous les tags d'une même ligne
+
+- `@@TODO @@Darktable Trier les photos` est maintenant trouvé avec `@@TODO` et avec `@@Darktable`. Auparavant, seul le premier tag de la ligne était indexé
+- Si rien ne suit le tag, le texte qui le précède est affiché : `- [ ] Acheter du pain @@TODO` donne « Acheter du pain »
+- L'index est reconstruit en entier à chaque indexation, même si aucune note n'a changé
+- Fichier modifié : bluenotebook/core/tag_indexer.py. Aide en ligne FR et EN mise à jour
+
 ###  Recherche avancée dans le journal (étape 1)
 
 - Plusieurs mots peuvent être combinés dans le champ de recherche : `pain levain` (les deux), `pain OU brioche`, `"pain au levain"` (expression), `pain -levain` ou `pain SAUF levain` (exclusion). Opérateurs en majuscules, en français ou en anglais (AND, OR, NOT)

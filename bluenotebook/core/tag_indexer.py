@@ -46,8 +46,19 @@ class TagIndexer(QRunnable):
         super().__init__()
         self.journal_directory = journal_directory
         self.signals = IndexerSignals()
-        # Regex pour trouver les tags @@tag et capturer le reste de la ligne comme contexte
-        self.tag_pattern = re.compile(r"(@@\w{2,})\b(.*)")
+        # Ne capture que le tag, pour trouver tous ceux d'une même ligne
+        self.tag_pattern = re.compile(r"@@\w{2,}\b")
+        # Puce ou numéro de liste, suivi ou non d'une case à cocher
+        self.list_marker_pattern = re.compile(
+            r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?"
+        )
+
+    def _get_context(self, line, match):
+        """Renvoie le texte qui suit le tag ou, s'il est vide, celui qui le précède."""
+        after = line[match.end() :].strip()
+        if after:
+            return after
+        return self.list_marker_pattern.sub("", line[: match.start()]).strip()
 
     @pyqtSlot()
     def run(self):
@@ -57,27 +68,6 @@ class TagIndexer(QRunnable):
         if not self.journal_directory or not self.journal_directory.is_dir():
             self.signals.finished.emit(0, str(self.journal_directory) if self.journal_directory else "")
             return
-
-        index_file_path = self.journal_directory / "index_tags.json"
-        last_index_time = 0
-        if index_file_path.exists():
-            last_index_time = index_file_path.stat().st_mtime
-
-        # Vérifier si des fichiers ont été modifiés depuis la dernière indexation
-        files_to_process = [
-            p
-            for p in self.journal_directory.glob("*.md")
-            if p.stat().st_mtime > last_index_time
-        ]
-
-        if not files_to_process and index_file_path.exists():
-            try:
-                with open(index_file_path, "r", encoding="utf-8") as f:
-                    existing_data = json.load(f)
-                self.signals.finished.emit(len(existing_data), str(self.journal_directory))
-                return
-            except (json.JSONDecodeError, IOError):
-                pass  # En cas d'erreur, on réindexe tout
 
         all_tags_info = []
         unique_tags = set()
@@ -90,8 +80,8 @@ class TagIndexer(QRunnable):
                     with open(file_path, "r", encoding="utf-8") as f:
                         for line_number, line in enumerate(f, 1):
                             for match in self.tag_pattern.finditer(line):
-                                original_tag = match.group(1)
-                                context = match.group(2).strip()
+                                original_tag = match.group()
+                                context = self._get_context(line, match)
 
                                 # Normaliser le tag : suppression des accents et passage en majuscules
                                 # pour regrouper @@météo, @@Météo, @@METEO sous @@METEO.
