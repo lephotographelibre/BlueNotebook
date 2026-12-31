@@ -4,11 +4,6 @@
 + Fix f-string restée en Français (Cinq messages restent en français, en anglais aussi : pylupdate5 ne les détecte pas car ils sont dans des f-strings. Ils se trouvent dans tag_cloud.py (lignes 90 et 104) et preview.py (lignes 394 à 396).) + Aide en ligne
 
 
-### Aide en ligne en espagnol
-
-- Nouvelle aide `ayuda_en_linea.html` (et `.md`), affichée quand l'application est en espagnol. Les noms de menus, boutons et onglets sont ceux de l'application en espagnol
-- Menu Edición : Annuler (Ctrl+Z) s'affiche « Deshacer » en espagnol et « Undo » en anglais, au lieu de « Cancelar » et « Cancel »
-- `html_to_md_converter_v2.py` génère aussi la version espagnole
 
 ### Indexation de tous les tags d'une même ligne
 
