@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="BlueNotebook Icon" class="header-icon">
-            Online Help - BlueNotebook V5.1.1</h1>
+            Online Help - BlueNotebook V5.1.2</h1>
     </header>
 
 <div class="main-container">
@@ -335,6 +335,7 @@
         <ul>
             <li><strong>English</strong></li>
             <li><strong>Français</strong> (French)</li>
+            <li><strong>Español</strong> (Spanish)</li>
         </ul>
         <p>This choice determines the language of all menus, dialogues and messages in the application. You can change this setting later in <code>File > Preferences > General</code>.</p>
         <p><strong>Note:</strong> If you change the language from your system's language, the application will need to be restarted for the change to take effect.</p>
@@ -913,6 +914,7 @@
 
         <h3>The Search Results Panel</h3> 
         <p>The search results panel is always visible in the navigation panel, just below the tag cloud, and occupies all the remaining space. Each line corresponds to a found occurrence and contains two columns: "Date" and "Text". The displayed context corresponds to <strong>the entire end of the line</strong> where the tag was found, giving you a much more complete overview. The results are sorted by default from most recent to oldest (you can reverse the sort by clicking on the "Date" header).</p>
+        <p><strong>Several tags on the same line:</strong> each tag is indexed separately. For example, the line <code>@@TODO @@Darktable Sort the photos</code> is found by searching for <code>@@TODO</code> (displayed text: "@@Darktable Sort the photos"), and also by searching for <code>@@Darktable</code> (displayed text: "Sort the photos"). If nothing follows the tag, the text before it is displayed: <code>Buy some bread @@TODO</code> gives "Buy some bread".</p>
         <p><strong>Default behavior and search:</strong></p>
         <ul>
             <li><strong>By default</strong>, if no search has been performed, this panel displays the list of <code>@@TODO</code> tasks with the title "✔ @@TODO Task List".</li>
@@ -932,10 +934,29 @@
         <ul>
             <li><strong>Notes (<code>.md</code>, <code>.markdown</code>, <code>.txt</code>):</strong> their content is searched.</li>
             <li><strong>PDF, EPUB and HTML documents:</strong> only the file name is searched.</li>
-            <li><strong>Search options:</strong> choose <strong>Ignore case</strong> (default) or <strong>Exact</strong> to match upper and lower case, then run the search again.</li>
-            <li><strong>Preview:</strong> select a row to display the note. The first match is highlighted in green, the following ones in red.</li>
+            <li><strong>Search options:</strong> by default, case and accents are ignored (<code>meteo</code> finds "Météo", <code>coeur</code> finds "cœur"). Check <strong>Match case</strong> or <strong>Match accents</strong> to take them into account, then run the search again.</li>
+            <li><strong>Preview:</strong> select a row to display the note. The first match is highlighted in green, the following ones in red, whichever search word they match.</li>
             <li><strong>Opening a result:</strong> double-click a row. A note opens in the editor, at the first match; a PDF or EPUB opens in the reader; an HTML file opens in a separate window.</li>
             <li><strong>Listing everything:</strong> in the search window, run a search with an empty field or <code>*</code>.</li>
+        </ul>
+        <h4>Combining Several Words</h4>
+        <table>
+            <thead>
+                <tr><th>Input</th><th>Documents found</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>bread yeast</code></td><td>Contain both words, anywhere and in any order (same as <code>bread AND yeast</code>)</td></tr>
+                <tr><td><code>bread OR cake</code></td><td>Contain at least one of the two words</td></tr>
+                <tr><td><code>"sourdough bread"</code></td><td>Contain the exact phrase</td></tr>
+                <tr><td><code>bread -yeast</code></td><td>Contain "bread" but not "yeast" (same as <code>bread NOT yeast</code>)</td></tr>
+                <tr><td><code>bread yeast OR cake</code></td><td>Contain "bread" and "yeast", or else "cake"</td></tr>
+                <tr><td><code>@@TODO bread</code></td><td>Contain the tag and the word</td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li>The operators <code>AND</code>, <code>OR</code> and <code>NOT</code> (or <code>ET</code>, <code>OU</code> and <code>SAUF</code>) must be in capital letters.</li>
+            <li>Without quotation marks, <code>fresh sourdough bread</code> finds documents containing the three words separately. Put quotation marks around a phrase, or around Markdown text such as <code>"- [ ]"</code>.</li>
+            <li>A word is also found inside another one: <code>art</code> finds "party".</li>
         </ul>
         <p>The window closes when you open a document, but the results are kept: press <code>Ctrl+R</code> at any time to recall it. Only saved text is searched: save your note before searching for it.</p>
     </section> 
@@ -1509,7 +1530,7 @@ Help
 
     <footer>
         <hr>
-        <p><em>This manual was written for BlueNotebook V5.1.1.</em></p>
+        <p><em>This manual was written for BlueNotebook V5.1.2.</em></p>
 
         <p>If you encounter errors or malfunctions, you can notify them on the <a href="https://github.com/lephotographelibre/BlueNotebook/issues">developer's site</a>.</p>
         <p>BlueNotebook is free software distributed under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3</a>.</p>

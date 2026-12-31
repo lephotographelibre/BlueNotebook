@@ -388,12 +388,16 @@ class MarkdownPreview(QWidget):
             self.current_html = full_html
 
         except Exception as e:
+            # Hors de la f-string, sinon pylupdate5 ne détecte pas ces textes
+            title = self.tr("❌ Erreur de rendu")
+            label = self.tr("Erreur :")
+            advice = self.tr("Vérifiez la syntaxe Markdown dans l'éditeur.")
             error_html = self.create_html_template(
                 f"""
                 <div style="background-color: #ffebee; border-left: 4px solid #f44336; padding: 16px; border-radius: 4px;">
-                    <h3>{self.tr("❌ Erreur de rendu")}</h3>
-                    <p><strong>{self.tr("Erreur :")}</strong> {str(e)}</p>
-                    <p><em>{self.tr("Vérifiez la syntaxe Markdown dans l'éditeur.")}</em></p>
+                    <h3>{title}</h3>
+                    <p><strong>{label}</strong> {str(e)}</p>
+                    <p><em>{advice}</em></p>
                 </div>
             """
             )

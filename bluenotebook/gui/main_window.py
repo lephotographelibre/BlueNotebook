@@ -1111,7 +1111,7 @@ class MainWindow(QMainWindow):
         )
 
         self.undo_action = QAction(
-            self.tr("Annuler"),
+            self.tr("Annuler", "undo"),  # à distinguer du bouton Annuler
             self,
             shortcut=QKeySequence.Undo,
             triggered=self.editor.undo,
@@ -1510,7 +1510,10 @@ class MainWindow(QMainWindow):
         self.search_field.setClearButtonEnabled(True)
         self.search_field.setPlaceholderText(self.tr("Rechercher dans le journal"))
         self.search_field.setToolTip(
-            self.tr("Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre")
+            self.tr(
+                "Entrée : lancer la recherche - Ctrl+R : rappeler la fenêtre\n"
+                'mot1 mot2 : les deux - mot1 OU mot2 - "expression" - -mot : exclure'
+            )
         )
         self.search_field.returnPressed.connect(self.on_search_field_validated)
 
@@ -2304,6 +2307,8 @@ class MainWindow(QMainWindow):
         app_locale = QLocale()
         if app_locale.language() == QLocale.English:
             help_filename = "online_help.html"
+        elif app_locale.language() == QLocale.Spanish:
+            help_filename = "ayuda_en_linea.html"
         else:
             help_filename = "aide_en_ligne.html"  # Par défaut en français
 
@@ -2318,9 +2323,9 @@ class MainWindow(QMainWindow):
         else:
             # Si le fichier spécifique à la langue n'est pas trouvé, essayer l'autre en fallback
             fallback_filename = (
-                "aide_en_ligne.html"
-                if help_filename == "online_help.html"
-                else "online_help.html"
+                "online_help.html"
+                if help_filename != "online_help.html"
+                else "aide_en_ligne.html"
             )
             fallback_path = os.path.join(
                 base_path, "..", "resources", "html", fallback_filename
@@ -2405,7 +2410,7 @@ class MainWindow(QMainWindow):
             "<h2>_____________________________________________________________</h2>"
             "<p>Dépôt GitHub : <a href='https://github.com/lephotographelibre/BlueNotebook'>BlueNotebook</a></p>"
             "<p>Licence : <a href='https://www.gnu.org/licenses/gpl-3.0.html'>GNU GPLv3</a></p>"
-            "<p>© 2025-2026 BlueNotebook - Jean-Marc DIGNE</p>"
+            "<p>© 2025-2027 BlueNotebook - Jean-Marc DIGNE</p>"
         ).format(app_version=self.app_version, os_name=os_name)
         about_box.setText(about_text)
         about_box.setStandardButtons(QMessageBox.Ok)

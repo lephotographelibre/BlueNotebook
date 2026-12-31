@@ -31,3 +31,6 @@ convert_html_to_md('aide_en_ligne.html', 'aide_en_ligne.md')
 
 # Convert English version
 convert_html_to_md('online_help.html', 'online_help.md')
+
+# Convert Spanish version
+convert_html_to_md('ayuda_en_linea.html', 'ayuda_en_linea.md')

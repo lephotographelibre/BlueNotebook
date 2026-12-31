@@ -69,9 +69,46 @@ TAG             TAILLE   BUILD                PLATEFORME     DIGEST
 5.0.1           695 Mo   2026-12-26 11:03:51  linux/amd64    sha256:11058838435e
 4.2.12          590 Mo   2026-02-21 14:40:22  linux/amd64    sh
 
+ou
+
+$ curl -sS -H "Authorization: Bearer $GITHUB_TOKEN" \
+  "https://api.github.com/users/lephotographelibre/packages/container/bluenotebook/versions?per_page=100" \
+  | jq -r '.[] | "\(.id)  \(.created_at)  \(.metadata.container.tags | join(","))"'
+
+1864566408  2026-12-29T08:51:33Z  5.1.1
+1864566367  2026-12-29T08:51:32Z  
+1864566358  2026-12-29T08:51:32Z  
+1859722766  2026-12-28T15:02:34Z  5.1.0
+1859722715  2026-12-28T15:02:34Z  
+1859722713  2026-12-28T15:02:34Z  
+1853299322  2026-12-27T14:12:26Z  5.0.3
+1853299289  2026-12-27T14:12:26Z  
+1853299284  2026-12-27T14:12:26Z  
+1848504341  2026-12-26T14:14:03Z  5.0.2
+1848504293  2026-12-26T14:14:02Z  
+1848504286  2026-12-26T14:14:02Z  
+1848279745  2026-12-26T13:12:46Z  5.0.1
+1848279709  2026-12-26T13:12:45Z  
+1847627567  2026-12-26T10:14:36Z  
+1847627538  2026-12-26T10:14:36Z  
+1847627537  2026-12-26T10:14:35Z  
+698463428  2026-02-21T13:41:26Z  4.2.12
+698463417  2026-02-21T13:41:25Z  
+698463416  2026-02-21T13:41:25Z  
+
+++++ Pour suprimer des tag release sur gut hub
+
+https://github.com/lephotographelibre/BlueNotebook/pkgs/container/bluenotebook/versions
+
+Delete version.
+Tapez le texte demandé pour confirmer, puis validez avec le bouton rouge.
+Supprimer ses deux morceaux sans tag (facultatif)
+
+Ils ne servent plus à rien, mais ne gênent pas non plus. Dans l'onglet Untagged de la même page, le site affiche le début de leur empreinte.  
 
 
-2 - Docker YYYY_MM_DD_HH_MM_build_assets
+
+2 - dockerHub +++++++++++++++
 
 https://hub.docker.com/
 
@@ -148,3 +185,49 @@ latest          695 Mo   2026-12-28 15:02:18  linux/amd64    sha256:c09721e350b7
 4.2.1           761 Mo   2026-01-12 07:40:41  linux/amd64    sha256:02a772731d64
 4.1.4           819 Mo   2025-12-29 15:43:01  linux/amd64    sha256:2ba22c282003
 jm@skillsoft:~/github/BlueNotebook$ 
+
+Supprimer une version (un tag) sur dockerhub +++++++++++++
+
+Par le site
+1. Connectez-vous sur https://hub.docker.com et ouvrez Repositories puis bluenotebook.
+2. Dans l'onglet Tags, cochez les versions à supprimer.
+3. Choisissez Delete (éventuellement dans le menu Actions) et confirmez.
+
+--- Appimage management   +++++
+
+Comment utiliser le fichier BlueNotebook-5.1.1-x86_64.AppImage.zsync généré ??
+
+
+
+ous n'avez pas à ouvrir ce fichier vous-même : c'est AppImageUpdate qui le lit. 
+Il contient les sommes de contrôle de l'AppImage 5.1.1, qui permettent de ne télécharger que les parties modifiées. 
+Votre seul rôle est de le laisser dans la release GitHub, à côté de l'AppImage, sans le renommer.
+
+Pour vos utilisateurs
+
+Télécharger appimageupdatetool (ligne de commande) ou AppImageUpdate (graphique) sur la page des releases, puis le rendre exécutable avec chmod +x.
+Le lancer sur l'AppImage installée :
+
+./appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
+L'outil trouve la dernière release, lit son .zsync et reconstruit la nouvelle AppImage à côté de l'ancienne, qui est conservée.
+
+-->  Le .zsync de la 5.1.1 ne servira donc presque pas : c'est celui de la version suivante qui mettra à jour les utilisateurs de la 5.1.1.
+
+Ce que vous pouvez vérifier dès maintenant
+
+
+# Doit afficher gh-releases-zsync|lephotographelibre|BlueNotebook|latest|...
+./BlueNotebook-5.1.1-x86_64.AppImage --appimage-updateinformation   ---> OK
+
+# Cherche une mise à jour sans rien télécharger : ne doit rien trouver de plus récent
+./appimageupdatetool-x86_64.AppImage -j BlueNotebook-5.1.1-x86_64.AppImage; echo $?
+La seconde commande doit afficher 0 (à jour) ; 1 signifie qu'une mise à jour existe. Il faut que la 5.1.1 soit publiée et marquée « latest » sur GitHub. Je n'ai pas testé cet outil avec votre release.
+
+jm@skillsoft:~/AppImages$ ./appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
+Checking for updates...
+Fetching latest release information from GitHub API
+Fetching latest release information from GitHub API
+zsync2: Using CA bundle found on system: /etc/ssl/cert.pem
+... done!
+Update not required, exiting.
+jm@skillsoft:~/AppImages$ 

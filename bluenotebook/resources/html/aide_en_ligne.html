@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="Icône BlueNotebook" class="header-icon">
-            Aide en Ligne - BlueNotebook V5.1.1</h1>
+            Aide en Ligne - BlueNotebook V5.1.2</h1>
     </header>
 
 <div class="main-container">
@@ -335,6 +335,7 @@
         <ul>
             <li><strong>Anglais</strong> (English)</li>
             <li><strong>Français</strong></li>
+            <li><strong>Espagnol</strong> (Español)</li>
         </ul>
         <p>Ce choix détermine la langue de tous les menus, dialogues et messages de l'application. Vous pourrez modifier ce paramètre ultérieurement dans <code>Fichier > Préférences > Général</code>.</p>
         <p><strong>Note :</strong> Si vous changez la langue par rapport à celle de votre système, l'application devra être redémarrée pour que le changement soit pris en compte.</p>
@@ -915,6 +916,7 @@
 
         <h3>Le Panneau de Résultats de Recherche</h3> 
         <p>Le panneau de résultats de recherche est toujours visible dans le panneau de navigation, juste en dessous du nuage de tags, et occupe tout l'espace restant. Chaque ligne correspond à une occurrence trouvée et contient deux colonnes : "Date" et "Texte". Le contexte affiché correspond à <strong>toute la fin de la ligne</strong> où le tag a été trouvé, vous donnant un aperçu beaucoup plus complet. Les résultats sont triés par défaut du plus récent au plus ancien (vous pouvez inverser le tri en cliquant sur l'en-tête "Date").</p>
+        <p><strong>Plusieurs tags sur la même ligne :</strong> chaque tag est indexé séparément. Par exemple, la ligne <code>@@TODO @@Darktable Trier les photos</code> est trouvée en recherchant <code>@@TODO</code> (texte affiché : « @@Darktable Trier les photos »), mais aussi en recherchant <code>@@Darktable</code> (texte affiché : « Trier les photos »). Si rien ne suit le tag, c'est le texte qui le précède qui est affiché : <code>Acheter du pain @@TODO</code> donne « Acheter du pain ».</p>
         <p><strong>Comportement par défaut et recherche :</strong></p>
         <ul>
             <li><strong>Par défaut</strong>, si aucune recherche n'a été effectuée, ce panneau affiche la liste des tâches <code>@@TODO</code> avec le titre "✔ Liste des Tâches @@TODO".</li>
@@ -934,10 +936,29 @@
         <ul>
             <li><strong>Notes (<code>.md</code>, <code>.markdown</code>, <code>.txt</code>) :</strong> la recherche porte sur leur contenu.</li>
             <li><strong>Documents PDF, EPUB et HTML :</strong> la recherche porte uniquement sur le nom du fichier.</li>
-            <li><strong>Paramètres de recherche :</strong> choisissez <strong>Ignorer la casse</strong> (par défaut) ou <strong>Exact</strong> pour respecter les majuscules et minuscules, puis relancez la recherche.</li>
-            <li><strong>Aperçu :</strong> sélectionnez une ligne pour afficher la note. La première occurrence est surlignée en vert, les suivantes en rouge.</li>
+            <li><strong>Paramètres de recherche :</strong> par défaut, la casse et les accents sont ignorés (<code>meteo</code> trouve « Météo », <code>coeur</code> trouve « cœur »). Cochez <strong>Respecter la casse</strong> ou <strong>Respecter les accents</strong> pour en tenir compte, puis relancez la recherche.</li>
+            <li><strong>Aperçu :</strong> sélectionnez une ligne pour afficher la note. La première occurrence est surlignée en vert, les suivantes en rouge, tous mots recherchés confondus.</li>
             <li><strong>Ouvrir un résultat :</strong> double-cliquez sur une ligne. Une note s'ouvre dans l'éditeur, à la première occurrence ; un PDF ou un EPUB s'ouvre dans le lecteur ; un fichier HTML s'ouvre dans une fenêtre séparée.</li>
             <li><strong>Tout lister :</strong> dans la fenêtre de recherche, lancez une recherche avec un champ vide ou <code>*</code>.</li>
+        </ul>
+        <h4>Combiner plusieurs mots</h4>
+        <table>
+            <thead>
+                <tr><th>Saisie</th><th>Documents trouvés</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>pain levain</code></td><td>Contiennent les deux mots, n'importe où et dans n'importe quel ordre (équivaut à <code>pain ET levain</code>)</td></tr>
+                <tr><td><code>pain OU brioche</code></td><td>Contiennent au moins un des deux mots</td></tr>
+                <tr><td><code>"pain au levain"</code></td><td>Contiennent l'expression exacte</td></tr>
+                <tr><td><code>pain -levain</code></td><td>Contiennent « pain » mais pas « levain » (équivaut à <code>pain SAUF levain</code>)</td></tr>
+                <tr><td><code>pain levain OU brioche</code></td><td>Contiennent « pain » et « levain », ou bien « brioche »</td></tr>
+                <tr><td><code>@@TODO pain</code></td><td>Contiennent le tag et le mot</td></tr>
+            </tbody>
+        </table>
+        <ul>
+            <li>Les opérateurs <code>ET</code>, <code>OU</code> et <code>SAUF</code> (ou <code>AND</code>, <code>OR</code> et <code>NOT</code>) s'écrivent en majuscules.</li>
+            <li>Sans guillemets, <code>pain au levain</code> trouve les documents contenant les trois mots séparément. Mettez entre guillemets une expression, ou un texte Markdown comme <code>"- [ ]"</code>.</li>
+            <li>Un mot est aussi trouvé à l'intérieur d'un autre : <code>art</code> trouve « partir ».</li>
         </ul>
         <p>La fenêtre se ferme à l'ouverture d'un document, mais les résultats sont conservés : appuyez sur <code>Ctrl+R</code> à tout moment pour la rappeler. Seul le texte enregistré est pris en compte : sauvegardez votre note avant de la rechercher.</p>
     </section> 
@@ -1511,7 +1532,7 @@ Aide
 
     <footer>
         <hr>
-        <p><em>Ce manuel a été rédigé pour la version V5.1.1 de BlueNotebook.</em></p>
+        <p><em>Ce manuel a été rédigé pour la version V5.1.2 de BlueNotebook.</em></p>
 
         <p>Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le <a href="https://github.com/lephotographelibre/BlueNotebook/issues">site du développeur</a>.</p>
         <p>BlueNotebook est un logiciel libre distribué sous les termes de la <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence Publique Générale GNU v3</a>.</p>

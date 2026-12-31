@@ -22,6 +22,7 @@ Choose the interface language of the application:
 
 - **English**
 - **Français** (French)
+- **Español** (Spanish)
 
 
 This choice determines the language of all menus, dialogues and messages in the application. You can change this setting later in `File > Preferences > General`.
@@ -575,6 +576,8 @@ Located under the calendar, this field allows you to launch a precise search. It
 
 The search results panel is always visible in the navigation panel, just below the tag cloud, and occupies all the remaining space. Each line corresponds to a found occurrence and contains two columns: "Date" and "Text". The displayed context corresponds to **the entire end of the line** where the tag was found, giving you a much more complete overview. The results are sorted by default from most recent to oldest (you can reverse the sort by clicking on the "Date" header).
 
+**Several tags on the same line:** each tag is indexed separately. For example, the line `@@TODO @@Darktable Sort the photos` is found by searching for `@@TODO` (displayed text: "@@Darktable Sort the photos"), and also by searching for `@@Darktable` (displayed text: "Sort the photos"). If nothing follows the tag, the text before it is displayed: `Buy some bread @@TODO` gives "Buy some bread".
+
 **Default behavior and search:**
 
 - **By default**, if no search has been performed, this panel displays the list of `@@TODO` tasks with the title "✔ @@TODO Task List".
@@ -596,13 +599,30 @@ To find a word or phrase anywhere in the journal, not just a tag, use the field 
 
 - **Notes (`.md`, `.markdown`, `.txt`):** their content is searched.
 - **PDF, EPUB and HTML documents:** only the file name is searched.
-- **Search options:** choose **Ignore case** (default) or **Exact** to match upper and lower case, then run the search again.
-- **Preview:** select a row to display the note. The first match is highlighted in green, the following ones in red.
+- **Search options:** by default, case and accents are ignored (`meteo` finds "Météo", `coeur` finds "cœur"). Check **Match case** or **Match accents** to take them into account, then run the search again.
+- **Preview:** select a row to display the note. The first match is highlighted in green, the following ones in red, whichever search word they match.
 - **Opening a result:** double-click a row. A note opens in the editor, at the first match; a PDF or EPUB opens in the reader; an HTML file opens in a separate window.
 - **Listing everything:** in the search window, run a search with an empty field or `*`.
 
-The window closes when you open a document, but the results are kept: press `Ctrl+R` at any time to recall it. Only saved text is searched: save your note before searching for it.
 
+#### Combining Several Words
+
+| Input | Documents found |
+| --- | --- |
+| `bread yeast` | Contain both words, anywhere and in any order (same as `bread AND yeast`) |
+| `bread OR cake` | Contain at least one of the two words |
+| `"sourdough bread"` | Contain the exact phrase |
+| `bread -yeast` | Contain "bread" but not "yeast" (same as `bread NOT yeast`) |
+| `bread yeast OR cake` | Contain "bread" and "yeast", or else "cake" |
+| `@@TODO bread` | Contain the tag and the word |
+
+
+- The operators `AND`, `OR` and `NOT` (or `ET`, `OU` and `SAUF`) must be in capital letters.
+- Without quotation marks, `fresh sourdough bread` finds documents containing the three words separately. Put quotation marks around a phrase, or around Markdown text such as `"- [ ]"`.
+- A word is also found inside another one: `art` finds "party".
+
+
+The window closes when you open a document, but the results are kept: press `Ctrl+R` at any time to recall it. Only saved text is searched: save your note before searching for it.
 
 ## 11. Exploring the Menus
 
@@ -1138,7 +1158,7 @@ Here is a list of the main Python libraries that power the BlueNotebook project,
 ---
 
 
-*This manual was written for BlueNotebook V5.1.1.*
+*This manual was written for BlueNotebook V5.1.2.*
 
 If you encounter errors or malfunctions, you can notify them on the [developer's site](https://github.com/lephotographelibre/BlueNotebook/issues).
 

@@ -86,9 +86,8 @@ class TagCloudPanel(QWidget):
 
         index_file = journal_directory / "index_tags.json"
         if not index_file.exists():
-            self.text_browser.setHtml(
-                f"<p><i>{self.tr('Index des tags non trouvé.')}</i></p>"
-            )
+            message = self.tr("Index des tags non trouvé.")
+            self.text_browser.setHtml(f"<p><i>{message}</i></p>")
             return
 
         try:
@@ -100,9 +99,8 @@ class TagCloudPanel(QWidget):
             return
 
         if not tags_data:
-            self.text_browser.setHtml(
-                f"<p><i>{self.tr('Aucun tag à afficher.')}</i></p>"
-            )
+            message = self.tr("Aucun tag à afficher.")
+            self.text_browser.setHtml(f"<p><i>{message}</i></p>")
             return
 
         # Filtrer les tags exclus par l'utilisateur

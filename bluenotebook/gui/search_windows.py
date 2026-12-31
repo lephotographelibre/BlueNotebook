@@ -26,6 +26,7 @@ from PyQt5.QtGui import QColor, QFontDatabase, QTextCharFormat, QTextCursor
 from PyQt5.QtWidgets import (
     QAbstractItemView,
     QApplication,
+    QCheckBox,
     QDialog,
     QGroupBox,
     QHBoxLayout,
@@ -34,7 +35,6 @@ from PyQt5.QtWidgets import (
     QLineEdit,
     QPlainTextEdit,
     QPushButton,
-    QRadioButton,
     QSplitter,
     QTableWidget,
     QTableWidgetItem,
@@ -76,18 +76,27 @@ class SearchWindow(QDialog):
         layout.addWidget(label)
         layout.addWidget(self.query_edit)
 
+        syntax_label = QLabel(
+            self.tr(
+                "Syntaxe : pain levain (les deux) · pain OU brioche · "
+                '"pain au levain" · pain -levain'
+            )
+        )
+        syntax_label.setWordWrap(True)
+        layout.addWidget(syntax_label)
+
         self.search_button = QPushButton(self.tr("Re&chercher"))
         self.search_button.setDefault(True)  # Entrée lance la recherche
         self.search_button.clicked.connect(self.run_search)
         layout.addWidget(self.search_button)
 
         options = QGroupBox(self.tr("Paramètres de recherche :"))
-        options_layout = QVBoxLayout(options)
-        self.exact_radio = QRadioButton(self.tr("&Exact (respecter la casse)"))
-        self.ignore_case_radio = QRadioButton(self.tr("&Ignorer la casse"))
-        self.ignore_case_radio.setChecked(True)
-        options_layout.addWidget(self.exact_radio)
-        options_layout.addWidget(self.ignore_case_radio)
+        options_layout = QHBoxLayout(options)
+        self.case_checkbox = QCheckBox(self.tr("Respecter &la casse"))
+        self.accents_checkbox = QCheckBox(self.tr("Respecter les &accents"))
+        options_layout.addWidget(self.case_checkbox)
+        options_layout.addWidget(self.accents_checkbox)
+        options_layout.addStretch()
         layout.addWidget(options)
 
         self.table = QTableWidget(0, 2)
@@ -154,7 +163,8 @@ class SearchWindow(QDialog):
         """Lance la recherche avec les critères affichés (champ vide = toutes les notes)."""
         self.criteria = SearchCriteria(
             query=self.query_edit.text() or MATCH_ALL,
-            exact=self.exact_radio.isChecked(),
+            match_case=self.case_checkbox.isChecked(),
+            match_accents=self.accents_checkbox.isChecked(),
         )
         self.status_label.setText(self.tr("Recherche en cours..."))
         self.status_label.repaint()

@@ -22,6 +22,7 @@ Choisissez la langue d'interface de l'application :
 
 - **Anglais** (English)
 - **Français**
+- **Espagnol** (Español)
 
 
 Ce choix détermine la langue de tous les menus, dialogues et messages de l'application. Vous pourrez modifier ce paramètre ultérieurement dans `Fichier > Préférences > Général`.
@@ -575,6 +576,8 @@ Situé sous le calendrier, ce champ vous permet de lancer une recherche précise
 
 Le panneau de résultats de recherche est toujours visible dans le panneau de navigation, juste en dessous du nuage de tags, et occupe tout l'espace restant. Chaque ligne correspond à une occurrence trouvée et contient deux colonnes : "Date" et "Texte". Le contexte affiché correspond à **toute la fin de la ligne** où le tag a été trouvé, vous donnant un aperçu beaucoup plus complet. Les résultats sont triés par défaut du plus récent au plus ancien (vous pouvez inverser le tri en cliquant sur l'en-tête "Date").
 
+**Plusieurs tags sur la même ligne :** chaque tag est indexé séparément. Par exemple, la ligne `@@TODO @@Darktable Trier les photos` est trouvée en recherchant `@@TODO` (texte affiché : « @@Darktable Trier les photos »), mais aussi en recherchant `@@Darktable` (texte affiché : « Trier les photos »). Si rien ne suit le tag, c'est le texte qui le précède qui est affiché : `Acheter du pain @@TODO` donne « Acheter du pain ».
+
 **Comportement par défaut et recherche :**
 
 - **Par défaut**, si aucune recherche n'a été effectuée, ce panneau affiche la liste des tâches `@@TODO` avec le titre "✔ Liste des Tâches @@TODO".
@@ -596,13 +599,30 @@ Pour retrouver un mot ou une expression dans tout le journal, et pas seulement u
 
 - **Notes (`.md`, `.markdown`, `.txt`) :** la recherche porte sur leur contenu.
 - **Documents PDF, EPUB et HTML :** la recherche porte uniquement sur le nom du fichier.
-- **Paramètres de recherche :** choisissez **Ignorer la casse** (par défaut) ou **Exact** pour respecter les majuscules et minuscules, puis relancez la recherche.
-- **Aperçu :** sélectionnez une ligne pour afficher la note. La première occurrence est surlignée en vert, les suivantes en rouge.
+- **Paramètres de recherche :** par défaut, la casse et les accents sont ignorés (`meteo` trouve « Météo », `coeur` trouve « cœur »). Cochez **Respecter la casse** ou **Respecter les accents** pour en tenir compte, puis relancez la recherche.
+- **Aperçu :** sélectionnez une ligne pour afficher la note. La première occurrence est surlignée en vert, les suivantes en rouge, tous mots recherchés confondus.
 - **Ouvrir un résultat :** double-cliquez sur une ligne. Une note s'ouvre dans l'éditeur, à la première occurrence ; un PDF ou un EPUB s'ouvre dans le lecteur ; un fichier HTML s'ouvre dans une fenêtre séparée.
 - **Tout lister :** dans la fenêtre de recherche, lancez une recherche avec un champ vide ou `*`.
 
-La fenêtre se ferme à l'ouverture d'un document, mais les résultats sont conservés : appuyez sur `Ctrl+R` à tout moment pour la rappeler. Seul le texte enregistré est pris en compte : sauvegardez votre note avant de la rechercher.
 
+#### Combiner plusieurs mots
+
+| Saisie | Documents trouvés |
+| --- | --- |
+| `pain levain` | Contiennent les deux mots, n'importe où et dans n'importe quel ordre (équivaut à `pain ET levain`) |
+| `pain OU brioche` | Contiennent au moins un des deux mots |
+| `"pain au levain"` | Contiennent l'expression exacte |
+| `pain -levain` | Contiennent « pain » mais pas « levain » (équivaut à `pain SAUF levain`) |
+| `pain levain OU brioche` | Contiennent « pain » et « levain », ou bien « brioche » |
+| `@@TODO pain` | Contiennent le tag et le mot |
+
+
+- Les opérateurs `ET`, `OU` et `SAUF` (ou `AND`, `OR` et `NOT`) s'écrivent en majuscules.
+- Sans guillemets, `pain au levain` trouve les documents contenant les trois mots séparément. Mettez entre guillemets une expression, ou un texte Markdown comme `"- [ ]"`.
+- Un mot est aussi trouvé à l'intérieur d'un autre : `art` trouve « partir ».
+
+
+La fenêtre se ferme à l'ouverture d'un document, mais les résultats sont conservés : appuyez sur `Ctrl+R` à tout moment pour la rappeler. Seul le texte enregistré est pris en compte : sauvegardez votre note avant de la rechercher.
 
 ## 11. Exploration des Menus
 
@@ -1138,7 +1158,7 @@ Voici une liste des principales bibliothèques Python qui animent le projet Blue
 ---
 
 
-*Ce manuel a été rédigé pour la version V5.1.1 de BlueNotebook.*
+*Ce manuel a été rédigé pour la version V5.1.2 de BlueNotebook.*
 
 Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le [site du développeur](https://github.com/lephotographelibre/BlueNotebook/issues).
 

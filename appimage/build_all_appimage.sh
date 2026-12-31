@@ -598,8 +598,8 @@ echo ""
 
 echo -e "${YELLOW}Génération du fichier .desktop pour installation système...${NC}"
 
-APPIMAGE_ABSOLUTE_PATH="$(cd "$SCRIPT_DIR" && pwd)/$APPIMAGE_NAME"
-ICON_ABSOLUTE_PATH="$(cd "$SCRIPT_DIR" && pwd)/$(basename "$ICON_SOURCE")"
+# Modèle : le script d'installation remplace Exec et Icon par les chemins réels
+# de l'utilisateur. Ne jamais y mettre un chemin de la machine de build.
 
 cat > "$SCRIPT_DIR/$DESKTOP_FILE" << DESKTOP_SYSTEM_EOF
 [Desktop Entry]
@@ -607,9 +607,9 @@ Version=1.0
 Type=Application
 Name=BlueNotebook
 GenericName=Journal personnel
-Comment=Journal personnel et organisateur de notes (Version ${VERSION})
-Exec=${APPIMAGE_ABSOLUTE_PATH} %F
-Icon=${ICON_ABSOLUTE_PATH}
+Comment=Journal personnel et organisateur de notes
+Exec=${APPIMAGE_NAME} %F
+Icon=bluenotebook
 Terminal=false
 Categories=Office;Calendar;X-Diary;
 MimeType=text/plain;
@@ -682,8 +682,39 @@ else
     echo -e "${YELLOW}⚠ Icône non trouvée, utilisation de l'icône de l'AppImage${NC}"
 fi
 
-# Installer le lanceur
-cp "$DESKTOP_FILE" ~/.local/share/applications/
+# Script de démarrage : ouvre la version la plus récente présente dans le dossier
+# de l'AppImage, pour que le menu suive les mises à jour d'AppImageUpdate
+LAUNCHER="$HOME/.local/share/bluenotebook/bluenotebook-launcher.sh"
+mkdir -p "$(dirname "$LAUNCHER")"
+{
+    echo '#!/bin/bash'
+    echo '# Créé par le script d'"'"'installation de BlueNotebook'
+    printf 'APPIMAGE_DIR=%q\n' "$SCRIPT_DIR"
+    cat << 'LAUNCHER_EOF'
+LATEST=$(find "$APPIMAGE_DIR" -maxdepth 1 -type f -name 'BlueNotebook-*-x86_64.AppImage' 2>/dev/null | sort -V | tail -n 1)
+if [ -z "$LATEST" ]; then
+    MESSAGE="Aucune AppImage BlueNotebook dans $APPIMAGE_DIR. Relancez le script d'installation."
+    echo "$MESSAGE" >&2
+    notify-send "BlueNotebook" "$MESSAGE" 2>/dev/null
+    exit 1
+fi
+[ -x "$LATEST" ] || chmod +x "$LATEST"
+exec "$LATEST" "$@"
+LAUNCHER_EOF
+} > "$LAUNCHER"
+chmod +x "$LAUNCHER"
+
+# Supprimer les lanceurs des installations précédentes (un par version)
+rm -f ~/.local/share/applications/BlueNotebook-[0-9]*.desktop
+
+# Installer le lanceur avec les chemins réels de cette machine
+while IFS= read -r line; do
+    case "$line" in
+        Exec=*) printf 'Exec="%s" %%F\n' "$LAUNCHER" ;;
+        Icon=*) echo "Icon=bluenotebook" ;;
+        *) printf '%s\n' "$line" ;;
+    esac
+done < "$DESKTOP_FILE" > ~/.local/share/applications/BlueNotebook.desktop
 echo -e "${GREEN}✓ Lanceur installé${NC}"
 
 # Mettre à jour les bases de données
@@ -699,6 +730,10 @@ echo ""
 echo "BlueNotebook est disponible dans:"
 echo "  • Menu → Bureautique → BlueNotebook"
 echo "  • Recherche d'applications: tapez 'BlueNotebook'"
+echo ""
+echo -e "${YELLOW}Gardez l'AppImage dans ce dossier: ${SCRIPT_DIR}${NC}"
+echo "Le menu ouvre la version la plus récente qui s'y trouve."
+echo "Si vous déplacez l'AppImage, relancez ce script depuis le nouveau dossier."
 echo ""
 INSTALL_EOF3
 
@@ -720,7 +755,7 @@ UNINSTALL_EOF
 echo "VERSION=\"${VERSION}\"" >> "$SCRIPT_DIR/uninstall_BlueNotebook-${VERSION}.sh"
 
 cat >> "$SCRIPT_DIR/uninstall_BlueNotebook-${VERSION}.sh" << 'UNINSTALL_EOF2'
-DESKTOP_FILE="BlueNotebook-${VERSION}.desktop"
+DESKTOP_FILE="BlueNotebook.desktop"
 
 echo -e "${YELLOW}Désinstallation de BlueNotebook ${VERSION}${NC}"
 echo ""
@@ -732,6 +767,11 @@ if [ -f ~/.local/share/applications/"$DESKTOP_FILE" ]; then
 else
     echo -e "${YELLOW}⚠ Lanceur déjà supprimé${NC}"
 fi
+
+# Supprimer le script de démarrage et les lanceurs des anciennes versions
+rm -f ~/.local/share/bluenotebook/bluenotebook-launcher.sh
+rmdir ~/.local/share/bluenotebook 2>/dev/null || true
+rm -f ~/.local/share/applications/BlueNotebook-[0-9]*.desktop
 
 # Supprimer l'icône
 if [ -f ~/.local/share/icons/hicolor/256x256/apps/bluenotebook.png ]; then

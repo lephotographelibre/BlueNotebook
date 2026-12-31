@@ -96,6 +96,8 @@ This level represents the application's ability to help the user organize, retri
 
 [🇫🇷 🇨🇦 BlueNotebook Aide en ligne - French](./bluenotebook/resources/html/aide_en_ligne.md)
 
+[🇪🇸 BlueNotebook Ayuda en línea - Spanish](./bluenotebook/resources/html/ayuda_en_linea.md)
+
  
 
 ## How to Run Bluenotebook 
@@ -133,4 +135,4 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 You should have received a copy of the GNU General Public License along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-Copyright (C) 2026 Jean-Marc DIGNE
+Copyright (C) 2025-2027 Jean-Marc DIGNE
