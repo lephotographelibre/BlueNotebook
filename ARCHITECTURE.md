@@ -45,6 +45,8 @@ bluenotebook/
 │   ├── navigation.py               # NavigationPanel : calendrier + recherche tags
 │   ├── tag_cloud.py                # TagCloudPanel : nuage de tags visuel
 │   ├── search_results_panel.py     # Résultats de recherche par tag
+│   ├── todo_panel.py               # TodoPanel : liste permanente des tâches @@TODO
+│   ├── shortcuts_dialog.py         # ShortcutsDialog : tableau des raccourcis clavier
 │   ├── epub_reader_panel.py        # Lecteur EPUB intégré (QWebEngineView + epub://)
 │   ├── pdf_viewer.py               # Lecteur PDF intégré (PyMuPDF)
 │   ├── preferences_dialog.py       # Préférences : couleurs, polices, thèmes, intégrations

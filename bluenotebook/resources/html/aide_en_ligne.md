@@ -67,7 +67,8 @@ Vous êtes maintenant prêt à utiliser BlueNotebook ! L'application se lancera 
 
 L'interface est divisée en plusieurs panneaux pour s'adapter à votre façon de travailler :
 
-- **Panneau "Notes" (`F9`) :** Situé à l'extrême gauche, est un gestionnaire de fichiers puissant et intégré, conçu pour organiser tous les documents associés aux notes de votre journal.
+- **Panneau "TODO" (`F4`) :** Situé à l'extrême gauche, affiche en permanence la liste des tâches `@@TODO` du journal, même si le panneau de Navigation montre une autre recherche.
+- **Panneau "Notes" (`F9`) :** Situé à gauche, juste après le panneau "TODO", est un gestionnaire de fichiers puissant et intégré, conçu pour organiser tous les documents associés aux notes de votre journal.
 - **Panneau de Navigation (`F6`) :** Contient le calendrier, les outils de recherche et le nuage de tags.
 - **Panneau "Plan du document" (`F7`) :** Affiche la structure des titres (`#`, `##`, etc.) de votre note actuelle. Cliquez sur un titre pour naviguer instantanément.
 - **L'Éditeur :** La zone centrale où vous écrivez votre texte en Markdown. Ce panneau est toujours visible.
@@ -75,7 +76,7 @@ L'interface est divisée en plusieurs panneaux pour s'adapter à votre façon de
 - **Le Lecteur (`F8`) :** Un panneau dédié à la lecture de documents (EPUB, PDF).
 
 
-Juste sous la barre de menu principale, une **barre d'outils des panneaux** vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. L'état de ces boutons (activé/désactivé) est synchronisé avec les préférences que vous définissez dans `Préférences > Panneaux`. Les raccourcis clavier (`F5`, `F6`, `F7`, `F8`) sont également fonctionnels.
+Juste sous la barre de menu principale, une **barre d'outils des panneaux** vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. Ouvrir ou fermer un panneau de cette façon ne vaut que pour la session en cours : au démarrage, ce sont les panneaux cochés dans `Préférences > Panneaux` qui s'ouvrent. Les raccourcis clavier (`F4`, `F5`, `F6`, `F7`, `F8`) sont également fonctionnels.
 
 La **barre de statut**, située tout en bas de la fenêtre, est une source d'information précieuse. De gauche à droite, vous y trouverez :
 
@@ -153,8 +154,8 @@ Le panneau de Navigation (`F6`) vous offre plusieurs outils pour voyager dans le
 
 BlueNotebook offre des raccourcis clavier pour une navigation rapide dans votre journal :
 
-- **Bouton "📅 Aujourd'hui" (`Ctrl+H`) :** Ce bouton vous ramène instantanément à la note du jour en cours. Très pratique pour revenir rapidement au présent après avoir consulté d'anciennes notes.
-- **Bouton "📅 Demain" (`Ctrl+T`) :** Permet de naviguer vers le jour suivant. Utile pour planifier vos notes du lendemain ou parcourir votre journal de manière chronologique.
+- **Bouton "📅 Aujourd'hui" :** Ce bouton vous ramène instantanément à la note du jour en cours. Très pratique pour revenir rapidement au présent après avoir consulté d'anciennes notes.
+- **Bouton "📅 Demain" :** Permet de naviguer vers le jour suivant. Utile pour planifier vos notes du lendemain ou parcourir votre journal de manière chronologique.
 
 
 *Note :* Ces raccourcis sont également accessibles via les boutons correspondants dans le panneau de navigation.
@@ -312,7 +313,7 @@ Le panneau Lecteur est divisé en deux parties : la table des matières à gauch
 
 ## 8. La Gestion des Notes (Explorateur de Fichiers)
 
-Le panneau "Notes" (`F9`), situé à l'extrême gauche, est bien plus qu'un simple ajout : c'est un véritable explorateur de fichiers intégré à BlueNotebook, conçu pour organiser tous les documents, idées et ressources qui ne sont pas directement liés à une date précise. Il transforme votre journal en un véritable "second cerveau".
+Le panneau "Notes" (`F9`), situé à gauche, juste après le panneau "TODO", est bien plus qu'un simple ajout : c'est un véritable explorateur de fichiers intégré à BlueNotebook, conçu pour organiser tous les documents, idées et ressources qui ne sont pas directement liés à une date précise. Il transforme votre journal en un véritable "second cerveau".
 
 #### Fonctionnalités Clés du Panneau "Notes"
 
@@ -587,6 +588,15 @@ Le panneau de résultats de recherche est toujours visible dans le panneau de na
 
 **Interaction :** Cliquez sur une ligne de résultat pour ouvrir la note correspondante **directement à la bonne ligne** dans l'éditeur !
 
+**Terminer une tâche :** quand la liste affiche les tâches `@@TODO`, faites un clic droit sur une tâche puis choisissez **« ✅ Terminé »**. Dans la note, `@@TODO` est remplacé par `@@DONE` et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : `- [ ] @@TODO Acheter du pain` devient `- [x] @@DONE Acheter du pain`.
+
+- Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.
+- Si la note est ouverte, `Ctrl+Z` annule le remplacement ; enregistrez ensuite la note pour conserver cette annulation.
+- Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.
+- Pour retrouver les tâches terminées, recherchez le tag `@@DONE`.
+
+**Panneau TODO (`F4`) :** ce panneau affiche toujours les tâches `@@TODO` et se comporte comme la liste ci-dessus : double-clic pour ouvrir la note, clic droit pour terminer une tâche, clic sur un en-tête de colonne pour trier, clic sur le titre pour actualiser l'index. Une tâche terminée depuis l'un des deux panneaux disparaît des deux listes.
+
 **Rafraîchissement de l'index :** Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
 
 - Le titre principal du panneau : **"Navigation Journal"**.
@@ -710,7 +720,8 @@ Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre
     └── Convertir URL/HTML en Markdown : Convertit une page web en texte Markdown.
 
     Aide
-    ├── Documentation en ligne : Ouvre ce manuel.
+    ├── Documentation en ligne (Ctrl+H) : Ouvre ce manuel.
+    ├── Raccourcis clavier : Affiche le tableau des raccourcis clavier et de leur définition.
     └── À propos : Affiche les informations sur l'application, sa version et sa licence.
   
 
@@ -938,11 +949,14 @@ Le bouton **"Valeurs d'affichage par défaut"**, présent dans l'onglet "Afficha
 
 Contrôlez quels panneaux sont visibles par défaut au démarrage de l'application pour un espace de travail sur mesure :
 
+- **Panneau "TODO" (`F4`)** : coché par défaut
 - **Panneau "Notes" (`F9`)**
 - **Panneau de Navigation (`F6`)**
 - **Panneau 'Plan du document' (`F7`)**
 - **Panneau 'Aperçu HTML' (`F5`)**
 - **Panneau 'Lecteur' (`F8`)**
+
+L'éditeur est toujours visible. Les cases cochées s'appliquent dès la validation des préférences, puis à chaque démarrage. Ouvrir ou fermer un panneau avec son bouton ou son raccourci ne modifie pas ces choix.
 
 
 ### Onglet "Intégrations"
@@ -990,12 +1004,16 @@ L'emplacement dépend de votre système d'exploitation :
 | Rechercher dans le journal | `Ctrl+R` |
 | Mettre en gras | `Ctrl+B` |
 | Afficher/Masquer les détails (Panneau Notes) | `Ctrl+M` |
-| Insérer une image | `Ctrl+I` |
+| Insérer une image | `Ctrl+Shift+I` |
+| Ouvrir l'aide en ligne | `Ctrl+H` |
+| Basculer le panneau TODO | `F4` |
 | Basculer l'aperçu | `F5` |
 | Basculer la navigation | `F6` |
 | Basculer le plan du document | `F7` |
 | Basculer le lecteur de documents | `F8` |
 | Basculer l'explorateur de notes | `F9` |
+
+`Ctrl+H` ouvre l'aide depuis toutes les fenêtres de BlueNotebook, y compris les boîtes de dialogue. Le menu `Aide > Raccourcis clavier` affiche la liste des raccourcis dans l'application.
 
 
 ## 16. Foire Aux Questions (FAQ)
@@ -1158,7 +1176,7 @@ Voici une liste des principales bibliothèques Python qui animent le projet Blue
 ---
 
 
-*Ce manuel a été rédigé pour la version V5.1.2 de BlueNotebook.*
+*Ce manuel a été rédigé pour la version V5.2.0 de BlueNotebook.*
 
 Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le [site du développeur](https://github.com/lephotographelibre/BlueNotebook/issues).
 

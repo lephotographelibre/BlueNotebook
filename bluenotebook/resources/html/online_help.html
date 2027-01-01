@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="BlueNotebook Icon" class="header-icon">
-            Online Help - BlueNotebook V5.1.2</h1>
+            Online Help - BlueNotebook V5.2.0</h1>
     </header>
 
 <div class="main-container">
@@ -372,14 +372,15 @@
         <h2>2. The Main Interface</h2>
         <p>The interface is divided into several panels to adapt to your way of working:</p>
         <ul>
-            <li><strong>"Notes" Panel (<code>F9</code>):</strong> Located on the far left, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.</li>
+            <li><strong>"TODO" Panel (<code>F4</code>):</strong> Located on the far left, always displays the list of the journal's <code>@@TODO</code> tasks, even when the Navigation panel shows another search.</li>
+            <li><strong>"Notes" Panel (<code>F9</code>):</strong> Located on the left, just after the "TODO" panel, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.</li>
             <li><strong>Navigation Panel (<code>F6</code>):</strong> Contains the calendar, search tools and tag cloud.</li>
             <li><strong>"Document Outline" Panel (<code>F7</code>):</strong> Displays the structure of the titles (<code>#</code>, <code>##</code>, etc.) of your current note. Click on a title to navigate instantly.</li>
             <li><strong>The Editor:</strong> The central area where you write your text in Markdown. This panel is always visible.</li>
             <li><strong>The HTML Preview (<code>F5</code>):</strong> Displays the final rendering of your text, formatted in real time.</li>
             <li><strong>The Reader (<code>F8</code>):</strong> A dedicated panel for reading documents (EPUB, PDF).</li>
         </ul>
-        <p>Just below the main menu bar, a <strong>panel toolbar</strong> allows you to quickly show or hide these panels using toggle buttons. The state of these buttons (on/off) is synchronized with the preferences you set in <code>Preferences > Panels</code>. The keyboard shortcuts (<code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) are also functional.</p>
+        <p>Just below the main menu bar, a <strong>panel toolbar</strong> allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in <code>Preferences > Panels</code> are opened. The keyboard shortcuts (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) are also functional.</p>
 
         <p>The <strong>status bar</strong>, located at the very bottom of the window, is a valuable source of information. From left to right, you will find:</p>
         <ul>
@@ -452,8 +453,8 @@
         <h3 id="shortcuts">5.1 Shortcuts</h3>
         <p>BlueNotebook offers keyboard shortcuts for quick navigation through your journal:</p>
         <ul>
-            <li><strong>"📅 Today" Button (<code>Ctrl+H</code>):</strong> This button instantly takes you back to today's note. Very practical for quickly returning to the present after browsing old notes.</li>
-            <li><strong>"📅 Tomorrow" Button (<code>Ctrl+T</code>):</strong> Allows you to navigate to the next day. Useful for planning tomorrow's notes or browsing through your journal chronologically.</li>
+            <li><strong>"📅 Today" Button:</strong> This button instantly takes you back to today's note. Very practical for quickly returning to the present after browsing old notes.</li>
+            <li><strong>"📅 Tomorrow" Button:</strong> Allows you to navigate to the next day. Useful for planning tomorrow's notes or browsing through your journal chronologically.</li>
         </ul>
         <p><em>Note:</em> These shortcuts are also accessible via the corresponding buttons in the navigation panel.</p>
     </section>
@@ -643,7 +644,7 @@
 
     <section id="notes-management">
         <h2>8. Notes Management (File Explorer)</h2>
-        <p>The "Notes" panel (<code>F9</code>), located on the far left, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".</p>
+        <p>The "Notes" panel (<code>F9</code>), located on the left, just after the "TODO" panel, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".</p>
 
         <h4>Key Features of the "Notes" Panel</h4>
         <ul>
@@ -922,6 +923,14 @@
             <li>If you search for the <code>@@TODO</code> tag again, the title switches back to "✔ @@TODO Task List".</li>
         </ul>
         <p><strong>Interaction:</strong> Click on a result line to open the corresponding note <strong>directly to the right line</strong> in the editor!</p>
+        <p><strong>Completing a task:</strong> when the list displays the <code>@@TODO</code> tasks, right-click a task and choose <strong>"✅ Done"</strong>. In the note, <code>@@TODO</code> is replaced by <code>@@DONE</code> and the task disappears from the list. If the line starts with a checkbox, the box is ticked: <code>- [ ] @@TODO Buy some bread</code> becomes <code>- [x] @@DONE Buy some bread</code>.</p>
+        <ul>
+            <li>If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.</li>
+            <li>If the note is open, <code>Ctrl+Z</code> undoes the replacement; then save the note to keep it undone.</li>
+            <li>If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.</li>
+            <li>To find completed tasks, search for the <code>@@DONE</code> tag.</li>
+        </ul>
+        <p><strong>TODO panel (<code>F4</code>):</strong> this panel always displays the <code>@@TODO</code> tasks and behaves like the list above: double-click to open the note, right-click to complete a task, click a column header to sort, click the title to refresh the index. A task completed from either panel disappears from both lists.</p>
         <p><strong>Refreshing the index:</strong> For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
             <ul>
                 <li>The main title of the panel: <strong>"Journal Navigation"</strong>.</li>
@@ -1047,7 +1056,8 @@ Integrations
 └── Convert URL/HTML to Markdown: Converts a web page to Markdown text.
 
 Help
-├── Online Documentation: Opens this manual.
+├── Online Documentation (Ctrl+H): Opens this manual.
+├── Keyboard shortcuts: Displays the table of keyboard shortcuts and their definitions.
 └── About: Displays information about the application, its version and its license.
         </code></pre>
     </section>
@@ -1249,12 +1259,14 @@ Help
         <h3>"Panels" Tab</h3>
         <p>Control which panels are visible by default at application startup for a tailor-made workspace:</p>
         <ul>
+            <li><strong>"TODO" Panel (<code>F4</code>)</strong>: ticked by default</li>
             <li><strong>"Notes" Panel (<code>F9</code>)</strong></li>
             <li><strong>Navigation Panel (<code>F6</code>)</strong></li>
             <li><strong>'Document Outline' Panel (<code>F7</code>)</strong></li>
             <li><strong>'HTML Preview' Panel (<code>F5</code>)</strong></li>
             <li><strong>'Reader' Panel (<code>F8</code>)</strong></li>
         </ul>
+        <p>The editor is always visible. The ticked boxes apply as soon as you confirm the preferences, then at every startup. Opening or closing a panel with its button or shortcut does not change these choices.</p>
 
         <h3>"Integrations" Tab</h3>
         <p>Manage additional features.</p>
@@ -1295,7 +1307,9 @@ Help
                 <tr><td>Search the journal</td><td><code>Ctrl+R</code></td></tr>
                 <tr><td>Bold</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Show/Hide details (Notes Panel)</td><td><code>Ctrl+M</code></td></tr>
-                <tr><td>Insert image</td><td><code>Ctrl+I</code></td></tr>
+                <tr><td>Insert image</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Open the online help</td><td><code>Ctrl+H</code></td></tr>
+                <tr><td>Toggle TODO panel</td><td><code>F4</code></td></tr>
                 <tr><td>Toggle preview</td><td><code>F5</code></td></tr>
                 <tr><td>Toggle navigation</td><td><code>F6</code></td></tr>
                 <tr><td>Toggle document outline</td><td><code>F7</code></td></tr>
@@ -1303,6 +1317,7 @@ Help
                 <tr><td>Toggle notes explorer</td><td><code>F9</code></td></tr>
             </tbody>
         </table>
+        <p><code>Ctrl+H</code> opens the help from every BlueNotebook window, including dialog boxes. The <code>Help &gt; Keyboard shortcuts</code> menu displays the list of shortcuts in the application.</p>
     </section>
 
     <section id="faq">
@@ -1530,7 +1545,7 @@ Help
 
     <footer>
         <hr>
-        <p><em>This manual was written for BlueNotebook V5.1.2.</em></p>
+        <p><em>This manual was written for BlueNotebook V5.2.0.</em></p>
 
         <p>If you encounter errors or malfunctions, you can notify them on the <a href="https://github.com/lephotographelibre/BlueNotebook/issues">developer's site</a>.</p>
         <p>BlueNotebook is free software distributed under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3</a>.</p>

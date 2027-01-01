@@ -906,6 +906,38 @@ class MarkdownEditor(QWidget):
         """Définir le texte"""
         self.text_edit.setPlainText(text)
 
+    def apply_edits(self, edits):
+        """
+        Applique des remplacements en une seule étape d'annulation.
+
+        Le curseur, la sélection et le défilement sont conservés.
+
+        :param edits: liste de (début, fin, nouveau texte), dans l'ordre du texte.
+        """
+        text = self.get_text()
+        visible_cursor = self.text_edit.textCursor()
+        anchor, position = visible_cursor.anchor(), visible_cursor.position()
+        scrollbar = self.text_edit.verticalScrollBar()
+        scroll_value = scrollbar.value()
+
+        edit_cursor = QTextCursor(self.text_edit.document())
+        edit_cursor.beginEditBlock()
+        for start, end, new_text in reversed(edits):
+            # Qt compte en unités UTF-16 : un emoji vaut 2 positions, pas 1
+            qt_start = len(text[:start].encode("utf-16-le")) // 2
+            qt_end = len(text[:end].encode("utf-16-le")) // 2
+            edit_cursor.setPosition(qt_start)
+            edit_cursor.setPosition(qt_end, QTextCursor.KeepAnchor)
+            edit_cursor.insertText(new_text)
+        edit_cursor.endEditBlock()
+
+        visible_cursor = self.text_edit.textCursor()
+        if (visible_cursor.anchor(), visible_cursor.position()) != (anchor, position):
+            visible_cursor.setPosition(anchor)
+            visible_cursor.setPosition(position, QTextCursor.KeepAnchor)
+            self.text_edit.setTextCursor(visible_cursor)
+        scrollbar.setValue(scroll_value)
+
     def show_context_menu(self, position):
         """Affiche le menu contextuel personnalisé."""
         # Créer le menu standard (Couper, Copier, Coller, etc.)
@@ -1131,6 +1163,10 @@ class MarkdownEditor(QWidget):
                 cursor.insertText(quote_text)
             return
 
+        if format_type == "tag":
+            self._insert_tag(cursor)
+            return
+
         if not cursor.hasSelection():
             if format_type == "hr":
                 self.insert_text("\n---\n")
@@ -1240,6 +1276,28 @@ class MarkdownEditor(QWidget):
         elif format_type == "html_comment":
             new_text = f"<!-- {selected_text} -->"
             cursor.insertText(new_text)
+
+    def _insert_tag(self, cursor):
+        """Insère « @@ » ou transforme la sélection en un seul tag."""
+        selected_text = cursor.selectedText()
+        core_text = selected_text.strip()
+
+        if not core_text:
+            # Sans texte sélectionné, le curseur est placé juste après « @@ »
+            cursor.setPosition(cursor.selectionEnd())
+            cursor.insertText("@@")
+            self.text_edit.setTextCursor(cursor)
+            return
+
+        if core_text.startswith("@@"):
+            return
+
+        # Conserver les espaces autour de la sélection, hors du tag
+        start = selected_text.index(core_text)
+        leading = selected_text[:start]
+        trailing = selected_text[start + len(core_text) :]
+        tag_body = re.sub(r"\s+", "_", core_text)
+        cursor.insertText(f"{leading}@@{tag_body}{trailing}")
 
     def insert_html_image(self):
         """

@@ -72,10 +72,12 @@ class SettingsManager:
             "ui": {
                 "app_font_family": "Noto Sans",
                 "app_font_size": 10,
-                "show_notes_panel": True,  # Par défaut, visible
+                "show_todo_panel": True,  # Par défaut, visible
+                "show_notes_panel": False,  # Par défaut, masqué
                 "show_navigation_panel": False,  # Par défaut, masqué
                 "show_outline_panel": False,  # Par défaut, masqué
-                "show_preview_panel": True,  # Par défaut, visible
+                "show_preview_panel": False,  # Par défaut, masqué
+                "show_reader_panel": False,  # Par défaut, masqué
                 "show_indexing_stats": True,
             },
             "indexing": {
