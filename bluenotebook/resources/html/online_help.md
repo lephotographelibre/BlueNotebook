@@ -154,8 +154,8 @@ The Navigation panel (`F6`) offers you several tools to travel in time through y
 
 BlueNotebook offers keyboard shortcuts for quick navigation through your journal:
 
-- **"📅 Today" Button (`Ctrl+H`):** This button instantly takes you back to today's note. Very practical for quickly returning to the present after browsing old notes.
-- **"📅 Tomorrow" Button (`Ctrl+T`):** Allows you to navigate to the next day. Useful for planning tomorrow's notes or browsing through your journal chronologically.
+- **"📅 Today" Button:** This button instantly takes you back to today's note. Very practical for quickly returning to the present after browsing old notes.
+- **"📅 Tomorrow" Button:** Allows you to navigate to the next day. Useful for planning tomorrow's notes or browsing through your journal chronologically.
 
 
 *Note:* These shortcuts are also accessible via the corresponding buttons in the navigation panel.
@@ -720,7 +720,8 @@ Here is a visual guide to all the features accessible from the menu bar.
     └── Convert URL/HTML to Markdown: Converts a web page to Markdown text.
 
     Help
-    ├── Online Documentation: Opens this manual.
+    ├── Online Documentation (Ctrl+H): Opens this manual.
+    ├── Keyboard shortcuts: Displays the table of keyboard shortcuts and their definitions.
     └── About: Displays information about the application, its version and its license.
   
 
@@ -1003,13 +1004,16 @@ The location depends on your operating system:
 | Search the journal | `Ctrl+R` |
 | Bold | `Ctrl+B` |
 | Show/Hide details (Notes Panel) | `Ctrl+M` |
-| Insert image | `Ctrl+I` |
+| Insert image | `Ctrl+Shift+I` |
+| Open the online help | `Ctrl+H` |
 | Toggle TODO panel | `F4` |
 | Toggle preview | `F5` |
 | Toggle navigation | `F6` |
 | Toggle document outline | `F7` |
 | Toggle document reader | `F8` |
 | Toggle notes explorer | `F9` |
+
+`Ctrl+H` opens the help from every BlueNotebook window, including dialog boxes. The `Help > Keyboard shortcuts` menu displays the list of shortcuts in the application.
 
 
 ## 16. Frequently Asked Questions (FAQ)

@@ -720,7 +720,8 @@ Esta es una guía visual de todas las funciones accesibles desde la barra de men
     └── Conversión URL(HTML)-Markdown: convierte una página web en texto Markdown.
 
     Ayuda
-    ├── Documentación en línea: abre este manual.
+    ├── Documentación en línea (Ctrl+H): abre este manual.
+    ├── Atajos de teclado: muestra la tabla de atajos de teclado y su definición.
     └── Acerca de: muestra información sobre la aplicación, su versión y su licencia.
   
 
@@ -1005,12 +1006,15 @@ La ubicación depende de su sistema operativo:
 | Negrita | `Ctrl+B` |
 | Insertar una imagen | `Ctrl+Shift+I` |
 | Mostrar/Ocultar los detalles de las notas | `Ctrl+M` |
+| Abrir la ayuda en línea | `Ctrl+H` |
 | Mostrar/Ocultar panel TODO | `F4` |
 | Mostrar/Ocultar vista previa HTML | `F5` |
 | Mostrar/Ocultar navegación del diario | `F6` |
 | Mostrar/Ocultar esquema del documento | `F7` |
 | Mostrar/Ocultar lector | `F8` |
 | Mostrar/Ocultar explorador de notas | `F9` |
+
+`Ctrl+H` abre la ayuda desde cualquier ventana de BlueNotebook, incluidos los cuadros de diálogo. El menú `Ayuda > Atajos de teclado` muestra la lista de atajos en la aplicación.
 
 
 ## 16. Preguntas frecuentes (FAQ)

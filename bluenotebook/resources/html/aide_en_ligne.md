@@ -154,8 +154,8 @@ Le panneau de Navigation (`F6`) vous offre plusieurs outils pour voyager dans le
 
 BlueNotebook offre des raccourcis clavier pour une navigation rapide dans votre journal :
 
-- **Bouton "📅 Aujourd'hui" (`Ctrl+H`) :** Ce bouton vous ramène instantanément à la note du jour en cours. Très pratique pour revenir rapidement au présent après avoir consulté d'anciennes notes.
-- **Bouton "📅 Demain" (`Ctrl+T`) :** Permet de naviguer vers le jour suivant. Utile pour planifier vos notes du lendemain ou parcourir votre journal de manière chronologique.
+- **Bouton "📅 Aujourd'hui" :** Ce bouton vous ramène instantanément à la note du jour en cours. Très pratique pour revenir rapidement au présent après avoir consulté d'anciennes notes.
+- **Bouton "📅 Demain" :** Permet de naviguer vers le jour suivant. Utile pour planifier vos notes du lendemain ou parcourir votre journal de manière chronologique.
 
 
 *Note :* Ces raccourcis sont également accessibles via les boutons correspondants dans le panneau de navigation.
@@ -720,7 +720,8 @@ Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre
     └── Convertir URL/HTML en Markdown : Convertit une page web en texte Markdown.
 
     Aide
-    ├── Documentation en ligne : Ouvre ce manuel.
+    ├── Documentation en ligne (Ctrl+H) : Ouvre ce manuel.
+    ├── Raccourcis clavier : Affiche le tableau des raccourcis clavier et de leur définition.
     └── À propos : Affiche les informations sur l'application, sa version et sa licence.
   
 
@@ -1003,13 +1004,16 @@ L'emplacement dépend de votre système d'exploitation :
 | Rechercher dans le journal | `Ctrl+R` |
 | Mettre en gras | `Ctrl+B` |
 | Afficher/Masquer les détails (Panneau Notes) | `Ctrl+M` |
-| Insérer une image | `Ctrl+I` |
+| Insérer une image | `Ctrl+Shift+I` |
+| Ouvrir l'aide en ligne | `Ctrl+H` |
 | Basculer le panneau TODO | `F4` |
 | Basculer l'aperçu | `F5` |
 | Basculer la navigation | `F6` |
 | Basculer le plan du document | `F7` |
 | Basculer le lecteur de documents | `F8` |
 | Basculer l'explorateur de notes | `F9` |
+
+`Ctrl+H` ouvre l'aide depuis toutes les fenêtres de BlueNotebook, y compris les boîtes de dialogue. Le menu `Aide > Raccourcis clavier` affiche la liste des raccourcis dans l'application.
 
 
 ## 16. Foire Aux Questions (FAQ)

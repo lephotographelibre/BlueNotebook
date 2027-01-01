@@ -1,6 +1,5 @@
 ## V5.2.0 TODO management New features
 
-
 ### 1 - fix corrections des anomalies repérées
 
 **Dernier tag supprimé** ([tag_indexer.py](bluenotebook/core/tag_indexer.py#L115))
@@ -39,7 +38,7 @@
 - **`.flatpak-builder`** : sans ce cache, le prochain build sera plus long, car il devra tout retélécharger et recompiler. Si tu enchaînes les builds, attends d'avoir fini pour nettoyer.
 - **`repo`** : ton BlueNotebook 5.1.2 installé en Flatpak a ce dossier comme source. Si tu le supprimes, l'application continuera de fonctionner, mais `flatpak update` pourra afficher une erreur pour cette source jusqu'au prochain build.
 
-## Utilisation
+#### Utilisation
 
 ```bash
 ./dev/scripts/clean_all.sh -n       # simulation, ne supprime rien
@@ -47,10 +46,23 @@
 ./dev/scripts/clean_all.sh --repo   # libère 2,6 Go, après confirmation
 ```
 
-L'option `-y` supprime sans demander de confirmation.
+### 4 - Panneau TODO et panneaux ouverts au démarrage
 
-Le script fonctionne depuis n'importe quel dossier. Il s'arrête si un build Flatpak est en cours et ne touche jamais à un dossier contenant des fichiers suivis par git.
+- Nouveau panneau « TODO » à l'extrême gauche, avec son bouton en première position et le raccourci `F4`. Il affiche toujours les tâches `@@TODO`, même si le panneau Navigation montre une autre recherche
+- La liste se comporte comme celle de Navigation : tri, double-clic, menu « ✅ Terminé ». Une tâche terminée depuis un panneau disparaît des deux listes
+- Le nom de la note s'affiche en infobulle de chaque ligne, dans les deux listes
+- Préférences > Panneaux : nouvelle case « Afficher le panneau 'TODO' », cochée par défaut
+- Nouvelle installation : seuls TODO et l'éditeur sont ouverts
+- Nouveau fichier : bluenotebook/gui/todo_panel.py. 
+
+### 5 CTRL-H
+
  
+**Ctrl+H** : l'aide s'ouvre depuis la fenêtre principale, les fenêtres secondaires et les boîtes de dialogue (Préférences, messages…). Si elle est déjà ouverte, sa fenêtre revient au premier plan. Seule limite : les sélecteurs de fichiers fournis par le système, que l'application ne contrôle pas.
+
+**Raccourcis clavier** (shortcuts_dialog.py) : le tableau est construit à partir des actions de l'application, donc un nouveau raccourci de menu y apparaîtra tout seul. J'y ai ajouté les trois touches du lecteur PDF (Ctrl+C, Ctrl+A, Échap).
+
+
 
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216
 

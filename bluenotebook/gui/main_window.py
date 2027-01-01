@@ -53,6 +53,7 @@ from PyQt5.QtWidgets import (
     QInputDialog,
     QApplication,
     QToolBar,
+    QShortcut,
 )
 from PyQt5.QtWidgets import QFormLayout, QLineEdit, QSizePolicy
 from PyQt5.QtWidgets import QSplitterHandle, QToolButton
@@ -87,6 +88,7 @@ from .date_range_dialog import DateRangeDialog
 from .backup_handler import backup_journal, restore_journal
 from .preferences_dialog import PreferencesDialog
 from .on_line_help import OnlineHelpWindow
+from .shortcuts_dialog import ShortcutsDialog
 from .search_windows import SearchWindow
 from . import internal_links_handler
 from core.journal_backup_worker import JournalBackupWorker
@@ -770,6 +772,9 @@ class InsertLinkDialog(QDialog):
         return link_text, link_path
 
 
+HELP_SHORTCUT = "Ctrl+H"
+
+
 class MainWindow(QMainWindow):
     def __init__(self, journal_dir_arg=None, app_version="2.4.4", environment="Native"):
         super().__init__()
@@ -991,6 +996,7 @@ class MainWindow(QMainWindow):
 
         # Les actions de basculement des panneaux sont conservées pour les raccourcis clavier
         self.addAction(self.toggle_todo_action)
+        self.addAction(self.toggle_notes_action)
         self.addAction(self.toggle_navigation_action)
         self.addAction(self.toggle_outline_action)
         self.addAction(self.toggle_notes_details_action)
@@ -1025,6 +1031,7 @@ class MainWindow(QMainWindow):
         # Menu Aide
         help_menu = menubar.addMenu(self.tr("&Aide"))
         help_menu.addAction(self.online_help_action)
+        help_menu.addAction(self.shortcuts_action)
         help_menu.addAction(self.about_action)
 
     def _create_actions(self):
@@ -1210,7 +1217,20 @@ class MainWindow(QMainWindow):
         self.online_help_action = QAction(
             self.tr("Documentation en ligne"),
             self,
+            shortcut=HELP_SHORTCUT,
             triggered=self.show_online_help,
+        )
+        # Actif aussi depuis les fenêtres secondaires (recherche, visualiseur...)
+        self.online_help_action.setShortcutContext(Qt.ApplicationShortcut)
+        # ... et depuis les boîtes de dialogue modales, qui bloquent ce raccourci
+        QApplication.instance().focusWindowChanged.connect(
+            self._enable_help_in_modal_dialog
+        )
+
+        self.shortcuts_action = QAction(
+            self.tr("Raccourcis clavier"),
+            self,
+            triggered=self.show_shortcuts,
         )
 
         self.insert_quote_day_action = QAction(
@@ -2388,8 +2408,33 @@ class MainWindow(QMainWindow):
                 return
 
         if final_url:
-            self.help_window = OnlineHelpWindow(final_url, self)
-            self.help_window.show()
+            # Rattachée à la boîte modale ouverte, sinon l'aide serait bloquée par elle
+            parent = QApplication.activeModalWidget() or self
+            help_window = parent.findChild(
+                OnlineHelpWindow, options=Qt.FindDirectChildrenOnly
+            )
+            if help_window is None:
+                help_window = OnlineHelpWindow(final_url, parent)
+            help_window.show()
+            help_window.raise_()
+            help_window.activateWindow()
+
+    def _enable_help_in_modal_dialog(self, _window=None):
+        """Ajoute le raccourci de l'aide à la boîte de dialogue modale active."""
+        dialog = QApplication.activeModalWidget()
+        if dialog is None or dialog.findChild(QShortcut, "help_shortcut"):
+            return
+        shortcut = QShortcut(QKeySequence(HELP_SHORTCUT), dialog)
+        shortcut.setObjectName("help_shortcut")
+        shortcut.setContext(Qt.ApplicationShortcut)
+        shortcut.activated.connect(self.show_online_help)
+
+    def show_shortcuts(self):
+        """Affiche le tableau des raccourcis clavier."""
+        actions = self.findChildren(QAction, options=Qt.FindDirectChildrenOnly)
+        dialog = ShortcutsDialog(actions, self)
+        dialog.exec_()
+        dialog.deleteLater()
 
     def show_about(self):
         """Afficher la boîte À propos"""
