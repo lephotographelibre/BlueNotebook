@@ -1,9 +1,75 @@
+## V5.2.0 TODO management New features
+
+### 1 - fix corrections des anomalies repérées
+
+**Dernier tag supprimé** ([tag_indexer.py](bluenotebook/core/tag_indexer.py#L115))
+- L'index est maintenant réécrit même quand il ne reste aucun tag. Les anciennes tâches disparaissent donc à l'indexation suivante.
+- Cela règle aussi le cas où la note supprimée contenait les derniers tags du journal.
+- L'indexation n'est toujours pas automatique : après avoir enregistré la note, il faut cliquer sur le titre de la liste ou sur l'index dans la barre d'état, ou redémarrer.
+
+**Menu Insertion > Tag (@@)** ([editor.py](bluenotebook/gui/editor.py#L1248)), selon le § 3.7 de ta spécification :
+
+| Situation | Résultat |
+|---|---|
+| Sans sélection | `@@`, curseur juste après |
+| `projet` | `@@projet` |
+| `projet maison` | `@@projet_maison` |
+| `@@projet` | Aucun changement |
+
+### 2 - Action « Terminé » sur les tâches @@TODO
+
+- Un clic droit sur une tâche de la liste `@@TODO` propose « ✅ Terminé » : `@@TODO` devient `@@DONE` dans la note et la tâche disparaît de la liste
+- Une case à cocher en début de ligne est cochée : `- [ ] @@TODO pain` devient `- [x] @@DONE pain`. Si la ligne contient plusieurs `@@TODO`, la case n'est cochée qu'avec le dernier
+- La tâche est vérifiée dans la note avant toute écriture. Si elle est introuvable ou présente plusieurs fois, rien n'est modifié, un message prévient et la liste est actualisée
+- Note fermée : seul le fichier est modifié. Note ouverte : le remplacement se fait dans l'éditeur (`Ctrl+Z` possible), puis la note est enregistrée, après confirmation si elle contient des modifications en cours
+- Une seule indexation à la fois : une demande reçue pendant une indexation en relance une autre à la fin de la première
+- **Changement d'habitude** : la recherche de tag affichée est conservée après une indexation, au lieu de revenir à `@@TODO`. Vider le champ de recherche pour revenir aux tâches
+- Nouveau fichier : bluenotebook/core/todo_manager.py. Fichiers modifiés : bluenotebook/core/tag_indexer.py, bluenotebook/gui/main_window.py, navigation.py, search_results_panel.py et editor.py
+- Traductions et aide en ligne FR, EN et ES mises à jour
+
+### 3 -ajout script clean_all.sh Ce qui prend de la place dans `flatpak/`
+
+| Dossier | Taille | Rôle | Supprimé |
+|---|---|---|---|
+| `build-dir` | 996 Mo | Résultat du dernier build, recréé à chaque fois (`--force-clean`) | Oui |
+| `.flatpak-builder` | 1,2 Go | Cache de compilation et téléchargements | Oui |
+| `repo` | 445 Mo | Dépôt local d'où vient l'application installée | Seulement avec `--repo` |
+
+- **`.flatpak-builder`** : sans ce cache, le prochain build sera plus long, car il devra tout retélécharger et recompiler. Si tu enchaînes les builds, attends d'avoir fini pour nettoyer.
+- **`repo`** : ton BlueNotebook 5.1.2 installé en Flatpak a ce dossier comme source. Si tu le supprimes, l'application continuera de fonctionner, mais `flatpak update` pourra afficher une erreur pour cette source jusqu'au prochain build.
+
+#### Utilisation
+
+```bash
+./dev/scripts/clean_all.sh -n       # simulation, ne supprime rien
+./dev/scripts/clean_all.sh          # libère 2,1 Go, après confirmation
+./dev/scripts/clean_all.sh --repo   # libère 2,6 Go, après confirmation
+```
+
+### 4 - Panneau TODO et panneaux ouverts au démarrage
+
+- Nouveau panneau « TODO » à l'extrême gauche, avec son bouton en première position et le raccourci `F4`. Il affiche toujours les tâches `@@TODO`, même si le panneau Navigation montre une autre recherche
+- La liste se comporte comme celle de Navigation : tri, double-clic, menu « ✅ Terminé ». Une tâche terminée depuis un panneau disparaît des deux listes
+- Le nom de la note s'affiche en infobulle de chaque ligne, dans les deux listes
+- Préférences > Panneaux : nouvelle case « Afficher le panneau 'TODO' », cochée par défaut
+- Nouvelle installation : seuls TODO et l'éditeur sont ouverts
+- Nouveau fichier : bluenotebook/gui/todo_panel.py. 
+
+### 5 CTRL-H
+
+ 
+**Ctrl+H** : l'aide s'ouvre depuis la fenêtre principale, les fenêtres secondaires et les boîtes de dialogue (Préférences, messages…). Si elle est déjà ouverte, sa fenêtre revient au premier plan. Seule limite : les sélecteurs de fichiers fournis par le système, que l'application ne contrôle pas.
+
+**Raccourcis clavier** (shortcuts_dialog.py) : le tableau est construit à partir des actions de l'application, donc un nouveau raccourci de menu y apparaîtra tout seul. J'y ai ajouté les trois touches du lecteur PDF (Ctrl+C, Ctrl+A, Échap).
+
+
+
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216
 
 ### Traduction en Espagnol complère (911 Messages) 
 + Fix f-string restée en Français (Cinq messages restent en français, en anglais aussi : pylupdate5 ne les détecte pas car ils sont dans des f-strings. Ils se trouvent dans tag_cloud.py (lignes 90 et 104) et preview.py (lignes 394 à 396).) + Aide en ligne
 
-
+../..
 
 ### Indexation de tous les tags d'une même ligne
 

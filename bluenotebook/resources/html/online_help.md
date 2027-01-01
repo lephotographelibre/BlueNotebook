@@ -67,7 +67,8 @@ You are now ready to use BlueNotebook! The application will launch and you can s
 
 The interface is divided into several panels to adapt to your way of working:
 
-- **"Notes" Panel (`F9`):** Located on the far left, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.
+- **"TODO" Panel (`F4`):** Located on the far left, always displays the list of the journal's `@@TODO` tasks, even when the Navigation panel shows another search.
+- **"Notes" Panel (`F9`):** Located on the left, just after the "TODO" panel, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.
 - **Navigation Panel (`F6`):** Contains the calendar, search tools and tag cloud.
 - **"Document Outline" Panel (`F7`):** Displays the structure of the titles (`#`, `##`, etc.) of your current note. Click on a title to navigate instantly.
 - **The Editor:** The central area where you write your text in Markdown. This panel is always visible.
@@ -75,7 +76,7 @@ The interface is divided into several panels to adapt to your way of working:
 - **The Reader (`F8`):** A dedicated panel for reading documents (EPUB, PDF).
 
 
-Just below the main menu bar, a **panel toolbar** allows you to quickly show or hide these panels using toggle buttons. The state of these buttons (on/off) is synchronized with the preferences you set in `Preferences > Panels`. The keyboard shortcuts (`F5`, `F6`, `F7`, `F8`) are also functional.
+Just below the main menu bar, a **panel toolbar** allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in `Preferences > Panels` are opened. The keyboard shortcuts (`F4`, `F5`, `F6`, `F7`, `F8`) are also functional.
 
 The **status bar**, located at the very bottom of the window, is a valuable source of information. From left to right, you will find:
 
@@ -153,8 +154,8 @@ The Navigation panel (`F6`) offers you several tools to travel in time through y
 
 BlueNotebook offers keyboard shortcuts for quick navigation through your journal:
 
-- **"📅 Today" Button (`Ctrl+H`):** This button instantly takes you back to today's note. Very practical for quickly returning to the present after browsing old notes.
-- **"📅 Tomorrow" Button (`Ctrl+T`):** Allows you to navigate to the next day. Useful for planning tomorrow's notes or browsing through your journal chronologically.
+- **"📅 Today" Button:** This button instantly takes you back to today's note. Very practical for quickly returning to the present after browsing old notes.
+- **"📅 Tomorrow" Button:** Allows you to navigate to the next day. Useful for planning tomorrow's notes or browsing through your journal chronologically.
 
 
 *Note:* These shortcuts are also accessible via the corresponding buttons in the navigation panel.
@@ -312,7 +313,7 @@ The Reader panel is divided into two parts: the table of contents on the left an
 
 ## 8. Notes Management (File Explorer)
 
-The "Notes" panel (`F9`), located on the far left, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".
+The "Notes" panel (`F9`), located on the left, just after the "TODO" panel, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".
 
 #### Key Features of the "Notes" Panel
 
@@ -587,6 +588,15 @@ The search results panel is always visible in the navigation panel, just below t
 
 **Interaction:** Click on a result line to open the corresponding note **directly to the right line** in the editor!
 
+**Completing a task:** when the list displays the `@@TODO` tasks, right-click a task and choose **"✅ Done"**. In the note, `@@TODO` is replaced by `@@DONE` and the task disappears from the list. If the line starts with a checkbox, the box is ticked: `- [ ] @@TODO Buy some bread` becomes `- [x] @@DONE Buy some bread`.
+
+- If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.
+- If the note is open, `Ctrl+Z` undoes the replacement; then save the note to keep it undone.
+- If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.
+- To find completed tasks, search for the `@@DONE` tag.
+
+**TODO panel (`F4`):** this panel always displays the `@@TODO` tasks and behaves like the list above: double-click to open the note, right-click to complete a task, click a column header to sort, click the title to refresh the index. A task completed from either panel disappears from both lists.
+
 **Refreshing the index:** For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
 
 - The main title of the panel: **"Journal Navigation"**.
@@ -710,7 +720,8 @@ Here is a visual guide to all the features accessible from the menu bar.
     └── Convert URL/HTML to Markdown: Converts a web page to Markdown text.
 
     Help
-    ├── Online Documentation: Opens this manual.
+    ├── Online Documentation (Ctrl+H): Opens this manual.
+    ├── Keyboard shortcuts: Displays the table of keyboard shortcuts and their definitions.
     └── About: Displays information about the application, its version and its license.
   
 
@@ -938,11 +949,14 @@ The **"Default display values"** button, present in the "Display" tab, resets al
 
 Control which panels are visible by default at application startup for a tailor-made workspace:
 
+- **"TODO" Panel (`F4`)**: ticked by default
 - **"Notes" Panel (`F9`)**
 - **Navigation Panel (`F6`)**
 - **'Document Outline' Panel (`F7`)**
 - **'HTML Preview' Panel (`F5`)**
 - **'Reader' Panel (`F8`)**
+
+The editor is always visible. The ticked boxes apply as soon as you confirm the preferences, then at every startup. Opening or closing a panel with its button or shortcut does not change these choices.
 
 
 ### "Integrations" Tab
@@ -990,12 +1004,16 @@ The location depends on your operating system:
 | Search the journal | `Ctrl+R` |
 | Bold | `Ctrl+B` |
 | Show/Hide details (Notes Panel) | `Ctrl+M` |
-| Insert image | `Ctrl+I` |
+| Insert image | `Ctrl+Shift+I` |
+| Open the online help | `Ctrl+H` |
+| Toggle TODO panel | `F4` |
 | Toggle preview | `F5` |
 | Toggle navigation | `F6` |
 | Toggle document outline | `F7` |
 | Toggle document reader | `F8` |
 | Toggle notes explorer | `F9` |
+
+`Ctrl+H` opens the help from every BlueNotebook window, including dialog boxes. The `Help > Keyboard shortcuts` menu displays the list of shortcuts in the application.
 
 
 ## 16. Frequently Asked Questions (FAQ)
@@ -1158,7 +1176,7 @@ Here is a list of the main Python libraries that power the BlueNotebook project,
 ---
 
 
-*This manual was written for BlueNotebook V5.1.2.*
+*This manual was written for BlueNotebook V5.2.0.*
 
 If you encounter errors or malfunctions, you can notify them on the [developer's site](https://github.com/lephotographelibre/BlueNotebook/issues).
 

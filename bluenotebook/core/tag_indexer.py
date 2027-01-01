@@ -27,6 +27,33 @@ from pathlib import Path
 from PyQt5.QtCore import QObject, pyqtSignal, QRunnable, pyqtSlot
 
 
+# Ne capture que le tag, pour trouver tous ceux d'une même ligne
+TAG_PATTERN = re.compile(r"@@\w{2,}\b")
+# Puce ou numéro de liste, suivi ou non d'une case à cocher
+LIST_MARKER_PATTERN = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
+
+
+def normalize_tag(tag):
+    """Met un tag en majuscules sans accents : @@météo et @@Météo donnent @@METEO."""
+    nfkd_form = unicodedata.normalize("NFKD", tag[2:])
+    without_accents = "".join(c for c in nfkd_form if not unicodedata.combining(c))
+    return f"@@{without_accents.upper()}"
+
+
+def get_tag_context(line, match):
+    """Renvoie le texte qui suit le tag ou, s'il est vide, celui qui le précède."""
+    after = line[match.end() :].strip()
+    if after:
+        return after
+    return LIST_MARKER_PATTERN.sub("", line[: match.start()]).strip()
+
+
+def iter_line_tags(line):
+    """Parcourt les tags d'une ligne : (tag normalisé, texte associé, match)."""
+    for match in TAG_PATTERN.finditer(line):
+        yield normalize_tag(match.group()), get_tag_context(line, match), match
+
+
 class IndexerSignals(QObject):
     """
     Définit les signaux disponibles pour un QRunnable.
@@ -46,19 +73,6 @@ class TagIndexer(QRunnable):
         super().__init__()
         self.journal_directory = journal_directory
         self.signals = IndexerSignals()
-        # Ne capture que le tag, pour trouver tous ceux d'une même ligne
-        self.tag_pattern = re.compile(r"@@\w{2,}\b")
-        # Puce ou numéro de liste, suivi ou non d'une case à cocher
-        self.list_marker_pattern = re.compile(
-            r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?"
-        )
-
-    def _get_context(self, line, match):
-        """Renvoie le texte qui suit le tag ou, s'il est vide, celui qui le précède."""
-        after = line[match.end() :].strip()
-        if after:
-            return after
-        return self.list_marker_pattern.sub("", line[: match.start()]).strip()
 
     @pyqtSlot()
     def run(self):
@@ -79,25 +93,7 @@ class TagIndexer(QRunnable):
                     line_number = 0
                     with open(file_path, "r", encoding="utf-8") as f:
                         for line_number, line in enumerate(f, 1):
-                            for match in self.tag_pattern.finditer(line):
-                                original_tag = match.group()
-                                context = self._get_context(line, match)
-
-                                # Normaliser le tag : suppression des accents et passage en majuscules
-                                # pour regrouper @@météo, @@Météo, @@METEO sous @@METEO.
-                                tag_body = original_tag[
-                                    2:
-                                ]  # Extrait "météo" de "@@météo"
-                                nfkd_form = unicodedata.normalize("NFKD", tag_body)
-                                without_accents = "".join(
-                                    [
-                                        c
-                                        for c in nfkd_form
-                                        if not unicodedata.combining(c)
-                                    ]
-                                )
-                                normalized_tag = f"@@{without_accents.upper()}"
-
+                            for normalized_tag, context, _ in iter_line_tags(line):
                                 # Stocker les données structurées
                                 all_tags_info.append(
                                     {
@@ -112,10 +108,7 @@ class TagIndexer(QRunnable):
                     # Ignorer les fichiers qui ne peuvent pas être lus
                     continue
 
-            if not all_tags_info:
-                self.signals.finished.emit(0, str(self.journal_directory))
-                return
-
+            # L'index est réécrit même sans aucun tag, pour ne pas garder les anciens
             # Trier la liste par ordre alphabétique des tags
             all_tags_info.sort(key=lambda x: x["tag"])
 

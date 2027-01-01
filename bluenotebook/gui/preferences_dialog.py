@@ -684,9 +684,15 @@ class PreferencesDialog(QDialog):
         layout = QVBoxLayout(widget)
         layout.setSpacing(10)
 
+        # Case pour le panneau TODO
+        self.show_todo_checkbox = QCheckBox(self.tr("Afficher le panneau 'TODO'"))
+        show_todo = self.settings_manager.get("ui.show_todo_panel", True)
+        self.show_todo_checkbox.setChecked(str(show_todo).lower() == "true")
+        layout.addWidget(self.show_todo_checkbox)
+
         # Case pour le panneau de Notes
         self.show_notes_checkbox = QCheckBox(self.tr("Afficher le panneau 'Notes'"))
-        show_notes = self.settings_manager.get("ui.show_notes_panel", True)
+        show_notes = self.settings_manager.get("ui.show_notes_panel", False)
         self.show_notes_checkbox.setChecked(str(show_notes).lower() == "true")
         layout.addWidget(self.show_notes_checkbox)
 
@@ -698,7 +704,7 @@ class PreferencesDialog(QDialog):
 
         # Case pour le panneau Plan du document
         self.show_outline_checkbox = QCheckBox(self.tr("Afficher le panneau 'Plan du document'"))
-        show_outline = self.settings_manager.get("ui.show_outline_panel", True)
+        show_outline = self.settings_manager.get("ui.show_outline_panel", False)
         self.show_outline_checkbox.setChecked(str(show_outline).lower() == "true")
         layout.addWidget(self.show_outline_checkbox)
 
