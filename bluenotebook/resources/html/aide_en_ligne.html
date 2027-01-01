@@ -372,14 +372,15 @@
         <h2>2. L'interface Principale</h2>
         <p>L'interface est divisée en plusieurs panneaux pour s'adapter à votre façon de travailler :</p>
         <ul>
-            <li><strong>Panneau "Notes" (<code>F9</code>) :</strong> Situé à l'extrême gauche, est un gestionnaire de fichiers puissant et intégré, conçu pour organiser tous les documents associés aux notes de votre journal.</li>
+            <li><strong>Panneau "TODO" (<code>F4</code>) :</strong> Situé à l'extrême gauche, affiche en permanence la liste des tâches <code>@@TODO</code> du journal, même si le panneau de Navigation montre une autre recherche.</li>
+            <li><strong>Panneau "Notes" (<code>F9</code>) :</strong> Situé à gauche, juste après le panneau "TODO", est un gestionnaire de fichiers puissant et intégré, conçu pour organiser tous les documents associés aux notes de votre journal.</li>
             <li><strong>Panneau de Navigation (<code>F6</code>) :</strong> Contient le calendrier, les outils de recherche et le nuage de tags.</li>
             <li><strong>Panneau "Plan du document" (<code>F7</code>) :</strong> Affiche la structure des titres (<code>#</code>, <code>##</code>, etc.) de votre note actuelle. Cliquez sur un titre pour naviguer instantanément.</li>
             <li><strong>L'Éditeur :</strong> La zone centrale où vous écrivez votre texte en Markdown. Ce panneau est toujours visible.</li>
             <li><strong>L'Aperçu HTML (<code>F5</code>) :</strong> Affiche le rendu final de votre texte, mis en forme en temps réel.</li>
             <li><strong>Le Lecteur (<code>F8</code>) :</strong> Un panneau dédié à la lecture de documents (EPUB, PDF).</li>
         </ul>
-        <p>Juste sous la barre de menu principale, une <strong>barre d'outils des panneaux</strong> vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. L'état de ces boutons (activé/désactivé) est synchronisé avec les préférences que vous définissez dans <code>Préférences > Panneaux</code>. Les raccourcis clavier (<code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) sont également fonctionnels.</p>
+        <p>Juste sous la barre de menu principale, une <strong>barre d'outils des panneaux</strong> vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. Ouvrir ou fermer un panneau de cette façon ne vaut que pour la session en cours : au démarrage, ce sont les panneaux cochés dans <code>Préférences > Panneaux</code> qui s'ouvrent. Les raccourcis clavier (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) sont également fonctionnels.</p>
 
         <p>La <strong>barre de statut</strong>, située tout en bas de la fenêtre, est une source d'information précieuse. De gauche à droite, vous y trouverez :</p>
         <ul>
@@ -645,7 +646,7 @@
 
     <section id="gestion-notes">
         <h2>8. La Gestion des Notes (Explorateur de Fichiers)</h2>
-        <p>Le panneau "Notes" (<code>F9</code>), situé à l'extrême gauche, est bien plus qu'un simple ajout : c'est un véritable explorateur de fichiers intégré à BlueNotebook, conçu pour organiser tous les documents, idées et ressources qui ne sont pas directement liés à une date précise. Il transforme votre journal en un véritable "second cerveau".</p>
+        <p>Le panneau "Notes" (<code>F9</code>), situé à gauche, juste après le panneau "TODO", est bien plus qu'un simple ajout : c'est un véritable explorateur de fichiers intégré à BlueNotebook, conçu pour organiser tous les documents, idées et ressources qui ne sont pas directement liés à une date précise. Il transforme votre journal en un véritable "second cerveau".</p>
 
         <h4>Fonctionnalités Clés du Panneau "Notes"</h4>
         <ul>
@@ -931,6 +932,7 @@
             <li>Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.</li>
             <li>Pour retrouver les tâches terminées, recherchez le tag <code>@@DONE</code>.</li>
         </ul>
+        <p><strong>Panneau TODO (<code>F4</code>) :</strong> ce panneau affiche toujours les tâches <code>@@TODO</code> et se comporte comme la liste ci-dessus : double-clic pour ouvrir la note, clic droit pour terminer une tâche, clic sur un en-tête de colonne pour trier, clic sur le titre pour actualiser l'index. Une tâche terminée depuis l'un des deux panneaux disparaît des deux listes.</p>
         <p><strong>Rafraîchissement de l'index :</strong> Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
             <ul>
                 <li>Le titre principal du panneau : <strong>"Navigation Journal"</strong>.</li>
@@ -1258,12 +1260,14 @@ Aide
         <h3>Onglet "Panneaux"</h3>
         <p>Contrôlez quels panneaux sont visibles par défaut au démarrage de l'application pour un espace de travail sur mesure :</p>
         <ul>
+            <li><strong>Panneau "TODO" (<code>F4</code>)</strong> : coché par défaut</li>
             <li><strong>Panneau "Notes" (<code>F9</code>)</strong></li>
             <li><strong>Panneau de Navigation (<code>F6</code>)</strong></li>
             <li><strong>Panneau 'Plan du document' (<code>F7</code>)</strong></li>
             <li><strong>Panneau 'Aperçu HTML' (<code>F5</code>)</strong></li>
             <li><strong>Panneau 'Lecteur' (<code>F8</code>)</strong></li>
         </ul>
+        <p>L'éditeur est toujours visible. Les cases cochées s'appliquent dès la validation des préférences, puis à chaque démarrage. Ouvrir ou fermer un panneau avec son bouton ou son raccourci ne modifie pas ces choix.</p>
 
         <h3>Onglet "Intégrations"</h3>
         <p>Gérez les fonctionnalités additionnelles.</p>
@@ -1305,6 +1309,7 @@ Aide
                 <tr><td>Mettre en gras</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Afficher/Masquer les détails (Panneau Notes)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insérer une image</td><td><code>Ctrl+I</code></td></tr>
+                <tr><td>Basculer le panneau TODO</td><td><code>F4</code></td></tr>
                 <tr><td>Basculer l'aperçu</td><td><code>F5</code></td></tr>
                 <tr><td>Basculer la navigation</td><td><code>F6</code></td></tr>
                 <tr><td>Basculer le plan du document</td><td><code>F7</code></td></tr>

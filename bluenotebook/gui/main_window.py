@@ -78,6 +78,7 @@ from .preview import MarkdownPreview
 from .navigation import NavigationPanel
 from .outline import OutlinePanel
 from .notes_panel import NotesPanel
+from .todo_panel import TodoPanel
 from .new_note_dialog import NewFileDialog
 from . import open_journal as open_journal_module
 from .bookmark_handler import handle_insert_bookmark
@@ -92,6 +93,7 @@ from core.journal_backup_worker import JournalBackupWorker
 from core.journal_restore_worker import JournalRestoreWorker
 from core.quote_fetcher import QuoteFetcher
 from core.todo_manager import (
+    TODO_TAG,
     TaskNotFoundError,
     complete_task_in_file,
     find_task_edits,
@@ -807,7 +809,7 @@ class MainWindow(QMainWindow):
         self.setup_menu()
         self.setup_panels_toolbar()
         self.setup_notes_panel()
-        self.apply_settings(startup=True)
+        self.apply_settings()
         self.setup_connections()
 
         # Timer pour mettre à jour l'aperçu
@@ -868,6 +870,9 @@ class MainWindow(QMainWindow):
             }
         """
         )
+        self.todo_panel = TodoPanel()
+        main_splitter.addWidget(self.todo_panel)
+
         self.notes_panel = NotesPanel(settings_manager=self.settings_manager)
         main_splitter.addWidget(self.notes_panel)
 
@@ -911,10 +916,11 @@ class MainWindow(QMainWindow):
         self.outline_panel.setFixedWidth(400)
         # V3.0.1 - Supprimer la largeur fixe pour permettre le redimensionnement
         # self.epub_reader_panel.setFixedWidth(600)
-        main_splitter.setSizes([400, 400, 400, 1400, 400])
+        main_splitter.setSizes([400, 400, 400, 400, 1400, 400])
         main_splitter.setCollapsible(0, False)
+        main_splitter.setCollapsible(1, False)
         # V3.0.1 - Permettre au panneau lecteur d'être réduit
-        main_splitter.setCollapsible(2, False)
+        main_splitter.setCollapsible(3, False)
 
         main_layout.addWidget(main_splitter)
 
@@ -984,6 +990,7 @@ class MainWindow(QMainWindow):
         edit_menu.addAction(self.search_journal_action)
 
         # Les actions de basculement des panneaux sont conservées pour les raccourcis clavier
+        self.addAction(self.toggle_todo_action)
         self.addAction(self.toggle_navigation_action)
         self.addAction(self.toggle_outline_action)
         self.addAction(self.toggle_notes_details_action)
@@ -1145,6 +1152,13 @@ class MainWindow(QMainWindow):
         )
         # Actif aussi depuis les fenêtres secondaires (aide, visualiseur...)
         self.search_journal_action.setShortcutContext(Qt.ApplicationShortcut)
+        self.toggle_todo_action = QAction(
+            self.tr("Basculer Panneau TODO"),
+            self,
+            shortcut="F4",
+            checkable=True,
+            triggered=self.toggle_todo,
+        )
         self.toggle_navigation_action = QAction(
             self.tr("Basculer Navigation Journal"),
             self,
@@ -1456,6 +1470,11 @@ class MainWindow(QMainWindow):
         # Style pour la barre d'outils pour un fond uni
         self.panels_toolbar.setStyleSheet("QToolBar { border: none; }")
 
+        # Bouton TODO
+        self.todo_button = SwitchButton(text=self.tr("TODO"))
+        self.todo_button.toggled.connect(self.toggle_todo)
+        self.panels_toolbar.addWidget(self.todo_button)
+
         # Bouton Notes
         self.notes_button = SwitchButton(text=self.tr("Notes"))
         self.notes_button.toggled.connect(self.notes_panel.setVisible)
@@ -1552,11 +1571,15 @@ class MainWindow(QMainWindow):
     def _sync_panel_controls(self):
         """Synchronise l'état des boutons et des menus avec la visibilité des panneaux."""
         # Bloquer les signaux pour éviter les boucles de rappel
+        self.todo_button.blockSignals(True)
         self.notes_button.blockSignals(True)
         self.reader_button.blockSignals(True)
         self.nav_button.blockSignals(True)
         self.outline_button.blockSignals(True)
         self.preview_button.blockSignals(True)
+
+        self.todo_button.setChecked(self.todo_panel.isVisible())
+        self.toggle_todo_action.setChecked(self.todo_panel.isVisible())
 
         self.notes_button.setChecked(self.notes_panel.isVisible())
         self.toggle_notes_action.setChecked(self.notes_panel.isVisible())
@@ -1574,6 +1597,7 @@ class MainWindow(QMainWindow):
         self.toggle_reader_action.setChecked(self.epub_reader_panel.isVisible())
 
         # Rétablir les signaux
+        self.todo_button.blockSignals(False)
         self.notes_button.blockSignals(False)
         self.reader_button.blockSignals(False)
         self.nav_button.blockSignals(False)
@@ -1753,6 +1777,11 @@ class MainWindow(QMainWindow):
         self.navigation_panel.tag_search_triggered.connect(self.perform_search)
         self.navigation_panel.file_open_requested.connect(self.open_file_from_search)
         self.navigation_panel.task_done_requested.connect(self.complete_task)
+
+        # Connexions pour le panneau TODO
+        self.todo_panel.file_open_requested.connect(self.open_file_from_search)
+        self.todo_panel.task_done_requested.connect(self.complete_task)
+        self.todo_panel.refresh_requested.connect(self.refresh_tag_index_from_nav)
 
         # Connexions pour le nouveau panneau de notes
         self.navigation_panel.refresh_requested.connect(self.refresh_tag_index_from_nav)
@@ -2269,6 +2298,11 @@ class MainWindow(QMainWindow):
             self.preview.hide()
         else:
             self.preview.show()
+        self._sync_panel_controls()
+
+    def toggle_todo(self):
+        """Basculer la visibilité du panneau TODO."""
+        self.todo_panel.setVisible(not self.todo_panel.isVisible())
         self._sync_panel_controls()
 
     def toggle_navigation(self):
@@ -3509,6 +3543,8 @@ class MainWindow(QMainWindow):
         self.tag_index_count = unique_tag_count
         self.update_indexing_status_label()
 
+        self.todo_panel.update_tasks(self._find_tag_occurrences(TODO_TAG))
+
         # Relancer la recherche affichée (@@TODO par défaut)
         self.perform_search(self.current_tag_query)
 
@@ -3965,6 +4001,12 @@ class MainWindow(QMainWindow):
                 dialog.show_line_numbers_checkbox.isChecked(),
             )
             self.settings_manager.set(
+                "ui.show_todo_panel", dialog.show_todo_checkbox.isChecked()
+            )
+            self.settings_manager.set(
+                "ui.show_notes_panel", dialog.show_notes_checkbox.isChecked()
+            )
+            self.settings_manager.set(
                 "ui.show_navigation_panel", dialog.show_nav_checkbox.isChecked()
             )
             self.settings_manager.set(
@@ -3972,6 +4014,9 @@ class MainWindow(QMainWindow):
             )
             self.settings_manager.set(
                 "ui.show_preview_panel", dialog.show_preview_checkbox.isChecked()
+            )
+            self.settings_manager.set(
+                "ui.show_reader_panel", dialog.show_reader_checkbox.isChecked()
             )
             self.settings_manager.set(
                 "integrations.show_quote_of_the_day",
@@ -4018,39 +4063,18 @@ class MainWindow(QMainWindow):
             self.settings_manager.save_settings()
             self.apply_settings()
 
-    def save_panel_visibility_settings(self):
-        """Sauvegarde l'état de visibilité actuel des panneaux."""
-        self.settings_manager.set("ui.show_notes_panel", self.notes_panel.isVisible())
-        self.settings_manager.set(
-            "ui.show_navigation_panel", self.navigation_panel.isVisible()
-        )
-        self.settings_manager.set(
-            "ui.show_outline_panel", self.outline_panel.isVisible()
-        )
-        self.settings_manager.set("ui.show_preview_panel", self.preview.isVisible())
-        self.settings_manager.set(
-            "ui.show_reader_panel", self.epub_reader_panel.isVisible()
-        )
-        self.settings_manager.save_settings()
-
-    def apply_settings(self, startup=False):
+    def apply_settings(self):
         """Applique les paramètres chargés à l'interface utilisateur."""
-        # Au démarrage, tous les panneaux sont fermés sauf l'éditeur
-        if startup:
-            show_notes = False
-            show_nav = False
-            show_outline = False
-            show_preview = False
-            show_reader = False
-        else:
-            # Récupérer l'état des panneaux depuis les paramètres (après changement de préférences)
-            show_notes = self.settings_manager.get("ui.show_notes_panel", False)
-            show_nav = self.settings_manager.get("ui.show_navigation_panel", False)
-            show_outline = self.settings_manager.get("ui.show_outline_panel", False)
-            show_preview = self.settings_manager.get("ui.show_preview_panel", False)
-            show_reader = self.settings_manager.get("ui.show_reader_panel", False)
+        # Panneaux cochés dans les préférences (l'éditeur est toujours visible)
+        show_todo = self.settings_manager.get("ui.show_todo_panel", True)
+        show_notes = self.settings_manager.get("ui.show_notes_panel", False)
+        show_nav = self.settings_manager.get("ui.show_navigation_panel", False)
+        show_outline = self.settings_manager.get("ui.show_outline_panel", False)
+        show_preview = self.settings_manager.get("ui.show_preview_panel", False)
+        show_reader = self.settings_manager.get("ui.show_reader_panel", False)
 
         # Bloquer temporairement les signaux pour éviter les appels en cascade
+        self.todo_button.blockSignals(True)
         self.notes_button.blockSignals(True)
         self.nav_button.blockSignals(True)
         self.outline_button.blockSignals(True)
@@ -4058,6 +4082,7 @@ class MainWindow(QMainWindow):
         self.reader_button.blockSignals(True)
 
         # Appliquer la visibilité des panneaux
+        self.todo_panel.setVisible(show_todo)
         self.notes_panel.setVisible(show_notes)
         self.navigation_panel.setVisible(show_nav)
         self.outline_panel.setVisible(show_outline)
@@ -4065,6 +4090,7 @@ class MainWindow(QMainWindow):
         self.epub_reader_panel.setVisible(show_reader)
 
         # Synchroniser les switchs avec l'état des panneaux
+        self.todo_button.setChecked(show_todo)
         self.notes_button.setChecked(show_notes)
         self.nav_button.setChecked(show_nav)
         self.outline_button.setChecked(show_outline)
@@ -4072,6 +4098,7 @@ class MainWindow(QMainWindow):
         self.reader_button.setChecked(show_reader)
 
         # Débloquer les signaux
+        self.todo_button.blockSignals(False)
         self.notes_button.blockSignals(False)
         self.nav_button.blockSignals(False)
         self.outline_button.blockSignals(False)
@@ -4093,10 +4120,12 @@ class MainWindow(QMainWindow):
             self.setFont(global_font)  # Appliquer seulement à la fenêtre principale
             print(f"ℹ️ Modified font --")
 
+        self.toggle_todo_action.setChecked(show_todo)
         self.toggle_notes_action.setChecked(show_notes)
         self.toggle_navigation_action.setChecked(show_nav)
         self.toggle_outline_action.setChecked(show_outline)
         self.toggle_preview_action.setChecked(show_preview)
+        self.toggle_reader_action.setChecked(show_reader)
 
         font_family = self.settings_manager.get("editor.font_family")
         font_size = self.settings_manager.get("editor.font_size")
@@ -4206,6 +4235,12 @@ class MainWindow(QMainWindow):
             return
 
         self.current_tag_query = query
+        self.navigation_panel.show_search_results(
+            self._find_tag_occurrences(query), query
+        )
+
+    def _find_tag_occurrences(self, query: str) -> list:
+        """Cherche un tag dans l'index : liste de (date, texte, note, ligne)."""
         results = []
         query_lower = query.lower()
 
@@ -4228,7 +4263,7 @@ class MainWindow(QMainWindow):
                         break  # Break from the inner loop after finding the tag
         # If query is not a tag, it will not be processed further
 
-        self.navigation_panel.show_search_results(results, query)
+        return results
 
     def open_file_from_search(self, filename: str, line_number: int):
         """Ouvre un fichier sélectionné depuis les résultats de recherche."""
@@ -4505,19 +4540,6 @@ class MainWindow(QMainWindow):
         # Sauvegarder la géométrie et l'état de la fenêtre
         self.settings_manager.set("window.geometry", self.saveGeometry().data().hex())
         self.settings_manager.set("window.state", self.saveState().data().hex())
-
-        # Sauvegarder la visibilité des panneaux
-        self.settings_manager.set("ui.show_notes_panel", self.notes_panel.isVisible())
-        self.settings_manager.set(
-            "ui.show_navigation_panel", self.navigation_panel.isVisible()
-        )
-        self.settings_manager.set(
-            "ui.show_outline_panel", self.outline_panel.isVisible()
-        )
-        self.settings_manager.set("ui.show_preview_panel", self.preview.isVisible())
-        self.settings_manager.set(
-            "ui.show_reader_panel", self.epub_reader_panel.isVisible()
-        )
 
         self.settings_manager.save_settings()
 

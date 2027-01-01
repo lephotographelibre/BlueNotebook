@@ -372,14 +372,15 @@
         <h2>2. The Main Interface</h2>
         <p>The interface is divided into several panels to adapt to your way of working:</p>
         <ul>
-            <li><strong>"Notes" Panel (<code>F9</code>):</strong> Located on the far left, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.</li>
+            <li><strong>"TODO" Panel (<code>F4</code>):</strong> Located on the far left, always displays the list of the journal's <code>@@TODO</code> tasks, even when the Navigation panel shows another search.</li>
+            <li><strong>"Notes" Panel (<code>F9</code>):</strong> Located on the left, just after the "TODO" panel, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.</li>
             <li><strong>Navigation Panel (<code>F6</code>):</strong> Contains the calendar, search tools and tag cloud.</li>
             <li><strong>"Document Outline" Panel (<code>F7</code>):</strong> Displays the structure of the titles (<code>#</code>, <code>##</code>, etc.) of your current note. Click on a title to navigate instantly.</li>
             <li><strong>The Editor:</strong> The central area where you write your text in Markdown. This panel is always visible.</li>
             <li><strong>The HTML Preview (<code>F5</code>):</strong> Displays the final rendering of your text, formatted in real time.</li>
             <li><strong>The Reader (<code>F8</code>):</strong> A dedicated panel for reading documents (EPUB, PDF).</li>
         </ul>
-        <p>Just below the main menu bar, a <strong>panel toolbar</strong> allows you to quickly show or hide these panels using toggle buttons. The state of these buttons (on/off) is synchronized with the preferences you set in <code>Preferences > Panels</code>. The keyboard shortcuts (<code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) are also functional.</p>
+        <p>Just below the main menu bar, a <strong>panel toolbar</strong> allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in <code>Preferences > Panels</code> are opened. The keyboard shortcuts (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) are also functional.</p>
 
         <p>The <strong>status bar</strong>, located at the very bottom of the window, is a valuable source of information. From left to right, you will find:</p>
         <ul>
@@ -643,7 +644,7 @@
 
     <section id="notes-management">
         <h2>8. Notes Management (File Explorer)</h2>
-        <p>The "Notes" panel (<code>F9</code>), located on the far left, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".</p>
+        <p>The "Notes" panel (<code>F9</code>), located on the left, just after the "TODO" panel, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".</p>
 
         <h4>Key Features of the "Notes" Panel</h4>
         <ul>
@@ -929,6 +930,7 @@
             <li>If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.</li>
             <li>To find completed tasks, search for the <code>@@DONE</code> tag.</li>
         </ul>
+        <p><strong>TODO panel (<code>F4</code>):</strong> this panel always displays the <code>@@TODO</code> tasks and behaves like the list above: double-click to open the note, right-click to complete a task, click a column header to sort, click the title to refresh the index. A task completed from either panel disappears from both lists.</p>
         <p><strong>Refreshing the index:</strong> For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
             <ul>
                 <li>The main title of the panel: <strong>"Journal Navigation"</strong>.</li>
@@ -1256,12 +1258,14 @@ Help
         <h3>"Panels" Tab</h3>
         <p>Control which panels are visible by default at application startup for a tailor-made workspace:</p>
         <ul>
+            <li><strong>"TODO" Panel (<code>F4</code>)</strong>: ticked by default</li>
             <li><strong>"Notes" Panel (<code>F9</code>)</strong></li>
             <li><strong>Navigation Panel (<code>F6</code>)</strong></li>
             <li><strong>'Document Outline' Panel (<code>F7</code>)</strong></li>
             <li><strong>'HTML Preview' Panel (<code>F5</code>)</strong></li>
             <li><strong>'Reader' Panel (<code>F8</code>)</strong></li>
         </ul>
+        <p>The editor is always visible. The ticked boxes apply as soon as you confirm the preferences, then at every startup. Opening or closing a panel with its button or shortcut does not change these choices.</p>
 
         <h3>"Integrations" Tab</h3>
         <p>Manage additional features.</p>
@@ -1303,6 +1307,7 @@ Help
                 <tr><td>Bold</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Show/Hide details (Notes Panel)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insert image</td><td><code>Ctrl+I</code></td></tr>
+                <tr><td>Toggle TODO panel</td><td><code>F4</code></td></tr>
                 <tr><td>Toggle preview</td><td><code>F5</code></td></tr>
                 <tr><td>Toggle navigation</td><td><code>F6</code></td></tr>
                 <tr><td>Toggle document outline</td><td><code>F7</code></td></tr>

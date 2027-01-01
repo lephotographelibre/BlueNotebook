@@ -372,14 +372,15 @@
         <h2>2. La interfaz principal</h2>
         <p>La interfaz está dividida en varios paneles para adaptarse a su forma de trabajar:</p>
         <ul>
-            <li><strong>Panel «Notas» (<code>F9</code>):</strong> situado en el extremo izquierdo, es un gestor de archivos potente e integrado, pensado para organizar todos los documentos asociados a las notas de su diario.</li>
+            <li><strong>Panel «TODO» (<code>F4</code>):</strong> situado en el extremo izquierdo, muestra siempre la lista de tareas <code>@@TODO</code> del diario, aunque el panel «Navegación» muestre otra búsqueda.</li>
+            <li><strong>Panel «Notas» (<code>F9</code>):</strong> situado a la izquierda, justo después del panel «TODO», es un gestor de archivos potente e integrado, pensado para organizar todos los documentos asociados a las notas de su diario.</li>
             <li><strong>Panel «Navegación» (<code>F6</code>):</strong> contiene el calendario, las herramientas de búsqueda y la nube de etiquetas.</li>
             <li><strong>Panel «Esquema del documento» (<code>F7</code>):</strong> muestra la estructura de los títulos (<code>#</code>, <code>##</code>, etc.) de la nota actual. Haga clic en un título para ir a él al instante.</li>
             <li><strong>El editor:</strong> la zona central donde escribe su texto en Markdown. Este panel siempre está visible.</li>
             <li><strong>La vista previa HTML (<code>F5</code>):</strong> muestra el resultado final de su texto, con formato, en tiempo real.</li>
             <li><strong>El lector (<code>F8</code>):</strong> un panel dedicado a la lectura de documentos (EPUB, PDF).</li>
         </ul>
-        <p>Justo debajo de la barra de menús, una <strong>barra de herramientas de paneles</strong> le permite mostrar u ocultar rápidamente estos paneles con los botones <strong>Notas</strong>, <strong>Navegación</strong>, <strong>Esquema</strong>, <strong>Editor</strong>, <strong>Vista previa</strong> y <strong>Lector</strong>. El estado de estos botones (activado/desactivado) está sincronizado con las preferencias que defina en <code>Archivo > Preferencias... > Paneles</code>. También puede usar los atajos de teclado (<code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>, <code>F9</code>).</p>
+        <p>Justo debajo de la barra de menús, una <strong>barra de herramientas de paneles</strong> le permite mostrar u ocultar rápidamente estos paneles con los botones <strong>TODO</strong>, <strong>Notas</strong>, <strong>Navegación</strong>, <strong>Esquema</strong>, <strong>Editor</strong>, <strong>Vista previa</strong> y <strong>Lector</strong>. Abrir o cerrar un panel de esta forma solo vale para la sesión actual: al iniciar, se abren los paneles marcados en <code>Archivo > Preferencias... > Paneles</code>. También puede usar los atajos de teclado (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>, <code>F9</code>).</p>
 
         <p>La <strong>barra de estado</strong>, en la parte inferior de la ventana, es una valiosa fuente de información. De izquierda a derecha encontrará:</p>
         <ul>
@@ -639,7 +640,7 @@
 
     <section id="gestion-notes">
         <h2>8. La gestión de las notas (explorador de archivos)</h2>
-        <p>El panel «Notas» (<code>F9</code>), situado en el extremo izquierdo, es un auténtico explorador de archivos integrado en BlueNotebook, pensado para organizar todos los documentos, ideas y recursos que no están vinculados a una fecha concreta. Convierte su diario en un verdadero «segundo cerebro».</p>
+        <p>El panel «Notas» (<code>F9</code>), situado a la izquierda, justo después del panel «TODO», es un auténtico explorador de archivos integrado en BlueNotebook, pensado para organizar todos los documentos, ideas y recursos que no están vinculados a una fecha concreta. Convierte su diario en un verdadero «segundo cerebro».</p>
 
         <h4>Funciones clave del panel «Notas»</h4>
         <ul>
@@ -926,6 +927,7 @@
             <li>Si la tarea se ha modificado o eliminado mientras tanto, no se cambia nada: un mensaje le avisa y la lista se actualiza.</li>
             <li>Para encontrar las tareas completadas, busque la etiqueta <code>@@DONE</code>.</li>
         </ul>
+        <p><strong>Panel TODO (<code>F4</code>):</strong> este panel muestra siempre las tareas <code>@@TODO</code> y funciona como la lista anterior: doble clic para abrir la nota, clic derecho para completar una tarea, clic en un encabezado de columna para ordenar, clic en el título para actualizar el índice. Una tarea completada desde cualquiera de los dos paneles desaparece de ambas listas.</p>
         <p><strong>Actualizar el índice:</strong> puede volver a indexar las etiquetas manualmente haciendo clic en:</p>
         <ul>
             <li>El título principal del panel: <strong>«Navegación del diario»</strong>.</li>
@@ -1250,6 +1252,7 @@ Ayuda
         <h3>Pestaña «Paneles»</h3>
         <p>Controle qué paneles se muestran de forma predeterminada al iniciar la aplicación para tener un espacio de trabajo a su medida:</p>
         <ul>
+            <li><strong>Mostrar el panel 'TODO' (<code>F4</code>)</strong>: marcado de forma predeterminada</li>
             <li><strong>Mostrar el panel 'Notas' (<code>F9</code>)</strong></li>
             <li><strong>Mostrar el panel de navegación (<code>F6</code>)</strong></li>
             <li><strong>Mostrar el panel 'Esquema del documento' (<code>F7</code>)</strong></li>
@@ -1257,6 +1260,7 @@ Ayuda
             <li><strong>Mostrar el panel 'Vista previa HTML' (<code>F5</code>)</strong></li>
             <li><strong>Mostrar el panel 'Lector' (<code>F8</code>)</strong></li>
         </ul>
+        <p>El editor siempre está visible. Las casillas marcadas se aplican al validar las preferencias y después en cada inicio. Abrir o cerrar un panel con su botón o su atajo no modifica estas opciones.</p>
 
         <h3>Pestaña «Integraciones»</h3>
         <p>Gestione las funciones adicionales: cita del día, vídeos de YouTube y sus transcripciones, el tiempo, astronomía y Discogs. Cada una se describe en la <a href="#integrations">sección 9</a>.</p>
@@ -1295,6 +1299,7 @@ Ayuda
                 <tr><td>Negrita</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Insertar una imagen</td><td><code>Ctrl+Shift+I</code></td></tr>
                 <tr><td>Mostrar/Ocultar los detalles de las notas</td><td><code>Ctrl+M</code></td></tr>
+                <tr><td>Mostrar/Ocultar panel TODO</td><td><code>F4</code></td></tr>
                 <tr><td>Mostrar/Ocultar vista previa HTML</td><td><code>F5</code></td></tr>
                 <tr><td>Mostrar/Ocultar navegación del diario</td><td><code>F6</code></td></tr>
                 <tr><td>Mostrar/Ocultar esquema del documento</td><td><code>F7</code></td></tr>

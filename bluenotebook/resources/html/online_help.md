@@ -67,7 +67,8 @@ You are now ready to use BlueNotebook! The application will launch and you can s
 
 The interface is divided into several panels to adapt to your way of working:
 
-- **"Notes" Panel (`F9`):** Located on the far left, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.
+- **"TODO" Panel (`F4`):** Located on the far left, always displays the list of the journal's `@@TODO` tasks, even when the Navigation panel shows another search.
+- **"Notes" Panel (`F9`):** Located on the left, just after the "TODO" panel, is a powerful and integrated file manager, designed to organize all documents associated with your journal notes.
 - **Navigation Panel (`F6`):** Contains the calendar, search tools and tag cloud.
 - **"Document Outline" Panel (`F7`):** Displays the structure of the titles (`#`, `##`, etc.) of your current note. Click on a title to navigate instantly.
 - **The Editor:** The central area where you write your text in Markdown. This panel is always visible.
@@ -75,7 +76,7 @@ The interface is divided into several panels to adapt to your way of working:
 - **The Reader (`F8`):** A dedicated panel for reading documents (EPUB, PDF).
 
 
-Just below the main menu bar, a **panel toolbar** allows you to quickly show or hide these panels using toggle buttons. The state of these buttons (on/off) is synchronized with the preferences you set in `Preferences > Panels`. The keyboard shortcuts (`F5`, `F6`, `F7`, `F8`) are also functional.
+Just below the main menu bar, a **panel toolbar** allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in `Preferences > Panels` are opened. The keyboard shortcuts (`F4`, `F5`, `F6`, `F7`, `F8`) are also functional.
 
 The **status bar**, located at the very bottom of the window, is a valuable source of information. From left to right, you will find:
 
@@ -312,7 +313,7 @@ The Reader panel is divided into two parts: the table of contents on the left an
 
 ## 8. Notes Management (File Explorer)
 
-The "Notes" panel (`F9`), located on the far left, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".
+The "Notes" panel (`F9`), located on the left, just after the "TODO" panel, is much more than a simple addition: it is a real file explorer integrated into BlueNotebook, designed to organize all documents, ideas and resources that are not directly related to a specific date. It transforms your journal into a real "second brain".
 
 #### Key Features of the "Notes" Panel
 
@@ -593,6 +594,8 @@ The search results panel is always visible in the navigation panel, just below t
 - If the note is open, `Ctrl+Z` undoes the replacement; then save the note to keep it undone.
 - If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.
 - To find completed tasks, search for the `@@DONE` tag.
+
+**TODO panel (`F4`):** this panel always displays the `@@TODO` tasks and behaves like the list above: double-click to open the note, right-click to complete a task, click a column header to sort, click the title to refresh the index. A task completed from either panel disappears from both lists.
 
 **Refreshing the index:** For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
 
@@ -945,11 +948,14 @@ The **"Default display values"** button, present in the "Display" tab, resets al
 
 Control which panels are visible by default at application startup for a tailor-made workspace:
 
+- **"TODO" Panel (`F4`)**: ticked by default
 - **"Notes" Panel (`F9`)**
 - **Navigation Panel (`F6`)**
 - **'Document Outline' Panel (`F7`)**
 - **'HTML Preview' Panel (`F5`)**
 - **'Reader' Panel (`F8`)**
+
+The editor is always visible. The ticked boxes apply as soon as you confirm the preferences, then at every startup. Opening or closing a panel with its button or shortcut does not change these choices.
 
 
 ### "Integrations" Tab
@@ -998,6 +1004,7 @@ The location depends on your operating system:
 | Bold | `Ctrl+B` |
 | Show/Hide details (Notes Panel) | `Ctrl+M` |
 | Insert image | `Ctrl+I` |
+| Toggle TODO panel | `F4` |
 | Toggle preview | `F5` |
 | Toggle navigation | `F6` |
 | Toggle document outline | `F7` |

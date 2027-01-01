@@ -67,7 +67,8 @@ Cuando haya terminado, haga clic en el botón **«Finalizar»**, en la parte inf
 
 La interfaz está dividida en varios paneles para adaptarse a su forma de trabajar:
 
-- **Panel «Notas» (`F9`):** situado en el extremo izquierdo, es un gestor de archivos potente e integrado, pensado para organizar todos los documentos asociados a las notas de su diario.
+- **Panel «TODO» (`F4`):** situado en el extremo izquierdo, muestra siempre la lista de tareas `@@TODO` del diario, aunque el panel «Navegación» muestre otra búsqueda.
+- **Panel «Notas» (`F9`):** situado a la izquierda, justo después del panel «TODO», es un gestor de archivos potente e integrado, pensado para organizar todos los documentos asociados a las notas de su diario.
 - **Panel «Navegación» (`F6`):** contiene el calendario, las herramientas de búsqueda y la nube de etiquetas.
 - **Panel «Esquema del documento» (`F7`):** muestra la estructura de los títulos (`#`, `##`, etc.) de la nota actual. Haga clic en un título para ir a él al instante.
 - **El editor:** la zona central donde escribe su texto en Markdown. Este panel siempre está visible.
@@ -75,7 +76,7 @@ La interfaz está dividida en varios paneles para adaptarse a su forma de trabaj
 - **El lector (`F8`):** un panel dedicado a la lectura de documentos (EPUB, PDF).
 
 
-Justo debajo de la barra de menús, una **barra de herramientas de paneles** le permite mostrar u ocultar rápidamente estos paneles con los botones **Notas**, **Navegación**, **Esquema**, **Editor**, **Vista previa** y **Lector**. El estado de estos botones (activado/desactivado) está sincronizado con las preferencias que defina en `Archivo > Preferencias... > Paneles`. También puede usar los atajos de teclado (`F5`, `F6`, `F7`, `F8`, `F9`).
+Justo debajo de la barra de menús, una **barra de herramientas de paneles** le permite mostrar u ocultar rápidamente estos paneles con los botones **TODO**, **Notas**, **Navegación**, **Esquema**, **Editor**, **Vista previa** y **Lector**. Abrir o cerrar un panel de esta forma solo vale para la sesión actual: al iniciar, se abren los paneles marcados en `Archivo > Preferencias... > Paneles`. También puede usar los atajos de teclado (`F4`, `F5`, `F6`, `F7`, `F8`, `F9`).
 
 La **barra de estado**, en la parte inferior de la ventana, es una valiosa fuente de información. De izquierda a derecha encontrará:
 
@@ -311,7 +312,7 @@ El panel Lector está dividido en dos partes: el índice a la izquierda y la zon
 
 ## 8. La gestión de las notas (explorador de archivos)
 
-El panel «Notas» (`F9`), situado en el extremo izquierdo, es un auténtico explorador de archivos integrado en BlueNotebook, pensado para organizar todos los documentos, ideas y recursos que no están vinculados a una fecha concreta. Convierte su diario en un verdadero «segundo cerebro».
+El panel «Notas» (`F9`), situado a la izquierda, justo después del panel «TODO», es un auténtico explorador de archivos integrado en BlueNotebook, pensado para organizar todos los documentos, ideas y recursos que no están vinculados a una fecha concreta. Convierte su diario en un verdadero «segundo cerebro».
 
 #### Funciones clave del panel «Notas»
 
@@ -593,6 +594,8 @@ El panel de resultados siempre está visible en el panel «Navegación», justo 
 - Si la nota está abierta, `Ctrl+Z` deshace la sustitución; guarde después la nota para conservar el cambio.
 - Si la tarea se ha modificado o eliminado mientras tanto, no se cambia nada: un mensaje le avisa y la lista se actualiza.
 - Para encontrar las tareas completadas, busque la etiqueta `@@DONE`.
+
+**Panel TODO (`F4`):** este panel muestra siempre las tareas `@@TODO` y funciona como la lista anterior: doble clic para abrir la nota, clic derecho para completar una tarea, clic en un encabezado de columna para ordenar, clic en el título para actualizar el índice. Una tarea completada desde cualquiera de los dos paneles desaparece de ambas listas.
 
 **Actualizar el índice:** puede volver a indexar las etiquetas manualmente haciendo clic en:
 
@@ -945,12 +948,15 @@ El botón **«Valores de visualización predeterminados»**, en la pestaña «Vi
 
 Controle qué paneles se muestran de forma predeterminada al iniciar la aplicación para tener un espacio de trabajo a su medida:
 
+- **Mostrar el panel 'TODO' (`F4`)**: marcado de forma predeterminada
 - **Mostrar el panel 'Notas' (`F9`)**
 - **Mostrar el panel de navegación (`F6`)**
 - **Mostrar el panel 'Esquema del documento' (`F7`)**
 - **Mostrar el panel del editor**
 - **Mostrar el panel 'Vista previa HTML' (`F5`)**
 - **Mostrar el panel 'Lector' (`F8`)**
+
+El editor siempre está visible. Las casillas marcadas se aplican al validar las preferencias y después en cada inicio. Abrir o cerrar un panel con su botón o su atajo no modifica estas opciones.
 
 
 ### Pestaña «Integraciones»
@@ -999,6 +1005,7 @@ La ubicación depende de su sistema operativo:
 | Negrita | `Ctrl+B` |
 | Insertar una imagen | `Ctrl+Shift+I` |
 | Mostrar/Ocultar los detalles de las notas | `Ctrl+M` |
+| Mostrar/Ocultar panel TODO | `F4` |
 | Mostrar/Ocultar vista previa HTML | `F5` |
 | Mostrar/Ocultar navegación del diario | `F6` |
 | Mostrar/Ocultar esquema del documento | `F7` |

@@ -85,6 +85,8 @@ class SearchResultsPanel(QWidget):
         for date, context, filename, line in results:
             item = QTreeWidgetItem([date, context])
             item.setData(0, Qt.UserRole, (filename, line, context))
+            item.setToolTip(0, filename)
+            item.setToolTip(1, filename)
             self.results_tree.addTopLevelItem(item)
 
     def on_item_double_clicked(self, item, column):

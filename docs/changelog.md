@@ -28,9 +28,7 @@
 - Nouveau fichier : bluenotebook/core/todo_manager.py. Fichiers modifiés : bluenotebook/core/tag_indexer.py, bluenotebook/gui/main_window.py, navigation.py, search_results_panel.py et editor.py
 - Traductions et aide en ligne FR, EN et ES mises à jour
 
-### 3 -ajout script clean_all.sh
-
-## Ce qui prend de la place dans `flatpak/`
+### 3 -ajout script clean_all.sh Ce qui prend de la place dans `flatpak/`
 
 | Dossier | Taille | Rôle | Supprimé |
 |---|---|---|---|
