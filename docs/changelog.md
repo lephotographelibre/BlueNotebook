@@ -28,7 +28,31 @@
 - Nouveau fichier : bluenotebook/core/todo_manager.py. Fichiers modifiés : bluenotebook/core/tag_indexer.py, bluenotebook/gui/main_window.py, navigation.py, search_results_panel.py et editor.py
 - Traductions et aide en ligne FR, EN et ES mises à jour
 
+### 3 -ajout script clean_all.sh
 
+## Ce qui prend de la place dans `flatpak/`
+
+| Dossier | Taille | Rôle | Supprimé |
+|---|---|---|---|
+| `build-dir` | 996 Mo | Résultat du dernier build, recréé à chaque fois (`--force-clean`) | Oui |
+| `.flatpak-builder` | 1,2 Go | Cache de compilation et téléchargements | Oui |
+| `repo` | 445 Mo | Dépôt local d'où vient l'application installée | Seulement avec `--repo` |
+
+- **`.flatpak-builder`** : sans ce cache, le prochain build sera plus long, car il devra tout retélécharger et recompiler. Si tu enchaînes les builds, attends d'avoir fini pour nettoyer.
+- **`repo`** : ton BlueNotebook 5.1.2 installé en Flatpak a ce dossier comme source. Si tu le supprimes, l'application continuera de fonctionner, mais `flatpak update` pourra afficher une erreur pour cette source jusqu'au prochain build.
+
+## Utilisation
+
+```bash
+./dev/scripts/clean_all.sh -n       # simulation, ne supprime rien
+./dev/scripts/clean_all.sh          # libère 2,1 Go, après confirmation
+./dev/scripts/clean_all.sh --repo   # libère 2,6 Go, après confirmation
+```
+
+L'option `-y` supprime sans demander de confirmation.
+
+Le script fonctionne depuis n'importe quel dossier. Il s'arrête si un build Flatpak est en cours et ne touche jamais à un dossier contenant des fichiers suivis par git.
+ 
 
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216
 
