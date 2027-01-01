@@ -587,6 +587,13 @@ El panel de resultados siempre está visible en el panel «Navegación», justo 
 
 **Interacción:** haga doble clic en una línea de resultado para abrir la nota correspondiente **directamente en la línea correcta** en el editor.
 
+**Completar una tarea:** cuando la lista muestra las tareas `@@TODO`, haga clic derecho en una tarea y elija **«✅ Hecho»**. En la nota, `@@TODO` se sustituye por `@@DONE` y la tarea desaparece de la lista. Si la línea empieza con una casilla, esta se marca: `- [ ] @@TODO Comprar pan` pasa a ser `- [x] @@DONE Comprar pan`.
+
+- Si la nota está abierta en el editor, se guarda de inmediato. Si contiene cambios sin guardar, se le pide confirmación, porque se guardará toda la nota.
+- Si la nota está abierta, `Ctrl+Z` deshace la sustitución; guarde después la nota para conservar el cambio.
+- Si la tarea se ha modificado o eliminado mientras tanto, no se cambia nada: un mensaje le avisa y la lista se actualiza.
+- Para encontrar las tareas completadas, busque la etiqueta `@@DONE`.
+
 **Actualizar el índice:** puede volver a indexar las etiquetas manualmente haciendo clic en:
 
 - El título principal del panel: **«Navegación del diario»**.

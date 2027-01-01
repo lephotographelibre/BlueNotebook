@@ -587,6 +587,13 @@ Le panneau de résultats de recherche est toujours visible dans le panneau de na
 
 **Interaction :** Cliquez sur une ligne de résultat pour ouvrir la note correspondante **directement à la bonne ligne** dans l'éditeur !
 
+**Terminer une tâche :** quand la liste affiche les tâches `@@TODO`, faites un clic droit sur une tâche puis choisissez **« ✅ Terminé »**. Dans la note, `@@TODO` est remplacé par `@@DONE` et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : `- [ ] @@TODO Acheter du pain` devient `- [x] @@DONE Acheter du pain`.
+
+- Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.
+- Si la note est ouverte, `Ctrl+Z` annule le remplacement ; enregistrez ensuite la note pour conserver cette annulation.
+- Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.
+- Pour retrouver les tâches terminées, recherchez le tag `@@DONE`.
+
 **Rafraîchissement de l'index :** Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
 
 - Le titre principal du panneau : **"Navigation Journal"**.

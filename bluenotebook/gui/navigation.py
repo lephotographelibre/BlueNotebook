@@ -62,6 +62,9 @@ class NavigationPanel(QWidget):
     # Signal pour ouvrir un fichier depuis les résultats de recherche
     file_open_requested = pyqtSignal(str, int)
 
+    # Signal pour terminer une tâche : note, numéro de ligne, texte de la tâche
+    task_done_requested = pyqtSignal(str, int, str)
+
     # Signal pour demander un rafraîchissement de l'index
     refresh_requested = pyqtSignal()
 
@@ -74,6 +77,9 @@ class NavigationPanel(QWidget):
         self.tag_search_input.returnPressed.connect(self.on_search_triggered)
         self.tag_cloud.tag_clicked.connect(self.on_tag_cloud_clicked)
         self.search_results_panel.item_selected.connect(self.file_open_requested.emit)
+        self.search_results_panel.task_done_requested.connect(
+            self.task_done_requested.emit
+        )
 
     def setup_ui(self):
         """Configuration de l'interface utilisateur du panneau."""

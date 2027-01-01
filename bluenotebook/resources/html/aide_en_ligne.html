@@ -924,6 +924,13 @@
             <li>Si vous recherchez à nouveau le tag <code>@@TODO</code>, le titre rebascule sur "✔ Liste des Tâches @@TODO".</li>
         </ul>
         <p><strong>Interaction :</strong> Cliquez sur une ligne de résultat pour ouvrir la note correspondante <strong>directement à la bonne ligne</strong> dans l'éditeur !</p>
+        <p><strong>Terminer une tâche :</strong> quand la liste affiche les tâches <code>@@TODO</code>, faites un clic droit sur une tâche puis choisissez <strong>« ✅ Terminé »</strong>. Dans la note, <code>@@TODO</code> est remplacé par <code>@@DONE</code> et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : <code>- [ ] @@TODO Acheter du pain</code> devient <code>- [x] @@DONE Acheter du pain</code>.</p>
+        <ul>
+            <li>Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.</li>
+            <li>Si la note est ouverte, <code>Ctrl+Z</code> annule le remplacement ; enregistrez ensuite la note pour conserver cette annulation.</li>
+            <li>Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.</li>
+            <li>Pour retrouver les tâches terminées, recherchez le tag <code>@@DONE</code>.</li>
+        </ul>
         <p><strong>Rafraîchissement de l'index :</strong> Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
             <ul>
                 <li>Le titre principal du panneau : <strong>"Navigation Journal"</strong>.</li>

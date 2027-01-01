@@ -587,6 +587,13 @@ The search results panel is always visible in the navigation panel, just below t
 
 **Interaction:** Click on a result line to open the corresponding note **directly to the right line** in the editor!
 
+**Completing a task:** when the list displays the `@@TODO` tasks, right-click a task and choose **"✅ Done"**. In the note, `@@TODO` is replaced by `@@DONE` and the task disappears from the list. If the line starts with a checkbox, the box is ticked: `- [ ] @@TODO Buy some bread` becomes `- [x] @@DONE Buy some bread`.
+
+- If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.
+- If the note is open, `Ctrl+Z` undoes the replacement; then save the note to keep it undone.
+- If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.
+- To find completed tasks, search for the `@@DONE` tag.
+
 **Refreshing the index:** For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
 
 - The main title of the panel: **"Journal Navigation"**.

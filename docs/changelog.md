@@ -17,6 +17,17 @@
 | `projet maison` | `@@projet_maison` |
 | `@@projet` | Aucun changement |
 
+### 2 - Action « Terminé » sur les tâches @@TODO
+
+- Un clic droit sur une tâche de la liste `@@TODO` propose « ✅ Terminé » : `@@TODO` devient `@@DONE` dans la note et la tâche disparaît de la liste
+- Une case à cocher en début de ligne est cochée : `- [ ] @@TODO pain` devient `- [x] @@DONE pain`. Si la ligne contient plusieurs `@@TODO`, la case n'est cochée qu'avec le dernier
+- La tâche est vérifiée dans la note avant toute écriture. Si elle est introuvable ou présente plusieurs fois, rien n'est modifié, un message prévient et la liste est actualisée
+- Note fermée : seul le fichier est modifié. Note ouverte : le remplacement se fait dans l'éditeur (`Ctrl+Z` possible), puis la note est enregistrée, après confirmation si elle contient des modifications en cours
+- Une seule indexation à la fois : une demande reçue pendant une indexation en relance une autre à la fin de la première
+- **Changement d'habitude** : la recherche de tag affichée est conservée après une indexation, au lieu de revenir à `@@TODO`. Vider le champ de recherche pour revenir aux tâches
+- Nouveau fichier : bluenotebook/core/todo_manager.py. Fichiers modifiés : bluenotebook/core/tag_indexer.py, bluenotebook/gui/main_window.py, navigation.py, search_results_panel.py et editor.py
+- Traductions et aide en ligne FR, EN et ES mises à jour
+
 
 
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216

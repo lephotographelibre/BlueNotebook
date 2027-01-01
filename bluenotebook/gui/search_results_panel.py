@@ -25,6 +25,7 @@ from PyQt5.QtWidgets import (
     QTreeWidget,
     QTreeWidgetItem,
     QHeaderView,
+    QMenu,
 )
 
 
@@ -33,11 +34,15 @@ class SearchResultsPanel(QWidget):
 
     item_selected = pyqtSignal(str, int)
     refresh_requested = pyqtSignal()
+    # Tâche à terminer : nom de la note, numéro de ligne, texte de la tâche
+    task_done_requested = pyqtSignal(str, int, str)
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.is_todo_list = False
         self.setup_ui()
         self.results_tree.itemDoubleClicked.connect(self.on_item_double_clicked)
+        self.results_tree.customContextMenuRequested.connect(self.show_task_menu)
 
     def setup_ui(self):
         """Configuration de l'interface utilisateur du panneau."""
@@ -63,6 +68,7 @@ class SearchResultsPanel(QWidget):
         self.results_tree.header().setSectionResizeMode(1, QHeaderView.Stretch)
         self.results_tree.setSortingEnabled(True)
         self.results_tree.sortByColumn(0, Qt.DescendingOrder)
+        self.results_tree.setContextMenuPolicy(Qt.CustomContextMenu)
         layout.addWidget(self.results_tree)
 
         self.setLayout(layout)
@@ -70,20 +76,38 @@ class SearchResultsPanel(QWidget):
     def update_results(self, results: list, search_query: str):
         """Met à jour la liste des résultats."""
         self.results_tree.clear()
-        if search_query.lower() == "@@todo":
+        self.is_todo_list = search_query.lower() == "@@todo"
+        if self.is_todo_list:
             self.label.setText(self.tr("✔ Liste des Tâches @@TODO "))
         else:
             self.label.setText(self.tr("🔍 Résultats de la Recherche"))
 
         for date, context, filename, line in results:
             item = QTreeWidgetItem([date, context])
-            item.setData(0, Qt.UserRole, (filename, line))
+            item.setData(0, Qt.UserRole, (filename, line, context))
             self.results_tree.addTopLevelItem(item)
 
     def on_item_double_clicked(self, item, column):
         """Émet un signal lorsqu'un élément est double-cliqué."""
-        filename, line = item.data(0, Qt.UserRole)
+        filename, line, _ = item.data(0, Qt.UserRole)
         self.item_selected.emit(filename, line)
+
+    def show_task_menu(self, position):
+        """Affiche le menu « Terminé » sur une tâche de la liste @@TODO."""
+        item = self.results_tree.itemAt(position)
+        if not self.is_todo_list or item is None:
+            return
+
+        self.results_tree.setCurrentItem(item)
+        # Lu avant l'ouverture du menu : une indexation peut vider la liste
+        filename, line, context = item.data(0, Qt.UserRole)
+
+        menu = QMenu(self)
+        done_action = menu.addAction(self.tr("✅ Terminé"))
+        chosen = menu.exec_(self.results_tree.viewport().mapToGlobal(position))
+        menu.deleteLater()
+        if chosen is done_action:
+            self.task_done_requested.emit(filename, line, context)
 
     def on_title_clicked(self, event):
         """Émet un signal lorsque le titre est cliqué."""

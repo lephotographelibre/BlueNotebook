@@ -922,6 +922,13 @@
             <li>If you search for the <code>@@TODO</code> tag again, the title switches back to "✔ @@TODO Task List".</li>
         </ul>
         <p><strong>Interaction:</strong> Click on a result line to open the corresponding note <strong>directly to the right line</strong> in the editor!</p>
+        <p><strong>Completing a task:</strong> when the list displays the <code>@@TODO</code> tasks, right-click a task and choose <strong>"✅ Done"</strong>. In the note, <code>@@TODO</code> is replaced by <code>@@DONE</code> and the task disappears from the list. If the line starts with a checkbox, the box is ticked: <code>- [ ] @@TODO Buy some bread</code> becomes <code>- [x] @@DONE Buy some bread</code>.</p>
+        <ul>
+            <li>If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.</li>
+            <li>If the note is open, <code>Ctrl+Z</code> undoes the replacement; then save the note to keep it undone.</li>
+            <li>If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.</li>
+            <li>To find completed tasks, search for the <code>@@DONE</code> tag.</li>
+        </ul>
         <p><strong>Refreshing the index:</strong> For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
             <ul>
                 <li>The main title of the panel: <strong>"Journal Navigation"</strong>.</li>

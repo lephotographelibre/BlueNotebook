@@ -91,6 +91,11 @@ from . import internal_links_handler
 from core.journal_backup_worker import JournalBackupWorker
 from core.journal_restore_worker import JournalRestoreWorker
 from core.quote_fetcher import QuoteFetcher
+from core.todo_manager import (
+    TaskNotFoundError,
+    complete_task_in_file,
+    find_task_edits,
+)
 
 from integrations.weather import get_weather_markdown
 from bs4 import BeautifulSoup
@@ -778,6 +783,9 @@ class MainWindow(QMainWindow):
         self.search_window = None  # créée à la première recherche
         self.daily_author = None
         self.tag_index_count = -1  # Only tag count remains
+        self.current_tag_query = "@@TODO"  # recherche de tag affichée
+        self.indexing_running = False
+        self.indexing_pending = False
 
         from core.settings import SettingsManager
 
@@ -1744,6 +1752,7 @@ class MainWindow(QMainWindow):
         self.outline_panel.item_clicked.connect(self.on_outline_item_clicked)
         self.navigation_panel.tag_search_triggered.connect(self.perform_search)
         self.navigation_panel.file_open_requested.connect(self.open_file_from_search)
+        self.navigation_panel.task_done_requested.connect(self.complete_task)
 
         # Connexions pour le nouveau panneau de notes
         self.navigation_panel.refresh_requested.connect(self.refresh_tag_index_from_nav)
@@ -3447,6 +3456,15 @@ class MainWindow(QMainWindow):
         """Lance l'indexation des tags pour le répertoire de journal actuel."""
         from core.tag_indexer import start_tag_indexing
 
+        if not self.journal_directory:
+            return
+
+        # Une seule indexation à la fois : deux écritures simultanées abîmeraient l'index
+        if self.indexing_running:
+            self.indexing_pending = True
+            return
+
+        self.indexing_running = True
         start_tag_indexing(
             self.journal_directory, self.thread_pool, self.on_indexing_finished
         )
@@ -3475,6 +3493,13 @@ class MainWindow(QMainWindow):
             unique_tag_count (int): Nombre de tags uniques indexés
             journal_path (str): Chemin du journal qui a été indexé
         """
+        self.indexing_running = False
+        if self.indexing_pending:
+            # L'index est déjà périmé : seul le résultat de la suivante est affiché
+            self.indexing_pending = False
+            self.start_initial_indexing()
+            return
+
         # Vérifier que le journal indexé est toujours le journal actuel
         # Cela évite les problèmes quand on change de journal pendant l'indexation
         if str(self.journal_directory) != journal_path:
@@ -3484,8 +3509,8 @@ class MainWindow(QMainWindow):
         self.tag_index_count = unique_tag_count
         self.update_indexing_status_label()
 
-        # V3.1.1 - Lancer la recherche par défaut sur @@TODO après l'indexation
-        self.perform_search("@@TODO")
+        # Relancer la recherche affichée (@@TODO par défaut)
+        self.perform_search(self.current_tag_query)
 
     def update_indexing_status_label(self):
         """Met à jour la barre de statut avec les résultats des deux indexations."""
@@ -4180,6 +4205,7 @@ class MainWindow(QMainWindow):
             )  # Si la recherche est vide, afficher les TODO par défaut
             return
 
+        self.current_tag_query = query
         results = []
         query_lower = query.lower()
 
@@ -4220,6 +4246,100 @@ class MainWindow(QMainWindow):
                 self.tr("Fichier non trouvé"),
                 self.tr("Le fichier '{0}' n'existe plus.").format(filename),
             )
+
+    def complete_task(self, filename: str, line_number: int, context: str):
+        """Termine une tâche : @@TODO devient @@DONE dans la note."""
+        if not self.journal_directory:
+            return
+
+        file_path = self.journal_directory / filename
+        if not file_path.exists():
+            QMessageBox.critical(
+                self,
+                self.tr("Fichier non trouvé"),
+                self.tr("Le fichier '{0}' n'existe plus.").format(filename),
+            )
+            return
+
+        try:
+            if self._is_open_in_editor(file_path):
+                completed = self._complete_task_in_editor(line_number, context)
+            else:
+                complete_task_in_file(file_path, line_number, context)
+                completed = True
+        except TaskNotFoundError:
+            message = self.tr(
+                "La tâche n'a pas pu être identifiée avec certitude dans la note "
+                "'{filename}' : elle a été modifiée, supprimée ou elle est présente "
+                "plusieurs fois.\n\n"
+                "Aucune modification n'a été faite. La liste va être actualisée."
+            )
+            message = message.format(filename=filename)
+            QMessageBox.warning(self, self.tr("Tâche introuvable"), message)
+            self.start_initial_indexing()
+            return
+        except (OSError, UnicodeError) as e:
+            message = self.tr(
+                "Impossible de terminer la tâche dans la note '{filename}' :\n{error}"
+            )
+            message = message.format(filename=filename, error=str(e))
+            QMessageBox.critical(self, self.tr("Erreur"), message)
+            return
+
+        if completed:
+            self._show_transient_save_status(self.tr("Tâche terminée"))
+            self.start_initial_indexing()
+
+    def _is_open_in_editor(self, file_path: Path) -> bool:
+        """Indique si ce fichier est la note ouverte dans l'éditeur."""
+        if not self.current_file or not os.path.exists(self.current_file):
+            return False
+        return os.path.samefile(self.current_file, file_path)
+
+    def _complete_task_in_editor(self, line_number: int, context: str) -> bool:
+        """
+        Termine une tâche de la note ouverte, puis enregistre la note.
+
+        Renvoie False si l'utilisateur annule ou si l'enregistrement échoue.
+        """
+        edits = find_task_edits(self.editor.get_text(), line_number, context)
+
+        was_modified = self.is_modified
+        if was_modified and not self._confirm_task_completion():
+            return False
+
+        self.editor.apply_edits(edits)
+        self._save_to_file(self.current_file)
+        if not self.is_modified:
+            return True
+
+        # Échec déjà signalé par _save_to_file : remettre la tâche dans l'éditeur
+        self.editor.undo()
+        self.is_modified = was_modified
+        self.update_title()
+        if not was_modified:
+            self._set_file_label_color("gray")
+        return False
+
+    def _confirm_task_completion(self) -> bool:
+        """Demande l'accord pour enregistrer toute la note avec la tâche terminée."""
+        msg_box = QMessageBox(self)
+        msg_box.setIcon(QMessageBox.Question)
+        msg_box.setWindowTitle(self.tr("Modifications non sauvegardées"))
+        msg_box.setText(
+            self.tr(
+                "Cette note contient des modifications non enregistrées. "
+                "Terminer la tâche enregistrera toute la note. Continuer ?"
+            )
+        )
+        complete_button = msg_box.addButton(
+            self.tr("Terminer et enregistrer"), QMessageBox.AcceptRole
+        )
+        cancel_button = msg_box.addButton(self.tr("Annuler"), QMessageBox.RejectRole)
+        msg_box.setDefaultButton(complete_button)
+        msg_box.setEscapeButton(cancel_button)
+        msg_box.exec_()
+        return msg_box.clickedButton() is complete_button
 
     def _get_search_window(self):
         """Renvoie la fenêtre de recherche, créée au besoin (None sans journal)."""
