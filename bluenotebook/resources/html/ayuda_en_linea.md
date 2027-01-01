@@ -1157,7 +1157,7 @@ Esta es una lista de las principales bibliotecas de Python en las que se basa Bl
 ---
 
 
-*Este manual se ha redactado para la versión V5.1.2 de BlueNotebook.*
+*Este manual se ha redactado para la versión V5.2.0 de BlueNotebook.*
 
 Si encuentra errores o fallos, puede notificarlos en el [sitio del desarrollador](https://github.com/lephotographelibre/BlueNotebook/issues).
 

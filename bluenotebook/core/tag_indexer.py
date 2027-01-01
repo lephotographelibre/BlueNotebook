@@ -112,10 +112,7 @@ class TagIndexer(QRunnable):
                     # Ignorer les fichiers qui ne peuvent pas être lus
                     continue
 
-            if not all_tags_info:
-                self.signals.finished.emit(0, str(self.journal_directory))
-                return
-
+            # L'index est réécrit même sans aucun tag, pour ne pas garder les anciens
             # Trier la liste par ordre alphabétique des tags
             all_tags_info.sort(key=lambda x: x["tag"])
 

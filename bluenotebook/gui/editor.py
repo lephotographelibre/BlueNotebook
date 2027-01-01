@@ -1131,6 +1131,10 @@ class MarkdownEditor(QWidget):
                 cursor.insertText(quote_text)
             return
 
+        if format_type == "tag":
+            self._insert_tag(cursor)
+            return
+
         if not cursor.hasSelection():
             if format_type == "hr":
                 self.insert_text("\n---\n")
@@ -1240,6 +1244,28 @@ class MarkdownEditor(QWidget):
         elif format_type == "html_comment":
             new_text = f"<!-- {selected_text} -->"
             cursor.insertText(new_text)
+
+    def _insert_tag(self, cursor):
+        """Insère « @@ » ou transforme la sélection en un seul tag."""
+        selected_text = cursor.selectedText()
+        core_text = selected_text.strip()
+
+        if not core_text:
+            # Sans texte sélectionné, le curseur est placé juste après « @@ »
+            cursor.setPosition(cursor.selectionEnd())
+            cursor.insertText("@@")
+            self.text_edit.setTextCursor(cursor)
+            return
+
+        if core_text.startswith("@@"):
+            return
+
+        # Conserver les espaces autour de la sélection, hors du tag
+        start = selected_text.index(core_text)
+        leading = selected_text[:start]
+        trailing = selected_text[start + len(core_text) :]
+        tag_body = re.sub(r"\s+", "_", core_text)
+        cursor.insertText(f"{leading}@@{tag_body}{trailing}")
 
     def insert_html_image(self):
         """

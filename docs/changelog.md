@@ -1,9 +1,30 @@
+## V5.2.0 TODO management New features
+
+
+### 1 - fix corrections des anomalies repérées
+
+**Dernier tag supprimé** ([tag_indexer.py](bluenotebook/core/tag_indexer.py#L115))
+- L'index est maintenant réécrit même quand il ne reste aucun tag. Les anciennes tâches disparaissent donc à l'indexation suivante.
+- Cela règle aussi le cas où la note supprimée contenait les derniers tags du journal.
+- L'indexation n'est toujours pas automatique : après avoir enregistré la note, il faut cliquer sur le titre de la liste ou sur l'index dans la barre d'état, ou redémarrer.
+
+**Menu Insertion > Tag (@@)** ([editor.py](bluenotebook/gui/editor.py#L1248)), selon le § 3.7 de ta spécification :
+
+| Situation | Résultat |
+|---|---|
+| Sans sélection | `@@`, curseur juste après |
+| `projet` | `@@projet` |
+| `projet maison` | `@@projet_maison` |
+| `@@projet` | Aucun changement |
+
+
+
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216
 
 ### Traduction en Espagnol complère (911 Messages) 
 + Fix f-string restée en Français (Cinq messages restent en français, en anglais aussi : pylupdate5 ne les détecte pas car ils sont dans des f-strings. Ils se trouvent dans tag_cloud.py (lignes 90 et 104) et preview.py (lignes 394 à 396).) + Aide en ligne
 
-
+../..
 
 ### Indexation de tous les tags d'une même ligne
 
