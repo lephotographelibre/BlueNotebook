@@ -200,8 +200,8 @@ modules:
     sha256: 929292d34f5872e70396626ef385ec22355a1fae8ad29e1a734c3e43f9fbc216
   - &id009
     type: file
-    url: https://files.pythonhosted.org/packages/31/b3/802576f2ea5dcb48501bb162e4c7b7b3ca5654a42b2c968ef98a797a4c79/geographiclib-2.1-py3-none-any.whl
-    sha256: e2a873b9b9e7fc38721ad73d5f4e6c9ed140d428a339970f505c07056997d40b
+    url: https://files.pythonhosted.org/packages/16/48/a7421eb9f6363c6ccbcf3eb15f3d86f57c7904aecdb258420023fb804704/geographiclib-2.2.1-py3-none-any.whl
+    sha256: 041dd9ac36453a4c085168ba5ce28b4101e2ee93f1bf2516f283b314760ac89b
   - *id005
   - *id006
   - type: file

@@ -206,28 +206,83 @@ Votre seul rôle est de le laisser dans la release GitHub, à côté de l'AppIma
 Pour vos utilisateurs
 
 Télécharger appimageupdatetool (ligne de commande) ou AppImageUpdate (graphique) sur la page des releases, puis le rendre exécutable avec chmod +x.
-Le lancer sur l'AppImage installée :
+ 
+Quand on vient de produire la 5.1.2 --> Partez de la **5.1.1**, la plus récente de vos versions :
 
+```bash
+cd ~/AppImages
+chmod +x appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
+
+# 1. Vérifier que la 5.1.1 contient les informations de mise à jour
+./BlueNotebook-5.1.1-x86_64.AppImage --appimage-updateinformation
+
+# 2. Mettre à jour vers la 5.1.2
 ./appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
-L'outil trouve la dernière release, lit son .zsync et reconstruit la nouvelle AppImage à côté de l'ancienne, qui est conservée.
 
--->  Le .zsync de la 5.1.1 ne servira donc presque pas : c'est celui de la version suivante qui mettra à jour les utilisateurs de la 5.1.1.
+# 3. Lancer la nouvelle version
+chmod +x BlueNotebook-5.1.2-x86_64.AppImage
+./BlueNotebook-5.1.2-x86_64.AppImage
+```
 
-Ce que vous pouvez vérifier dès maintenant
+La commande 1 doit afficher une ligne commençant par `gh-releases-zsync|lephotographelibre|BlueNotebook|latest|...`.
 
 
-# Doit afficher gh-releases-zsync|lephotographelibre|BlueNotebook|latest|...
-./BlueNotebook-5.1.1-x86_64.AppImage --appimage-updateinformation   ---> OK
+====== Nettoyage des images docker locales & Podman ========
 
-# Cherche une mise à jour sans rien télécharger : ne doit rien trouver de plus récent
-./appimageupdatetool-x86_64.AppImage -j BlueNotebook-5.1.1-x86_64.AppImage; echo $?
-La seconde commande doit afficher 0 (à jour) ; 1 signifie qu'une mise à jour existe. Il faut que la 5.1.1 soit publiée et marquée « latest » sur GitHub. Je n'ai pas testé cet outil avec votre release.
+Votre machine a **Docker et Podman**, avec chacun ses propres images. Le plus gros gain est le **cache de build Docker : 72,9 Go**. Je n'ai rien supprimé.
 
-jm@skillsoft:~/AppImages$ ./appimageupdatetool-x86_64.AppImage BlueNotebook-5.1.1-x86_64.AppImage
-Checking for updates...
-Fetching latest release information from GitHub API
-Fetching latest release information from GitHub API
-zsync2: Using CA bundle found on system: /etc/ssl/cert.pem
-... done!
-Update not required, exiting.
-jm@skillsoft:~/AppImages$ 
+## Voir ce qui est installé
+
+```bash
+docker system df        # résumé de l'espace occupé
+docker images -a        # images
+docker ps -a            # conteneurs, même arrêtés
+```
+
+Les mêmes commandes fonctionnent avec `podman`.
+
+## Ménage Docker
+
+Vous n'avez aucun conteneur ni volume Docker : seules des images et du cache sont concernés.
+
+**1. Vider le cache de build** (jusqu'à 73 Go). Vos images restent intactes, seul le prochain build sera plus long.
+```bash
+docker builder prune -a
+```
+
+**2. Supprimer les 5 images `<untagged>`**, des restes d'anciens builds :
+```bash
+docker image prune
+```
+
+**3. Supprimer les anciennes versions de BlueNotebook**, en gardant 5.1.1, 5.1.2 et `latest`. Affichez d'abord la liste :
+```bash
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E 'bluenotebook:(4\.2\.|5\.0\.|5\.1\.0)'
+```
+Si elle vous convient, supprimez :
+```bash
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -E 'bluenotebook:(4\.2\.|5\.0\.|5\.1\.0)' | xargs -r docker rmi
+```
+Cela n'efface que les copies locales, pas celles de Docker Hub ou de ghcr.io. Vérifiez quand même que les versions auxquelles vous tenez y sont bien publiées.
+
+Chaque version apparaît jusqu'à trois fois (`bluenotebook`, `jmdigne/…`, `ghcr.io/…`), mais c'est la même image : l'espace n'est libéré qu'une fois tous ses noms supprimés.
+
+## Ménage Podman
+
+⚠️ **N'utilisez pas `podman system prune` ni `podman container prune`** : ils supprimeraient vos conteneurs arrêtés `Bluenotebook24.04` et `UbuntuApp24.04` (Distrobox/Toolbx), avec tout ce que vous y avez installé.
+
+Supprimez plutôt les images inutilisées une par une :
+```bash
+podman rmi registry.hub.docker.com/jmdigne/bluenotebook:latest   # 2,47 Go, vieille de 11 mois
+podman rmi ghcr.io/open-webui/open-webui:main                    # 4,46 Go, si vous ne l'utilisez plus
+podman rmi docker.io/library/alpine:3.15                         # 12 Mo
+```
+
+Les volumes Podman occupent 52 Go, sans doute surtout vos modèles Ollama. Pour les lister et supprimer ceux qui ne servent plus :
+```bash
+podman exec ollama ollama list
+podman exec ollama ollama rm <modèle>
+```
+Ne supprimez pas le volume `open-webui` si vous tenez à vos conversations : il contient probablement vos données.
+
+Je vous conseille de commencer par `docker builder prune -a`, qui libère le plus d'espace avec le moins de risque.
