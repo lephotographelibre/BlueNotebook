@@ -76,7 +76,7 @@ L'interface est divisée en plusieurs panneaux pour s'adapter à votre façon de
 - **Le Lecteur (`F8`) :** Un panneau dédié à la lecture de documents (EPUB, PDF).
 
 
-Juste sous la barre de menu principale, une **barre d'outils des panneaux** vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. Ouvrir ou fermer un panneau de cette façon ne vaut que pour la session en cours : au démarrage, ce sont les panneaux cochés dans `Préférences > Panneaux` qui s'ouvrent. Les raccourcis clavier (`F4`, `F5`, `F6`, `F7`, `F8`) sont également fonctionnels.
+Juste sous la barre de menu principale, une **barre d'outils des panneaux** vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. Ouvrir ou fermer un panneau de cette façon ne vaut que pour la session en cours : au démarrage, ce sont les panneaux cochés dans `Préférences > Panneaux` qui s'ouvrent. Les raccourcis clavier (`F4`, `F5`, `F6`, `F7`, `F8`, `F9`) sont également fonctionnels.
 
 La **barre de statut**, située tout en bas de la fenêtre, est une source d'information précieuse. De gauche à droite, vous y trouverez :
 
@@ -97,7 +97,11 @@ BlueNotebook est organisé autour d'un concept simple mais puissant : votre jour
 
 ### La Sauvegarde
 
-L'action de sauvegarde (`Fichier > Sauvegarder` ou `Ctrl+S`) le contenu original de la note du jour sera entièrement écrasé et remplacé par ce qui se trouve actuellement dans l'éditeur. Soyez prudent avec cette option !
+L'action de sauvegarde (`Fichier > Sauvegarder dans Journal` ou `Ctrl+S`) dépend du document affiché :
+
+- **Note déjà enregistrée :** le fichier est aussitôt remplacé par le contenu de l'éditeur.
+- **Nouveau document, sans note du jour :** il est enregistré comme note du jour.
+- **Nouveau document, alors que la note du jour existe déjà :** BlueNotebook vous propose de l'**ajouter à la fin** de cette note, de la **remplacer** ou d'annuler. « Remplacer » efface le contenu de la note du jour, y compris ses tâches.
 
 
 
@@ -112,6 +116,8 @@ Lorsque vous créez un nouveau document via `Fichier > Nouveau...` (`Ctrl+N`), u
 - **Créer un fichier vierge :** Pour commencer avec une page blanche.
 - **Utiliser un modèle :** Une liste déroulante vous présente tous les modèles disponibles (fichiers `.md`) dans le dossier `resources/templates/`. En choisissant un modèle, votre nouvelle note sera pré-remplie avec son contenu.
 
+
+Pour la note du jour, le modèle proposé par défaut suit la langue de l'application : `[Fr]Page_Journal_Standard.md` en français, `[en-US]default.md` en anglais et `[es-ES]default.md` en espagnol.
 
 ### Créer vos propres modèles
 
@@ -584,23 +590,60 @@ Le panneau de résultats de recherche est toujours visible dans le panneau de na
 - **Par défaut**, si aucune recherche n'a été effectuée, ce panneau affiche la liste des tâches `@@TODO` avec le titre "✔ Liste des Tâches @@TODO".
 - Dès qu'une **recherche est lancée**, le titre devient "🔍 Résultats de la Recherche" et le panneau affiche les résultats correspondants.
 - Si vous recherchez à nouveau le tag `@@TODO`, le titre rebascule sur "✔ Liste des Tâches @@TODO".
+- La recherche affichée est conservée quand l'index est actualisé. Videz le champ de recherche pour revenir aux tâches `@@TODO`.
 
 
-**Interaction :** Cliquez sur une ligne de résultat pour ouvrir la note correspondante **directement à la bonne ligne** dans l'éditeur !
-
-**Terminer une tâche :** quand la liste affiche les tâches `@@TODO`, faites un clic droit sur une tâche puis choisissez **« ✅ Terminé »**. Dans la note, `@@TODO` est remplacé par `@@DONE` et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : `- [ ] @@TODO Acheter du pain` devient `- [x] @@DONE Acheter du pain`.
-
-- Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.
-- Si la note est ouverte, `Ctrl+Z` annule le remplacement ; enregistrez ensuite la note pour conserver cette annulation.
-- Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.
-- Pour retrouver les tâches terminées, recherchez le tag `@@DONE`.
-
-**Panneau TODO (`F4`) :** ce panneau affiche toujours les tâches `@@TODO` et se comporte comme la liste ci-dessus : double-clic pour ouvrir la note, clic droit pour terminer une tâche, clic sur un en-tête de colonne pour trier, clic sur le titre pour actualiser l'index. Une tâche terminée depuis l'un des deux panneaux disparaît des deux listes.
+**Interaction :** Double-cliquez sur une ligne de résultat pour ouvrir la note correspondante **directement à la bonne ligne** dans l'éditeur !
 
 **Rafraîchissement de l'index :** Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
 
 - Le titre principal du panneau : **"Navigation Journal"**.
 - Le titre du panneau de résultats : **"✔ Liste des Tâches @@TODO"** ou **"🔍 Résultats de la Recherche"**.
+
+
+### Gestion des Tâches TODO
+
+Une tâche est une simple ligne d'une note du journal qui contient le tag `@@TODO`. Elle passe par quatre étapes :
+
+| Étape | Action | Ligne dans la note |
+| --- | --- | --- |
+| **Créer** | Au clavier, depuis une sélection ou depuis le panneau TODO | `- [ ] @@TODO Acheter du pain` |
+| **Suivre** | Panneau TODO (`F4`), ou liste du panneau de Navigation | Inchangée |
+| **Terminer** | Clic droit sur la tâche > « ✅ Terminé » | `- [x] @@DONE Acheter du pain` |
+| **Retrouver** | Recherche du tag `@@DONE` dans le panneau de Navigation | Inchangée |
+
+**Panneau TODO (`F4`) :** ce panneau affiche toujours les tâches `@@TODO`. Une tâche ajoutée ou terminée est mise à jour dans ce panneau et dans la liste des tâches du panneau de Navigation.
+
+- **Double-clic sur une tâche :** ouvre la note à la bonne ligne.
+- **Passage de la souris sur une tâche :** affiche le nom de la note.
+- **Clic droit sur une tâche :** propose « ✅ Terminé » et « Ajouter une tâche @@TODO ».
+- **Clic droit sur le titre ou sur une zone vide :** propose « Ajouter une tâche @@TODO ».
+- **Clic sur un en-tête de colonne :** trie la liste.
+- **Clic sur le titre :** actualise l'index.
+
+**Créer une tâche au clavier :** écrivez `@@TODO` suivi du texte dans une note du journal et enregistrez-la (`Ctrl+S`), puis cliquez sur le titre du panneau TODO pour actualiser la liste. La case à cocher `- [ ]` est facultative. Les notes du dossier `notes/` ne sont pas prises en compte.
+
+**Transformer un texte en tâche (`Ctrl+Shift+T`) :** dans une note du journal, sélectionnez un ou plusieurs mots, puis faites un clic droit et choisissez **« Transformer en tâche TODO »** (ou `Insérer > Transformer en tâche TODO`). La ligne `- [ ] @@TODO texte sélectionné` est ajoutée après la dernière tâche de la section `# TODO` de la note ouverte. Le texte d'origine reste en place.
+
+- Si la sélection couvre plusieurs lignes, chaque ligne non vide devient une tâche.
+- Si la note n'a pas de section TODO, elle est créée sous le titre contenant la date, ou à défaut au début de la note.
+- La note est enregistrée aussitôt et la tâche apparaît dans le panneau TODO. Si la note contient des modifications non enregistrées, une confirmation vous est demandée.
+- `Ctrl+Z` annule l'ajout ; enregistrez ensuite la note pour conserver cette annulation.
+- L'action est réservée aux notes du journal : elle est grisée pour les notes du dossier `notes/`, pour un nouveau document jamais enregistré et quand rien n'est sélectionné.
+
+**Ajouter une tâche depuis le panneau TODO :** faites un clic droit sur le titre du panneau TODO, sur une zone vide de la liste ou sur une tâche, puis choisissez **« Ajouter une tâche @@TODO »**. Saisissez le texte de la tâche après `@@TODO` et validez. La tâche est ajoutée à la section `# TODO` de la note d'**aujourd'hui**, même si une autre note est ouverte.
+
+- Si la note du jour n'existe pas, elle est créée avec le modèle par défaut, sans changer la note affichée. Si un nouveau document pas encore enregistré est affiché, il devient la note du jour, avec la tâche.
+- Si la note du jour est ouverte avec des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.
+- `Ctrl+Z` annule l'ajout seulement si la note du jour est ouverte dans l'éditeur.
+
+**Terminer une tâche :** quand la liste affiche les tâches `@@TODO`, faites un clic droit sur une tâche puis choisissez **« ✅ Terminé »**. Dans la note, `@@TODO` est remplacé par `@@DONE` et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : `- [ ] @@TODO Acheter du pain` devient `- [x] @@DONE Acheter du pain`.
+
+- Si la ligne contient plusieurs `@@TODO`, seul celui de la tâche choisie est remplacé. La case n'est cochée qu'avec le dernier.
+- Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.
+- Si la note est ouverte, `Ctrl+Z` annule le remplacement ; enregistrez ensuite la note pour conserver cette annulation.
+- Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.
+- Pour retrouver les tâches terminées, recherchez le tag `@@DONE`.
 
 
 ### Recherche Plein Texte dans le Journal
@@ -642,7 +685,7 @@ Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre
     ├── Nouveau... (Ctrl+N) : Crée un nouveau fichier, en proposant un document vierge ou un modèle.
     ├── Ouvrir... (Ctrl+O) : Ouvre un fichier (Markdown, EPUB, PDF) et l'affiche dans le panneau approprié (éditeur ou lecteur).
     ├── ---
-    ├── Sauvegarder dans Journal (Ctrl+S) : Sauvegarde la note dans le répertoire du journal.
+    ├── Sauvegarder dans Journal (Ctrl+S) : Sauvegarde la note dans le répertoire du journal. Pour un nouveau document, si la note du jour existe déjà, propose de l'ajouter à la fin ou de la remplacer.
     ├── Sauvegarder comme Modèle... : Sauvegarde le document actuel comme un nouveau modèle réutilisable.
     ├── Sauvegarder sous... (Ctrl+Shift+S) : Enregistre la note actuelle dans un nouveau fichier de votre choix.
     ├── ---
@@ -702,7 +745,8 @@ Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre
     ├── Tableau
     ├── Citation
     ├── ---
-    ├── Tag (@@) : Insère un tag `@@` ou transforme la sélection en tag.
+    ├── Tag (@@) : Insère un tag `@@` ou transforme la sélection en tag (`projet maison` devient `@@projet_maison`).
+    ├── Transformer en tâche TODO (Ctrl+Shift+T) : Ajoute la sélection à la section TODO de la note du journal.
     ├── Heure : Insère l'heure actuelle (HH:MM).
     ├── ---
     └── Emoji : Ouvre un sous-menu pour insérer des emojis.
@@ -1005,6 +1049,7 @@ L'emplacement dépend de votre système d'exploitation :
 | Mettre en gras | `Ctrl+B` |
 | Afficher/Masquer les détails (Panneau Notes) | `Ctrl+M` |
 | Insérer une image | `Ctrl+Shift+I` |
+| Transformer la sélection en tâche TODO | `Ctrl+Shift+T` |
 | Ouvrir l'aide en ligne | `Ctrl+H` |
 | Basculer le panneau TODO | `F4` |
 | Basculer l'aperçu | `F5` |
@@ -1065,7 +1110,10 @@ Q : Comment rechercher un tag spécifique (ex: `@@projet`) ?
 Q : À quoi servent les "Nuages de Tags/Mots" ?
 **R :** Ils vous montrent les tags et les mots que vous utilisez le plus fréquemment. C'est un moyen de voir les thèmes principaux de votre journal. **Cliquez sur un mot ou un tag dans un nuage pour lancer immédiatement une recherche sur ce terme !**
 
-Q : Que se passe-t-il quand je clique sur un résultat de recherche ?
+Q : Comment ajouter une tâche sans quitter la note que je lis ?
+**R :** Affichez le panneau TODO (`F4`), faites un clic droit sur son titre et choisissez « Ajouter une tâche @@TODO ». La tâche est ajoutée à la note d'aujourd'hui.
+
+Q : Que se passe-t-il quand je double-clique sur un résultat de recherche ?
 **R :** L'application ouvre la note correspondante et positionne le curseur **directement à la ligne** où l'occurrence a été trouvée. C'est un moyen ultra-rapide de retrouver le contexte exact d'une information.
 
 ### Sauvegarde et Sécurité
@@ -1176,7 +1224,7 @@ Voici une liste des principales bibliothèques Python qui animent le projet Blue
 ---
 
 
-*Ce manuel a été rédigé pour la version V5.2.0 de BlueNotebook.*
+*Ce manuel a été rédigé pour la version V5.2.1 de BlueNotebook.*
 
 Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le [site du développeur](https://github.com/lephotographelibre/BlueNotebook/issues).
 

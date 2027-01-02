@@ -84,6 +84,7 @@ Ce paquet contient la logique fondamentale de l'application, sans aucune dépend
 *   **`file_handler.py` (`FileHandler`)**: Fournit des méthodes statiques pour lire et écrire des fichiers, garantissant un encodage UTF-8.
 *   **`markdown_parser.py` (`MarkdownParser`)**: Encapsule la bibliothèque `markdown` pour convertir le texte Markdown en HTML.
 *   **`tag_indexer.py` (`TagIndexer`)** et **`word_indexer.py` (`WordIndexer`)**: Composants cruciaux pour la fonctionnalité de recherche. Ils opèrent de manière asynchrone (via `QRunnable`) pour scanner le répertoire du journal, extraire les tags (`@@tag`) et les mots, et générer des fichiers d'index (`index_tags.json`, `index_words.json`).
+*   **`todo_manager.py`** : Logique des tâches, sans interface : passage de `@@TODO` à `@@DONE`, transformation d'un texte en tâches, ajout dans la section TODO d'une note. Une tâche n'est modifiée que si elle est identifiée sans doute possible.
 *   **`quote_fetcher.py` (`QuoteFetcher`)**: Récupère la "citation du jour" en scrappant le site `citations.ouest-france.fr`. Inclut un mécanisme de cache pour éviter les requêtes répétées.
 <!-- Word indexing and search removed in V3.1.1 -->
 #### `gui/` (Interface Graphique)
@@ -98,7 +99,10 @@ Ce paquet contient tous les widgets et fenêtres qui composent l'interface utili
 *   **`navigation.py` (`NavigationPanel`)**: Le panneau latéral gauche, qui contient le calendrier pour la navigation temporelle, le champ de recherche, et les nuages de tags et de mots.
 *   **`outline.py` (`OutlinePanel`)**: Affiche une arborescence cliquable des titres (H1, H2, etc.) du document en cours.
 *   **`preferences_dialog.py` (`PreferencesDialog`)**: Une fenêtre complexe permettant à l'utilisateur de personnaliser en détail l'apparence (thèmes, polices, couleurs) et le comportement de l'application.
-*   Autres widgets : `date_range_dialog.py` (pour les exports), `search_results_panel.py`, `tag_cloud.py`.
+*   **`search_results_panel.py` (`SearchResultsPanel`)** : La liste des résultats d'une recherche de tag ou des tâches, avec son menu contextuel. Elle est partagée par les panneaux Navigation et TODO.
+*   **`todo_panel.py` (`TodoPanel`)** : Le panneau TODO (`F4`), qui affiche toujours les tâches `@@TODO`.
+*   **`add_task_dialog.py` (`AddTaskDialog`)** : La saisie d'une nouvelle tâche. `MainWindow` choisit ensuite entre modifier la note ouverte, modifier le fichier ou créer la note du jour.
+*   Autres widgets : `date_range_dialog.py` (pour les exports), `tag_cloud.py`.
 
 #### `integrations/` (Services Externes)
 
@@ -153,7 +157,8 @@ L'application est construite sur un ensemble de bibliothèques Python robustes e
     *   **Calendrier** : Met en évidence les jours où une note a été écrite, permettant un accès direct.
     *   **Nuages de Mots et de Tags** : Générés à partir des index, ils offrent une vue d'ensemble des thèmes récurrents du journal. Un clic sur un terme lance une recherche.
     *   **Recherche Plein Texte** : Le champ de recherche permet de trouver des tags dans tout le journal. Les résultats s'affichent avec leur contexte et un clic sur un résultat ouvre le fichier correspondant directement à la bonne ligne.
-*   **Panneaux Modulables** : Les panneaux de Navigation, Plan et Aperçu peuvent être affichés ou masqués (via des boutons ou les touches `F5`-`F7`) pour créer un espace de travail personnalisé.
+*   **Gestion des Tâches** : Une tâche est une ligne contenant `@@TODO`. Elle se crée depuis une sélection (`Ctrl+Shift+T`) ou depuis le panneau TODO, et se termine avec « ✅ Terminé », qui la passe à `@@DONE` et coche sa case. La note est alors enregistrée et l'index reconstruit en arrière-plan, une seule indexation à la fois. Seules les notes à la racine du journal sont indexées.
+*   **Panneaux Modulables** : Les panneaux TODO, Notes, Navigation, Plan, Lecteur et Aperçu peuvent être affichés ou masqués (via des boutons ou les touches `F4`-`F9`) pour créer un espace de travail personnalisé.
 
 ### 4.3. Intégrations Externes
 

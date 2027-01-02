@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="Icono de BlueNotebook" class="header-icon">
-            Ayuda en línea - BlueNotebook V5.2.0</h1>
+            Ayuda en línea - BlueNotebook V5.2.1</h1>
     </header>
 
 <div class="main-container">
@@ -292,7 +292,11 @@
                     <li><a href="#discogs-album">9.10 Álbum de música — Metadatos de Discogs</a></li>
                 </ul>
             </li>
-            <li><a href="#recherche-avancee">10. Búsqueda y navegación avanzadas</a></li>
+            <li><a href="#recherche-avancee">10. Búsqueda y navegación avanzadas</a>
+                <ul>
+                    <li><a href="#taches-todo">Gestión de las tareas TODO</a></li>
+                </ul>
+            </li>
             <li><a href="#menus">11. Recorrido por los menús</a></li>
             <li><a href="#exportation-fichiers">12. Exportación de archivos</a>
                 <ul>
@@ -399,7 +403,12 @@
         <h3>La nota del día</h3>
         <p>En cada inicio, BlueNotebook busca en la carpeta de su diario un archivo correspondiente a la fecha del día, con un nombre en formato <code>AAAAMMDD.md</code> (por ejemplo, <code>20250920.md</code>). Si el archivo existe, lo abre automáticamente. Si no, le presenta una página nueva en blanco, lista para convertirse en la entrada del día.</p>
         <h3>Guardar</h3>
-        <p>Al guardar (<code>Archivo > Guardar en el diario</code> o <code>Ctrl+S</code>), el contenido original de la nota del día se sobrescribe por completo con lo que hay en ese momento en el editor. ¡Tenga cuidado con esta opción!</p>
+        <p>Al guardar (<code>Archivo > Guardar en el diario</code> o <code>Ctrl+S</code>), el resultado depende del documento mostrado:</p>
+        <ul>
+            <li><strong>Nota ya guardada:</strong> el archivo se sustituye de inmediato por el contenido del editor.</li>
+            <li><strong>Documento nuevo, sin nota del día:</strong> se guarda como nota del día.</li>
+            <li><strong>Documento nuevo, cuando la nota del día ya existe:</strong> BlueNotebook le propone <strong>añadirlo al final</strong> de esa nota, <strong>reemplazar</strong> la nota o cancelar. «Reemplazar» borra el contenido de la nota del día, incluidas sus tareas.</li>
+        </ul>
     </section>
 
     <section id="templates">
@@ -412,7 +421,8 @@
             <li><strong>Crear un archivo en blanco:</strong> para empezar con una página en blanco.</li>
             <li><strong>Usar una plantilla:</strong> una lista desplegable presenta todas las plantillas disponibles (archivos <code>.md</code>) de la carpeta <code>resources/templates/</code>. Al elegir una plantilla, la nota nueva se rellena con su contenido.</li>
         </ul>
-        <p><strong>Nota:</strong> las plantillas incluidas están en francés y en inglés. Puede crear las suyas en español como se explica a continuación.</p>
+        <p>Para la nota del día, la plantilla propuesta por defecto depende del idioma de la aplicación: <code>[es-ES]default.md</code> en español, <code>[Fr]Page_Journal_Standard.md</code> en francés y <code>[en-US]default.md</code> en inglés.</p>
+        <p><strong>Nota:</strong> las demás plantillas incluidas están en francés o en inglés. Puede crear las suyas en español como se explica a continuación.</p>
 
         <h3>Crear sus propias plantillas</h3>
         <p>¿Usa a menudo la misma estructura de nota? ¡Conviértala en plantilla!</p>
@@ -918,20 +928,59 @@
             <li><strong>De forma predeterminada</strong>, si no se ha hecho ninguna búsqueda, este panel muestra la lista de tareas <code>@@TODO</code> con el título «✔ Lista de tareas @@TODO».</li>
             <li>En cuanto se <strong>inicia una búsqueda</strong>, el título pasa a ser «🔍 Resultados de la búsqueda» y el panel muestra los resultados correspondientes.</li>
             <li>Si vuelve a buscar la etiqueta <code>@@TODO</code>, el título vuelve a ser «✔ Lista de tareas @@TODO».</li>
+            <li>La búsqueda mostrada se conserva cuando se actualiza el índice. Vacíe el campo de búsqueda para volver a las tareas <code>@@TODO</code>.</li>
         </ul>
         <p><strong>Interacción:</strong> haga doble clic en una línea de resultado para abrir la nota correspondiente <strong>directamente en la línea correcta</strong> en el editor.</p>
-        <p><strong>Completar una tarea:</strong> cuando la lista muestra las tareas <code>@@TODO</code>, haga clic derecho en una tarea y elija <strong>«✅ Hecho»</strong>. En la nota, <code>@@TODO</code> se sustituye por <code>@@DONE</code> y la tarea desaparece de la lista. Si la línea empieza con una casilla, esta se marca: <code>- [ ] @@TODO Comprar pan</code> pasa a ser <code>- [x] @@DONE Comprar pan</code>.</p>
-        <ul>
-            <li>Si la nota está abierta en el editor, se guarda de inmediato. Si contiene cambios sin guardar, se le pide confirmación, porque se guardará toda la nota.</li>
-            <li>Si la nota está abierta, <code>Ctrl+Z</code> deshace la sustitución; guarde después la nota para conservar el cambio.</li>
-            <li>Si la tarea se ha modificado o eliminado mientras tanto, no se cambia nada: un mensaje le avisa y la lista se actualiza.</li>
-            <li>Para encontrar las tareas completadas, busque la etiqueta <code>@@DONE</code>.</li>
-        </ul>
-        <p><strong>Panel TODO (<code>F4</code>):</strong> este panel muestra siempre las tareas <code>@@TODO</code> y funciona como la lista anterior: doble clic para abrir la nota, clic derecho para completar una tarea, clic en un encabezado de columna para ordenar, clic en el título para actualizar el índice. Una tarea completada desde cualquiera de los dos paneles desaparece de ambas listas.</p>
         <p><strong>Actualizar el índice:</strong> puede volver a indexar las etiquetas manualmente haciendo clic en:</p>
         <ul>
             <li>El título principal del panel: <strong>«Navegación del diario»</strong>.</li>
             <li>El título del panel de resultados: <strong>«✔ Lista de tareas @@TODO»</strong> o <strong>«🔍 Resultados de la búsqueda»</strong>.</li>
+        </ul>
+
+        <h3 id="taches-todo">Gestión de las tareas TODO</h3>
+        <p>Una tarea es simplemente una línea de una nota del diario que contiene la etiqueta <code>@@TODO</code>. Pasa por cuatro etapas:</p>
+        <table>
+            <thead>
+                <tr><th>Etapa</th><th>Acción</th><th>Línea en la nota</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Crear</strong></td><td>Con el teclado, desde una selección o desde el panel TODO</td><td><code>- [ ] @@TODO Comprar pan</code></td></tr>
+                <tr><td><strong>Seguir</strong></td><td>Panel TODO (<code>F4</code>) o lista del panel «Navegación»</td><td>Sin cambios</td></tr>
+                <tr><td><strong>Completar</strong></td><td>Clic derecho en la tarea > «✅ Hecho»</td><td><code>- [x] @@DONE Comprar pan</code></td></tr>
+                <tr><td><strong>Encontrar</strong></td><td>Búsqueda de la etiqueta <code>@@DONE</code> en el panel «Navegación»</td><td>Sin cambios</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Panel TODO (<code>F4</code>):</strong> este panel muestra siempre las tareas <code>@@TODO</code>. Una tarea añadida o completada se actualiza en este panel y en la lista de tareas del panel «Navegación».</p>
+        <ul>
+            <li><strong>Doble clic en una tarea:</strong> abre la nota en la línea correcta.</li>
+            <li><strong>Pasar el ratón sobre una tarea:</strong> muestra el nombre de la nota.</li>
+            <li><strong>Clic derecho en una tarea:</strong> propone «✅ Hecho» y «Añadir una tarea @@TODO».</li>
+            <li><strong>Clic derecho en el título o en una zona vacía:</strong> propone «Añadir una tarea @@TODO».</li>
+            <li><strong>Clic en un encabezado de columna:</strong> ordena la lista.</li>
+            <li><strong>Clic en el título:</strong> actualiza el índice.</li>
+        </ul>
+        <p><strong>Crear una tarea con el teclado:</strong> escriba <code>@@TODO</code> seguido del texto en una nota del diario y guárdela (<code>Ctrl+S</code>); después, haga clic en el título del panel TODO para actualizar la lista. La casilla <code>- [ ]</code> es opcional. Las notas de la carpeta <code>notes/</code> no se tienen en cuenta.</p>
+        <p><strong>Convertir un texto en tarea (<code>Ctrl+Shift+T</code>):</strong> en una nota del diario, seleccione una o varias palabras, haga clic derecho y elija <strong>«Convertir en tarea TODO»</strong> (o <code>Insertar &gt; Convertir en tarea TODO</code>). La línea <code>- [ ] @@TODO texto seleccionado</code> se añade después de la última tarea de la sección <code># TODO</code> de la nota abierta. El texto original permanece en su sitio.</p>
+        <ul>
+            <li>Si la selección abarca varias líneas, cada línea no vacía se convierte en una tarea.</li>
+            <li>Si la nota no tiene sección TODO, se crea debajo del título que contiene la fecha o, en su defecto, al principio de la nota.</li>
+            <li>La nota se guarda de inmediato y la tarea aparece en el panel TODO. Si la nota contiene cambios sin guardar, se le pide confirmación.</li>
+            <li><code>Ctrl+Z</code> deshace la adición; guarde después la nota para conservar el cambio.</li>
+            <li>La acción solo se aplica a las notas del diario: aparece desactivada para las notas de la carpeta <code>notes/</code>, para un documento nuevo que nunca se ha guardado y cuando no hay nada seleccionado.</li>
+        </ul>
+        <p><strong>Añadir una tarea desde el panel TODO:</strong> haga clic derecho en el título del panel TODO, en una zona vacía de la lista o en una tarea, y elija <strong>«Añadir una tarea @@TODO»</strong>. Escriba el texto de la tarea después de <code>@@TODO</code> y acepte. La tarea se añade a la sección <code># TODO</code> de la nota de <strong>hoy</strong>, aunque haya otra nota abierta.</p>
+        <ul>
+            <li>Si la nota del día no existe, se crea con la plantilla por defecto, sin cambiar la nota mostrada. Si se muestra un documento nuevo aún sin guardar, este se convierte en la nota del día, con la tarea.</li>
+            <li>Si la nota del día está abierta con cambios sin guardar, se le pide confirmación, porque se guardará toda la nota.</li>
+            <li><code>Ctrl+Z</code> solo deshace la adición si la nota del día está abierta en el editor.</li>
+        </ul>
+        <p><strong>Completar una tarea:</strong> cuando la lista muestra las tareas <code>@@TODO</code>, haga clic derecho en una tarea y elija <strong>«✅ Hecho»</strong>. En la nota, <code>@@TODO</code> se sustituye por <code>@@DONE</code> y la tarea desaparece de la lista. Si la línea empieza con una casilla, esta se marca: <code>- [ ] @@TODO Comprar pan</code> pasa a ser <code>- [x] @@DONE Comprar pan</code>.</p>
+        <ul>
+            <li>Si la línea contiene varias etiquetas <code>@@TODO</code>, solo se sustituye la de la tarea elegida. La casilla solo se marca con la última.</li>
+            <li>Si la nota está abierta en el editor, se guarda de inmediato. Si contiene cambios sin guardar, se le pide confirmación, porque se guardará toda la nota.</li>
+            <li>Si la nota está abierta, <code>Ctrl+Z</code> deshace la sustitución; guarde después la nota para conservar el cambio.</li>
+            <li>Si la tarea se ha modificado o eliminado mientras tanto, no se cambia nada: un mensaje le avisa y la lista se actualiza.</li>
+            <li>Para encontrar las tareas completadas, busque la etiqueta <code>@@DONE</code>.</li>
         </ul>
 
         <h3>Búsqueda de texto completo en el diario</h3>
@@ -974,7 +1023,7 @@ Archivo
 ├── Nuevo (Ctrl+N): crea un archivo nuevo, en blanco o a partir de una plantilla.
 ├── Abrir... (Ctrl+O): abre un archivo (Markdown, EPUB, PDF) y lo muestra en el panel adecuado (editor o lector).
 ├── ---
-├── Guardar en el diario (Ctrl+S): guarda la nota en el directorio del diario.
+├── Guardar en el diario (Ctrl+S): guarda la nota en el directorio del diario. Para un documento nuevo, si la nota del día ya existe, propone añadirlo al final o reemplazarla.
 ├── Guardar como plantilla...: guarda el documento actual como una plantilla nueva reutilizable.
 ├── Guardar como... (Ctrl+Shift+S): guarda la nota actual en un archivo nuevo de su elección.
 ├── ---
@@ -1034,7 +1083,8 @@ Insertar
 ├── Tabla
 ├── Cita
 ├── ---
-├── Etiqueta (@@): inserta una etiqueta `@@` o convierte la selección en etiqueta.
+├── Etiqueta (@@): inserta una etiqueta `@@` o convierte la selección en etiqueta (`proyecto casa` pasa a ser `@@proyecto_casa`).
+├── Convertir en tarea TODO (Ctrl+Shift+T): añade la selección a la sección TODO de la nota del diario.
 ├── Marca de hora: inserta la hora actual (HH:MM).
 ├── ---
 └── Emoji: abre un submenú para insertar emojis.
@@ -1299,6 +1349,7 @@ Ayuda
                 <tr><td>Buscar en el diario...</td><td><code>Ctrl+R</code></td></tr>
                 <tr><td>Negrita</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Insertar una imagen</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Convertir la selección en tarea TODO</td><td><code>Ctrl+Shift+T</code></td></tr>
                 <tr><td>Mostrar/Ocultar los detalles de las notas</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Abrir la ayuda en línea</td><td><code>Ctrl+H</code></td></tr>
                 <tr><td>Mostrar/Ocultar panel TODO</td><td><code>F4</code></td></tr>
@@ -1364,6 +1415,9 @@ Ayuda
 
             <dt>P: ¿Para qué sirve la «Nube de etiquetas»?</dt>
             <dd><strong>R:</strong> Le muestra las etiquetas que usa con más frecuencia. Es una forma de ver los temas principales de su diario. <strong>¡Haga clic en una etiqueta de la nube para buscarla de inmediato!</strong></dd>
+
+            <dt>P: ¿Cómo añado una tarea sin salir de la nota que estoy leyendo?</dt>
+            <dd><strong>R:</strong> Muestre el panel TODO (<code>F4</code>), haga clic derecho en su título y elija «Añadir una tarea @@TODO». La tarea se añade a la nota de hoy.</dd>
 
             <dt>P: ¿Qué ocurre cuando hago doble clic en un resultado de búsqueda?</dt>
             <dd><strong>R:</strong> La aplicación abre la nota correspondiente y coloca el cursor <strong>directamente en la línea</strong> donde se ha encontrado la coincidencia. Es una forma rapidísima de recuperar el contexto exacto de una información.</dd>
@@ -1535,7 +1589,7 @@ Ayuda
 
     <footer>
         <hr>
-        <p><em>Este manual se ha redactado para la versión V5.2.0 de BlueNotebook.</em></p>
+        <p><em>Este manual se ha redactado para la versión V5.2.1 de BlueNotebook.</em></p>
 
         <p>Si encuentra errores o fallos, puede notificarlos en el <a href="https://github.com/lephotographelibre/BlueNotebook/issues">sitio del desarrollador</a>.</p>
         <p>BlueNotebook es un software libre distribuido bajo los términos de la <a href="https://www.gnu.org/licenses/gpl-3.0.html">Licencia Pública General de GNU v3</a>.</p>

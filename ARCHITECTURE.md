@@ -46,6 +46,7 @@ bluenotebook/
 │   ├── tag_cloud.py                # TagCloudPanel : nuage de tags visuel
 │   ├── search_results_panel.py     # Résultats de recherche par tag
 │   ├── todo_panel.py               # TodoPanel : liste permanente des tâches @@TODO
+│   ├── add_task_dialog.py          # AddTaskDialog : saisie d'une nouvelle tâche @@TODO
 │   ├── shortcuts_dialog.py         # ShortcutsDialog : tableau des raccourcis clavier
 │   ├── epub_reader_panel.py        # Lecteur EPUB intégré (QWebEngineView + epub://)
 │   ├── pdf_viewer.py               # Lecteur PDF intégré (PyMuPDF)
@@ -87,7 +88,7 @@ bluenotebook/
     ├── icons/                      # Icônes PNG/ICO
     ├── images/                     # Logos UI
     ├── themes/                     # 14 thèmes JSON (Brique, Turquoise, Dark…)
-    ├── templates/                  # Templates Markdown nouvelles notes ([Fr]…, [en-US]…)
+    ├── templates/                  # Templates Markdown nouvelles notes ([Fr]…, [en-US]…, [es-ES]…)
     ├── css_preview/                # CSS rendu prévisualisation (default_preview.css)
     ├── css_pdf/                    # CSS export PDF (default_pdf.css, theme-minimaliste.css)
     └── html/                       # Documentation aide (online_help.html/md, aide_en_ligne.html/md, ayuda_en_linea.html/md)

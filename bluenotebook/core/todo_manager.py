@@ -14,19 +14,30 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-Recherche d'une tâche @@TODO dans le texte d'une note et passage à @@DONE, sans interface."""
+Ajout d'une tâche @@TODO dans une note, recherche et passage à @@DONE, sans interface."""
 
 import io
 import re
 from pathlib import Path
 
-from .tag_indexer import iter_line_tags
+from .tag_indexer import LIST_MARKER_PATTERN, iter_line_tags
 
 TODO_TAG = "@@TODO"
 DONE_TAG = "@@DONE"
 
 # Case vide en début d'élément de liste ; le groupe 1 est l'espace à cocher
 EMPTY_CHECKBOX_PATTERN = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+\[( )\]\s")
+
+HEADING_PATTERN = re.compile(r"^ {0,3}#{1,6}\s+(.*?)\s*$")
+RULE_PATTERN = re.compile(r"^ {0,3}([-*_])(?:\s*\1){2,}\s*$")
+FENCE_PATTERN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+LIST_ITEM_PATTERN = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
+YEAR_PATTERN = re.compile(r"\b\d{4}\b")
+SECTION_RULE = "_" * 62  # même trait que dans les modèles
+
+
+class AlreadyTaskError(Exception):
+    """Le texte sélectionné contient déjà @@TODO ou @@DONE."""
 
 
 class TaskNotFoundError(Exception):
@@ -100,3 +111,186 @@ def complete_task_in_file(file_path, line_number, context):
     for start, end, new_text in reversed(find_task_edits(text, line_number, context)):
         text = text[:start] + new_text + text[end:]
     path.write_bytes(text.encode("utf-8"))
+
+
+def build_task_lines(selected_text):
+    """
+    Transforme un texte sélectionné en tâches, une par ligne non vide.
+
+    Les puces, numéros, cases à cocher et dièses de titre en début de ligne sont
+    retirés. Les lignes sans lettre ni chiffre (traits, puces seules) sont ignorées.
+
+    :raises AlreadyTaskError: si le texte contient déjà @@TODO ou @@DONE.
+    """
+    tasks = []
+    # splitlines reconnaît aussi les séparateurs de lignes de Qt (U+2029, U+2028)
+    for line in selected_text.splitlines():
+        if any(tag in (TODO_TAG, DONE_TAG) for tag, _, _ in iter_line_tags(line)):
+            raise AlreadyTaskError()
+        text = LIST_MARKER_PATTERN.sub("", line)
+        text = re.sub(r"^\s*#{1,6}\s+", "", text)
+        text = _comparable(text)
+        if any(char.isalnum() for char in text):
+            tasks.append(f"- [ ] {TODO_TAG} {text}")
+    return tasks
+
+
+def _clean_input(text):
+    """Met une saisie sur une ligne et retire la puce et le @@TODO de début."""
+    line = " ".join(text.splitlines())
+    line = LIST_MARKER_PATTERN.sub("", line).strip()
+    for tag, _, match in iter_line_tags(line):
+        if tag == TODO_TAG and match.start() == 0:
+            line = line[match.end() :].strip()
+        break
+    return line
+
+
+def has_task_text(text):
+    """Indique si une saisie contient du texte, en dehors du @@TODO de début."""
+    return any(char.isalnum() for char in _clean_input(text))
+
+
+def build_task_line(text):
+    """
+    Transforme une saisie en une seule tâche.
+
+    :raises AlreadyTaskError: si le texte contient encore @@TODO ou @@DONE.
+    """
+    return build_task_lines(_clean_input(text))[0]
+
+
+def insert_tasks(text, tasks):
+    """Renvoie le texte d'une note avec les tâches ajoutées à sa section TODO."""
+    start, end, new_text = find_task_insertion(text, tasks)
+    return text[:start] + new_text + text[end:]
+
+
+def add_tasks_to_file(file_path, tasks):
+    """
+    Ajoute des tâches dans le fichier d'une note, en gardant ses fins de ligne.
+
+    :raises OSError, UnicodeDecodeError: si la note ne peut pas être lue ou écrite.
+    """
+    path = Path(file_path)
+    text = path.read_bytes().decode("utf-8")
+    has_crlf = "\r\n" in text
+    text = insert_tasks(text.replace("\r\n", "\n"), tasks)
+    if has_crlf:
+        text = text.replace("\n", "\r\n")
+    path.write_bytes(text.encode("utf-8"))
+
+
+def find_task_insertion(text, tasks):
+    """
+    Prépare l'ajout de tâches dans la section TODO d'une note.
+
+    Les tâches sont placées après la dernière de la section. Sans section TODO, elle
+    est créée sous le titre contenant la date, ou à défaut au début de la note.
+
+    :param text: texte de la note, avec des fins de ligne « \\n ».
+    :param tasks: lignes renvoyées par build_task_lines.
+    :return: remplacement (début, fin, nouveau texte), pour MarkdownEditor.apply_edits.
+    """
+    lines = text.split("\n")
+    block = "\n".join(tasks)
+    plain = _lines_outside_code(lines)
+
+    for index, line in enumerate(lines):
+        if plain[index] and _is_todo_heading(line):
+            break
+    else:
+        return _build_new_section(lines, block)
+
+    last = _find_last_item(lines, plain, index)
+    if last is not None:
+        position = _line_end(lines, last)
+        return position, position, f"\n{block}"
+
+    # Section vide : une ligne vide sépare les tâches du titre et de la suite
+    position = _line_end(lines, index)
+    has_text_below = index + 1 < len(lines) and lines[index + 1].strip()
+    return position, position, f"\n\n{block}" + ("\n" if has_text_below else "")
+
+
+def _lines_outside_code(lines):
+    """Indique pour chaque ligne si elle est hors d'un bloc de code."""
+    outside = []
+    fence = None
+    for line in lines:
+        match = FENCE_PATTERN.match(line)
+        outside.append(fence is None and not match)
+        if not match:
+            continue
+        marker = match.group(1)
+        if fence is None:
+            fence = marker
+        elif marker.startswith(fence) and not line[match.end() :].strip():
+            fence = None
+    return outside
+
+
+def _is_todo_heading(line):
+    """Reconnaît « # TODO », quels que soient le niveau, la casse et la décoration."""
+    match = HEADING_PATTERN.match(line)
+    return bool(match) and re.sub(r"[\W_]", "", match.group(1)).casefold() == "todo"
+
+
+def _find_last_item(lines, plain, heading_index):
+    """Dernière ligne du dernier élément de liste de la section, ou None."""
+    last = None
+    for index in range(heading_index + 1, len(lines)):
+        line = lines[index]
+        if plain[index]:
+            if HEADING_PATTERN.match(line) or RULE_PATTERN.match(line):
+                break
+            if LIST_ITEM_PATTERN.match(line):
+                last = index
+                continue
+        # Suite de l'élément : ligne collée à la précédente
+        if last == index - 1 and line.strip():
+            last = index
+    return last
+
+
+def _build_new_section(lines, block):
+    """Prépare la création de la section TODO."""
+    index = 0
+    while index < len(lines) and _is_blank_or_rule(lines[index]):
+        index += 1
+
+    title = HEADING_PATTERN.match(lines[index]) if index < len(lines) else None
+    section = f"# TODO\n\n{block}"
+    if title and YEAR_PATTERN.search(title.group(1)):
+        # Sous la date, et sous le trait qui la suit dans les modèles
+        after_title = index
+        index += 1
+        while index < len(lines) and _is_blank_or_rule(lines[index]):
+            if lines[index].strip():
+                after_title = index
+            index += 1
+        position = _line_end(lines, after_title)
+        next_index = after_title + 1
+        has_text_below = next_index < len(lines) and lines[next_index].strip()
+        prefix, suffix = "\n\n", "\n" if has_text_below else ""
+    else:
+        position = 0
+        index = 0
+        prefix, suffix = "", "\n\n"
+
+    rest = [line for line in lines[index:] if line.strip()]
+    if not rest:
+        return position, position, prefix + section
+    if not HEADING_PATTERN.match(rest[0]) and not RULE_PATTERN.match(rest[0]):
+        # Un trait évite que le texte qui suit se retrouve dans la section TODO
+        section += f"\n\n{SECTION_RULE}"
+    return position, position, prefix + section + suffix
+
+
+def _is_blank_or_rule(line):
+    return not line.strip() or bool(RULE_PATTERN.match(line))
+
+
+def _line_end(lines, index):
+    """Position de la fin de la ligne dans le texte, avant son saut de ligne."""
+    return sum(len(line) + 1 for line in lines[:index]) + len(lines[index])

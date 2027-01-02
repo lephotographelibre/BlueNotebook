@@ -30,6 +30,7 @@ class TodoPanel(QWidget):
     file_open_requested = pyqtSignal(str, int)
     task_done_requested = pyqtSignal(str, int, str)
     refresh_requested = pyqtSignal()
+    add_task_requested = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -37,6 +38,7 @@ class TodoPanel(QWidget):
         self.task_list.item_selected.connect(self.file_open_requested.emit)
         self.task_list.task_done_requested.connect(self.task_done_requested.emit)
         self.task_list.refresh_requested.connect(self.refresh_requested.emit)
+        self.task_list.add_task_requested.connect(self.add_task_requested.emit)
         self.clear()
 
     def setup_ui(self):
@@ -45,6 +47,7 @@ class TodoPanel(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
 
         self.task_list = SearchResultsPanel()
+        self.task_list.offers_add_task = True
         # Titre en forme d'onglet, comme les autres panneaux
         self.task_list.label.setStyleSheet(
             """
@@ -66,6 +69,10 @@ class TodoPanel(QWidget):
     def update_tasks(self, tasks: list):
         """Affiche les tâches : liste de (date, texte, nom de la note, ligne)."""
         self.task_list.update_results(tasks, TODO_TAG)
+
+    def set_add_task_enabled(self, enabled: bool):
+        """Active « Ajouter une tâche », possible seulement avec un journal ouvert."""
+        self.task_list.add_task_enabled = enabled
 
     def clear(self):
         """Vide la liste des tâches."""

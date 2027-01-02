@@ -62,7 +62,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/lephotographelibre/BlueNotebook.git
-        tag: v5.2.0
+        tag: v5.2.1
       #- type: dir
       #  path: ..
 

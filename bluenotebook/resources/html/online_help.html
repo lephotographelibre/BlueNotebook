@@ -237,7 +237,7 @@
     <header>
         <h1>
             <img src="../images/bluenotebook_256-x256_fond_blanc.png" alt="BlueNotebook Icon" class="header-icon">
-            Online Help - BlueNotebook V5.2.0</h1>
+            Online Help - BlueNotebook V5.2.1</h1>
     </header>
 
 <div class="main-container">
@@ -292,7 +292,11 @@
                     <li><a href="#discogs-album">9.10 Music Album — Metadata via Discogs</a></li>
                 </ul>
             </li>
-            <li><a href="#advanced-search">10. Advanced Search and Navigation</a></li>
+            <li><a href="#advanced-search">10. Advanced Search and Navigation</a>
+                <ul>
+                    <li><a href="#taches-todo">Managing TODO Tasks</a></li>
+                </ul>
+            </li>
             <li><a href="#menus">11. Exploring the Menus</a></li>
             <li><a href="#file-export">12. File Export</a>
                 <ul>
@@ -380,7 +384,7 @@
             <li><strong>The HTML Preview (<code>F5</code>):</strong> Displays the final rendering of your text, formatted in real time.</li>
             <li><strong>The Reader (<code>F8</code>):</strong> A dedicated panel for reading documents (EPUB, PDF).</li>
         </ul>
-        <p>Just below the main menu bar, a <strong>panel toolbar</strong> allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in <code>Preferences > Panels</code> are opened. The keyboard shortcuts (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) are also functional.</p>
+        <p>Just below the main menu bar, a <strong>panel toolbar</strong> allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in <code>Preferences > Panels</code> are opened. The keyboard shortcuts (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>, <code>F9</code>) are also functional.</p>
 
         <p>The <strong>status bar</strong>, located at the very bottom of the window, is a valuable source of information. From left to right, you will find:</p>
         <ul>
@@ -399,9 +403,11 @@
         <h3>The Note of the Day</h3>
         <p>At each launch, BlueNotebook checks your journal folder. It looks for a file corresponding to the current date, named according to the format <code>YYYYMMDD.md</code> (for example, <code>20250920.md</code>). If this file exists, it opens it automatically. Otherwise, it presents you with a new blank page, ready to become the entry of the day.</p>
         <h3>Saving</h3>
-        <p>The save action (<code>File > Save</code> or <code>Ctrl+S</code>) the original content of the note of the day will be completely overwritten and replaced by what is currently in the editor. Be careful with this option!</li>
-                </ul>
-            </li>
+        <p>The save action (<code>File > Save in Journal</code> or <code>Ctrl+S</code>) depends on the displayed document:</p>
+        <ul>
+            <li><strong>Note that has already been saved:</strong> the file is immediately replaced by the content of the editor.</li>
+            <li><strong>New document, no note for today:</strong> it is saved as today's note.</li>
+            <li><strong>New document, when today's note already exists:</strong> BlueNotebook offers to <strong>append</strong> it to that note, to <strong>replace</strong> the note or to cancel. "Replace" erases the content of today's note, including its tasks.</li>
         </ul>
     </section>
 
@@ -415,6 +421,7 @@
             <li><strong>Create a blank file:</strong> To start with a blank page.</li>
             <li><strong>Use a template:</strong> A drop-down list presents you with all the available templates (<code>.md</code> files) in the <code>resources/templates/</code> folder. By choosing a template, your new note will be pre-filled with its content.</li>
         </ul>
+        <p>For the daily note, the template offered by default follows the application language: <code>[Fr]Page_Journal_Standard.md</code> in French, <code>[en-US]default.md</code> in English and <code>[es-ES]default.md</code> in Spanish.</p>
 
         <h3>Creating your own templates</h3>
         <p>Do you have a note structure that you use often? Turn it into a template!</p>
@@ -921,22 +928,61 @@
             <li><strong>By default</strong>, if no search has been performed, this panel displays the list of <code>@@TODO</code> tasks with the title "✔ @@TODO Task List".</li>
             <li>As soon as a <strong>search is launched</strong>, the title becomes "🔍 Search Results" and the panel displays the corresponding results.</li>
             <li>If you search for the <code>@@TODO</code> tag again, the title switches back to "✔ @@TODO Task List".</li>
+            <li>The displayed search is kept when the index is refreshed. Clear the search field to return to the <code>@@TODO</code> tasks.</li>
         </ul>
-        <p><strong>Interaction:</strong> Click on a result line to open the corresponding note <strong>directly to the right line</strong> in the editor!</p>
-        <p><strong>Completing a task:</strong> when the list displays the <code>@@TODO</code> tasks, right-click a task and choose <strong>"✅ Done"</strong>. In the note, <code>@@TODO</code> is replaced by <code>@@DONE</code> and the task disappears from the list. If the line starts with a checkbox, the box is ticked: <code>- [ ] @@TODO Buy some bread</code> becomes <code>- [x] @@DONE Buy some bread</code>.</p>
-        <ul>
-            <li>If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.</li>
-            <li>If the note is open, <code>Ctrl+Z</code> undoes the replacement; then save the note to keep it undone.</li>
-            <li>If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.</li>
-            <li>To find completed tasks, search for the <code>@@DONE</code> tag.</li>
-        </ul>
-        <p><strong>TODO panel (<code>F4</code>):</strong> this panel always displays the <code>@@TODO</code> tasks and behaves like the list above: double-click to open the note, right-click to complete a task, click a column header to sort, click the title to refresh the index. A task completed from either panel disappears from both lists.</p>
+        <p><strong>Interaction:</strong> Double-click a result line to open the corresponding note <strong>directly to the right line</strong> in the editor!</p>
         <p><strong>Refreshing the index:</strong> For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
             <ul>
                 <li>The main title of the panel: <strong>"Journal Navigation"</strong>.</li>
                 <li>The title of the results panel: <strong>"✔ @@TODO Task List"</strong> or <strong>"🔍 Search Results"</strong>.</li>
             </ul>
         </p>
+
+        <h3 id="taches-todo">Managing TODO Tasks</h3>
+        <p>A task is simply a line of a journal note that contains the <code>@@TODO</code> tag. It goes through four steps:</p>
+        <table>
+            <thead>
+                <tr><th>Step</th><th>Action</th><th>Line in the note</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Create</strong></td><td>By typing, from a selection or from the TODO panel</td><td><code>- [ ] @@TODO Buy some bread</code></td></tr>
+                <tr><td><strong>Track</strong></td><td>TODO panel (<code>F4</code>), or list in the Navigation panel</td><td>Unchanged</td></tr>
+                <tr><td><strong>Complete</strong></td><td>Right-click the task > "✅ Done"</td><td><code>- [x] @@DONE Buy some bread</code></td></tr>
+                <tr><td><strong>Find again</strong></td><td>Search for the <code>@@DONE</code> tag in the Navigation panel</td><td>Unchanged</td></tr>
+            </tbody>
+        </table>
+        <p><strong>TODO panel (<code>F4</code>):</strong> this panel always displays the <code>@@TODO</code> tasks. A task that is added or completed is updated in this panel and in the task list of the Navigation panel.</p>
+        <ul>
+            <li><strong>Double-click a task:</strong> opens the note at the right line.</li>
+            <li><strong>Hover over a task:</strong> shows the name of the note.</li>
+            <li><strong>Right-click a task:</strong> offers "✅ Done" and "Add a @@TODO task".</li>
+            <li><strong>Right-click the title or an empty area:</strong> offers "Add a @@TODO task".</li>
+            <li><strong>Click a column header:</strong> sorts the list.</li>
+            <li><strong>Click the title:</strong> refreshes the index.</li>
+        </ul>
+        <p><strong>Creating a task by typing:</strong> write <code>@@TODO</code> followed by the text in a journal note and save it (<code>Ctrl+S</code>), then click the title of the TODO panel to refresh the list. The <code>- [ ]</code> checkbox is optional. Notes in the <code>notes/</code> folder are not taken into account.</p>
+        <p><strong>Turning text into a task (<code>Ctrl+Shift+T</code>):</strong> in a journal note, select one or more words, then right-click and choose <strong>"Turn into TODO Task"</strong> (or <code>Insert &gt; Turn into TODO Task</code>). The line <code>- [ ] @@TODO selected text</code> is added after the last task of the <code># TODO</code> section of the open note. The original text stays in place.</p>
+        <ul>
+            <li>If the selection covers several lines, each non-empty line becomes a task.</li>
+            <li>If the note has no TODO section, one is created under the heading containing the date, or otherwise at the beginning of the note.</li>
+            <li>The note is saved immediately and the task appears in the TODO panel. If the note contains unsaved changes, you are asked to confirm.</li>
+            <li><code>Ctrl+Z</code> undoes the addition; then save the note to keep it undone.</li>
+            <li>The action only applies to journal notes: it is greyed out for notes in the <code>notes/</code> folder, for a new document that has never been saved and when nothing is selected.</li>
+        </ul>
+        <p><strong>Adding a task from the TODO panel:</strong> right-click the title of the TODO panel, an empty area of the list or a task, then choose <strong>"Add a @@TODO task"</strong>. Type the task text after <code>@@TODO</code> and confirm. The task is added to the <code># TODO</code> section of <strong>today's</strong> note, even if another note is open.</p>
+        <ul>
+            <li>If today's note does not exist, it is created with the default template, without changing the displayed note. If a new document that has not been saved yet is displayed, it becomes today's note, with the task.</li>
+            <li>If today's note is open with unsaved changes, you are asked to confirm, because the whole note will be saved.</li>
+            <li><code>Ctrl+Z</code> only undoes the addition if today's note is open in the editor.</li>
+        </ul>
+        <p><strong>Completing a task:</strong> when the list displays the <code>@@TODO</code> tasks, right-click a task and choose <strong>"✅ Done"</strong>. In the note, <code>@@TODO</code> is replaced by <code>@@DONE</code> and the task disappears from the list. If the line starts with a checkbox, the box is ticked: <code>- [ ] @@TODO Buy some bread</code> becomes <code>- [x] @@DONE Buy some bread</code>.</p>
+        <ul>
+            <li>If the line contains several <code>@@TODO</code> tags, only the one of the chosen task is replaced. The box is only ticked with the last one.</li>
+            <li>If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.</li>
+            <li>If the note is open, <code>Ctrl+Z</code> undoes the replacement; then save the note to keep it undone.</li>
+            <li>If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.</li>
+            <li>To find completed tasks, search for the <code>@@DONE</code> tag.</li>
+        </ul>
 
         <h3>Full-Text Search in the Journal</h3>
         <p>To find a word or phrase anywhere in the journal, not just a tag, use the field with the magnifying glass in the center of the toolbar. Type your text and press <strong>Enter</strong>: the search window opens with the results.</p>
@@ -978,7 +1024,7 @@ File
 ├── New... (Ctrl+N): Creates a new file, offering a blank document or a template.
 ├── Open... (Ctrl+O): Opens a file (Markdown, EPUB, PDF) and displays it in the appropriate panel (editor or reader).
 ├── ---
-├── Save in Journal (Ctrl+S): Saves the note in the journal directory.
+├── Save in Journal (Ctrl+S): Saves the note in the journal directory. For a new document, if today's note already exists, offers to append to it or replace it.
 ├── Save as Template...: Saves the current document as a new reusable template.
 ├── Save as... (Ctrl+Shift+S): Saves the current note in a new file of your choice.
 ├── ---
@@ -1038,7 +1084,8 @@ Insert
 ├── Table
 ├── Quote
 ├── ---
-├── Tag (@@): Inserts a `@@` tag or transforms the selection into a tag.
+├── Tag (@@): Inserts a `@@` tag or transforms the selection into a tag (`home project` becomes `@@home_project`).
+├── Turn into TODO Task (Ctrl+Shift+T): Adds the selection to the TODO section of the journal note.
 ├── Time: Inserts the current time (HH:MM).
 ├── ---
 └── Emoji: Opens a submenu to insert emojis.
@@ -1308,6 +1355,7 @@ Help
                 <tr><td>Bold</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Show/Hide details (Notes Panel)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insert image</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Turn selection into a TODO task</td><td><code>Ctrl+Shift+T</code></td></tr>
                 <tr><td>Open the online help</td><td><code>Ctrl+H</code></td></tr>
                 <tr><td>Toggle TODO panel</td><td><code>F4</code></td></tr>
                 <tr><td>Toggle preview</td><td><code>F5</code></td></tr>
@@ -1375,7 +1423,10 @@ Help
             <dt>Q: What are the "Tag/Word Clouds" for?</dt>
             <dd><strong>A:</strong> They show you the tags and words you use most frequently. It's a way to see the main themes of your journal. <strong>Click on a word or a tag in a cloud to immediately launch a search for that term!</strong></dd>
 
-            <dt>Q: What happens when I click on a search result?</dt>
+            <dt>Q: How do I add a task without leaving the note I am reading?</dt>
+            <dd><strong>A:</strong> Show the TODO panel (<code>F4</code>), right-click its title and choose "Add a @@TODO task". The task is added to today's note.</dd>
+
+            <dt>Q: What happens when I double-click a search result?</dt>
             <dd><strong>A:</strong> The application opens the corresponding note and positions the cursor <strong>directly at the line</strong> where the occurrence was found. It's an ultra-fast way to find the exact context of a piece of information.</dd>
         </dl>
 
@@ -1545,7 +1596,7 @@ Help
 
     <footer>
         <hr>
-        <p><em>This manual was written for BlueNotebook V5.2.0.</em></p>
+        <p><em>This manual was written for BlueNotebook V5.2.1.</em></p>
 
         <p>If you encounter errors or malfunctions, you can notify them on the <a href="https://github.com/lephotographelibre/BlueNotebook/issues">developer's site</a>.</p>
         <p>BlueNotebook is free software distributed under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3</a>.</p>

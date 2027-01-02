@@ -917,6 +917,9 @@ class MarkdownEditor(QWidget):
         text = self.get_text()
         visible_cursor = self.text_edit.textCursor()
         anchor, position = visible_cursor.anchor(), visible_cursor.position()
+        selection_start = visible_cursor.selectionStart()
+        new_anchor, new_position = anchor, position
+        cursor_top = self.text_edit.cursorRect().top()
         scrollbar = self.text_edit.verticalScrollBar()
         scroll_value = scrollbar.value()
 
@@ -929,14 +932,27 @@ class MarkdownEditor(QWidget):
             edit_cursor.setPosition(qt_start)
             edit_cursor.setPosition(qt_end, QTextCursor.KeepAnchor)
             edit_cursor.insertText(new_text)
+
+            # Décaler la sélection si le texte ajouté ou retiré est avant elle
+            shift = len(new_text.encode("utf-16-le")) // 2 - (qt_end - qt_start)
+            if qt_end < anchor or qt_end == anchor == selection_start:
+                new_anchor += shift
+            if qt_end < position or qt_end == position == selection_start:
+                new_position += shift
         edit_cursor.endEditBlock()
 
         visible_cursor = self.text_edit.textCursor()
-        if (visible_cursor.anchor(), visible_cursor.position()) != (anchor, position):
-            visible_cursor.setPosition(anchor)
-            visible_cursor.setPosition(position, QTextCursor.KeepAnchor)
+        if (visible_cursor.anchor(), visible_cursor.position()) != (
+            new_anchor,
+            new_position,
+        ):
+            visible_cursor.setPosition(new_anchor)
+            visible_cursor.setPosition(new_position, QTextCursor.KeepAnchor)
             self.text_edit.setTextCursor(visible_cursor)
+        # Garder le texte à la même hauteur si des lignes ont été ajoutées au-dessus
         scrollbar.setValue(scroll_value)
+        moved = self.text_edit.cursorRect().top() - cursor_top
+        scrollbar.setValue(scroll_value + moved)
 
     def show_context_menu(self, position):
         """Affiche le menu contextuel personnalisé."""
@@ -963,6 +979,8 @@ class MarkdownEditor(QWidget):
         self.menu_stylesheet = menu_stylesheet
 
         # Ajouter un séparateur pour distinguer les actions standard des nôtres
+        menu.addSeparator()
+        menu.addAction(self.main_window.add_todo_action)
         menu.addSeparator()
 
         # --- Création des menus personnalisés ---

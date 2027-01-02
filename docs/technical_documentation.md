@@ -82,6 +82,7 @@ This package contains the fundamental logic of the application, with no dependen
 *   **`file_handler.py` (`FileHandler`)**: Provides static methods for reading and writing files, ensuring UTF-8 encoding.
 *   **`markdown_parser.py` (`MarkdownParser`)**: Wraps the `markdown` library to convert Markdown text to HTML.
 *   **`tag_indexer.py` (`TagIndexer`)** and **`word_indexer.py` (`WordIndexer`)**: Crucial components for the search functionality. They operate asynchronously (via `QRunnable`) to scan the journal directory, extract tags (`@@tag`) and words, and generate index files (`index_tags.json`, `index_words.json`).
+*   **`todo_manager.py`**: Task logic, without any interface: switching `@@TODO` to `@@DONE`, turning text into tasks, adding them to the TODO section of a note. A task is only modified if it can be identified without doubt.
 *   **`quote_fetcher.py` (`QuoteFetcher`)**: Retrieves the "quote of the day" by scraping the `citations.ouest-france.fr` website. Includes a caching mechanism to avoid repeated requests.
 <!-- Word indexing and search removed in V3.1.1 -->
 #### `gui/` (Graphical Interface)
@@ -96,7 +97,10 @@ This package contains all the widgets and windows that make up the user interfac
 *   **`navigation.py` (`NavigationPanel`)**: The left-side panel, which contains the calendar for time-based navigation, the search field, and tag and word clouds.
 *   **`outline.py` (`OutlinePanel`)**: Displays a clickable tree of the current document's headings (H1, H2, etc.).
 *   **`preferences_dialog.py` (`PreferencesDialog`)**: A complex window allowing the user to customize the appearance (themes, fonts, colors) and behavior of the application in detail.
-*   Other widgets: `date_range_dialog.py` (for exports), `search_results_panel.py`, `tag_cloud.py`.
+*   **`search_results_panel.py` (`SearchResultsPanel`)**: The list of tag search results or tasks, with its context menu. It is shared by the Navigation and TODO panels.
+*   **`todo_panel.py` (`TodoPanel`)**: The TODO panel (`F4`), which always displays the `@@TODO` tasks.
+*   **`add_task_dialog.py` (`AddTaskDialog`)**: Input of a new task. `MainWindow` then decides whether to edit the open note, edit the file or create today's note.
+*   Other widgets: `date_range_dialog.py` (for exports), `tag_cloud.py`.
 
 #### `integrations/` (External Services)
 
@@ -151,7 +155,8 @@ The application is built on a set of robust and proven Python libraries.
     *   **Calendar**: Highlights days where a note was written, allowing direct access.
     *   **Word and Tag Clouds**: Generated from the indexes, they provide an overview of the journal's recurring themes. Clicking on a term initiates a search.
     *   **Full-Text Search**: The search field allows finding tags throughout the entire journal. Results are displayed with their context, and clicking a result opens the corresponding file directly to the correct line.
-*   **Modular Panels**: The Navigation, Outline, and Preview panels can be shown or hidden (via buttons or the `F5`-`F7` keys) to create a personalized workspace.
+*   **Task Management**: A task is a line containing `@@TODO`. It is created from a selection (`Ctrl+Shift+T`) or from the TODO panel, and completed with "✅ Done", which switches it to `@@DONE` and ticks its checkbox. The note is then saved and the index rebuilt in the background, one indexing at a time. Only the notes at the root of the journal are indexed.
+*   **Modular Panels**: The TODO, Notes, Navigation, Outline, Reader, and Preview panels can be shown or hidden (via buttons or the `F4`-`F9` keys) to create a personalized workspace.
 
 ### 4.3. External Integrations
 
