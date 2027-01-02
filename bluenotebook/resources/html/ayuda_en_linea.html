@@ -921,6 +921,14 @@
             <li>Si vuelve a buscar la etiqueta <code>@@TODO</code>, el título vuelve a ser «✔ Lista de tareas @@TODO».</li>
         </ul>
         <p><strong>Interacción:</strong> haga doble clic en una línea de resultado para abrir la nota correspondiente <strong>directamente en la línea correcta</strong> en el editor.</p>
+        <p><strong>Convertir un texto en tarea (<code>Ctrl+Shift+T</code>):</strong> en una nota del diario, seleccione una o varias palabras, haga clic derecho y elija <strong>«Convertir en tarea TODO»</strong> (o <code>Insertar &gt; Convertir en tarea TODO</code>). La línea <code>- [ ] @@TODO texto seleccionado</code> se añade después de la última tarea de la sección <code># TODO</code> de la nota abierta. El texto original permanece en su sitio.</p>
+        <ul>
+            <li>Si la selección abarca varias líneas, cada línea no vacía se convierte en una tarea.</li>
+            <li>Si la nota no tiene sección TODO, se crea debajo del título que contiene la fecha o, en su defecto, al principio de la nota.</li>
+            <li>La nota se guarda de inmediato y la tarea aparece en el panel TODO. Si la nota contiene cambios sin guardar, se le pide confirmación.</li>
+            <li><code>Ctrl+Z</code> deshace la adición; guarde después la nota para conservar el cambio.</li>
+            <li>La acción solo se aplica a las notas del diario: aparece desactivada para las notas de la carpeta <code>notes/</code>, para un documento nuevo que nunca se ha guardado y cuando no hay nada seleccionado.</li>
+        </ul>
         <p><strong>Completar una tarea:</strong> cuando la lista muestra las tareas <code>@@TODO</code>, haga clic derecho en una tarea y elija <strong>«✅ Hecho»</strong>. En la nota, <code>@@TODO</code> se sustituye por <code>@@DONE</code> y la tarea desaparece de la lista. Si la línea empieza con una casilla, esta se marca: <code>- [ ] @@TODO Comprar pan</code> pasa a ser <code>- [x] @@DONE Comprar pan</code>.</p>
         <ul>
             <li>Si la nota está abierta en el editor, se guarda de inmediato. Si contiene cambios sin guardar, se le pide confirmación, porque se guardará toda la nota.</li>
@@ -1036,6 +1044,7 @@ Insertar
 ├── Cita
 ├── ---
 ├── Etiqueta (@@): inserta una etiqueta `@@` o convierte la selección en etiqueta.
+├── Convertir en tarea TODO (Ctrl+Shift+T): añade la selección a la sección TODO de la nota del diario.
 ├── Marca de hora: inserta la hora actual (HH:MM).
 ├── ---
 └── Emoji: abre un submenú para insertar emojis.
@@ -1300,6 +1309,7 @@ Ayuda
                 <tr><td>Buscar en el diario...</td><td><code>Ctrl+R</code></td></tr>
                 <tr><td>Negrita</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Insertar una imagen</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Convertir la selección en tarea TODO</td><td><code>Ctrl+Shift+T</code></td></tr>
                 <tr><td>Mostrar/Ocultar los detalles de las notas</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Abrir la ayuda en línea</td><td><code>Ctrl+H</code></td></tr>
                 <tr><td>Mostrar/Ocultar panel TODO</td><td><code>F4</code></td></tr>

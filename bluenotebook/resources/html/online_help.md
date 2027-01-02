@@ -590,6 +590,14 @@ The search results panel is always visible in the navigation panel, just below t
 
 **Interaction:** Click on a result line to open the corresponding note **directly to the right line** in the editor!
 
+**Turning text into a task (`Ctrl+Shift+T`):** in a journal note, select one or more words, then right-click and choose **"Turn into TODO Task"** (or `Insert > Turn into TODO Task`). The line `- [ ] @@TODO selected text` is added after the last task of the `# TODO` section of the open note. The original text stays in place.
+
+- If the selection covers several lines, each non-empty line becomes a task.
+- If the note has no TODO section, one is created under the heading containing the date, or otherwise at the beginning of the note.
+- The note is saved immediately and the task appears in the TODO panel. If the note contains unsaved changes, you are asked to confirm.
+- `Ctrl+Z` undoes the addition; then save the note to keep it undone.
+- The action only applies to journal notes: it is greyed out for notes in the `notes/` folder, for a new document that has never been saved and when nothing is selected.
+
 **Completing a task:** when the list displays the `@@TODO` tasks, right-click a task and choose **"✅ Done"**. In the note, `@@TODO` is replaced by `@@DONE` and the task disappears from the list. If the line starts with a checkbox, the box is ticked: `- [ ] @@TODO Buy some bread` becomes `- [x] @@DONE Buy some bread`.
 
 - If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.
@@ -705,6 +713,7 @@ Here is a visual guide to all the features accessible from the menu bar.
     ├── Quote
     ├── ---
     ├── Tag (@@): Inserts a `@@` tag or transforms the selection into a tag.
+    ├── Turn into TODO Task (Ctrl+Shift+T): Adds the selection to the TODO section of the journal note.
     ├── Time: Inserts the current time (HH:MM).
     ├── ---
     └── Emoji: Opens a submenu to insert emojis.
@@ -1007,6 +1016,7 @@ The location depends on your operating system:
 | Bold | `Ctrl+B` |
 | Show/Hide details (Notes Panel) | `Ctrl+M` |
 | Insert image | `Ctrl+Shift+I` |
+| Turn selection into a TODO task | `Ctrl+Shift+T` |
 | Open the online help | `Ctrl+H` |
 | Toggle TODO panel | `F4` |
 | Toggle preview | `F5` |

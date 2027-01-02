@@ -924,6 +924,14 @@
             <li>If you search for the <code>@@TODO</code> tag again, the title switches back to "✔ @@TODO Task List".</li>
         </ul>
         <p><strong>Interaction:</strong> Click on a result line to open the corresponding note <strong>directly to the right line</strong> in the editor!</p>
+        <p><strong>Turning text into a task (<code>Ctrl+Shift+T</code>):</strong> in a journal note, select one or more words, then right-click and choose <strong>"Turn into TODO Task"</strong> (or <code>Insert &gt; Turn into TODO Task</code>). The line <code>- [ ] @@TODO selected text</code> is added after the last task of the <code># TODO</code> section of the open note. The original text stays in place.</p>
+        <ul>
+            <li>If the selection covers several lines, each non-empty line becomes a task.</li>
+            <li>If the note has no TODO section, one is created under the heading containing the date, or otherwise at the beginning of the note.</li>
+            <li>The note is saved immediately and the task appears in the TODO panel. If the note contains unsaved changes, you are asked to confirm.</li>
+            <li><code>Ctrl+Z</code> undoes the addition; then save the note to keep it undone.</li>
+            <li>The action only applies to journal notes: it is greyed out for notes in the <code>notes/</code> folder, for a new document that has never been saved and when nothing is selected.</li>
+        </ul>
         <p><strong>Completing a task:</strong> when the list displays the <code>@@TODO</code> tasks, right-click a task and choose <strong>"✅ Done"</strong>. In the note, <code>@@TODO</code> is replaced by <code>@@DONE</code> and the task disappears from the list. If the line starts with a checkbox, the box is ticked: <code>- [ ] @@TODO Buy some bread</code> becomes <code>- [x] @@DONE Buy some bread</code>.</p>
         <ul>
             <li>If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.</li>
@@ -1040,6 +1048,7 @@ Insert
 ├── Quote
 ├── ---
 ├── Tag (@@): Inserts a `@@` tag or transforms the selection into a tag.
+├── Turn into TODO Task (Ctrl+Shift+T): Adds the selection to the TODO section of the journal note.
 ├── Time: Inserts the current time (HH:MM).
 ├── ---
 └── Emoji: Opens a submenu to insert emojis.
@@ -1309,6 +1318,7 @@ Help
                 <tr><td>Bold</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Show/Hide details (Notes Panel)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insert image</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Turn selection into a TODO task</td><td><code>Ctrl+Shift+T</code></td></tr>
                 <tr><td>Open the online help</td><td><code>Ctrl+H</code></td></tr>
                 <tr><td>Toggle TODO panel</td><td><code>F4</code></td></tr>
                 <tr><td>Toggle preview</td><td><code>F5</code></td></tr>

@@ -590,6 +590,14 @@ El panel de resultados siempre está visible en el panel «Navegación», justo 
 
 **Interacción:** haga doble clic en una línea de resultado para abrir la nota correspondiente **directamente en la línea correcta** en el editor.
 
+**Convertir un texto en tarea (`Ctrl+Shift+T`):** en una nota del diario, seleccione una o varias palabras, haga clic derecho y elija **«Convertir en tarea TODO»** (o `Insertar > Convertir en tarea TODO`). La línea `- [ ] @@TODO texto seleccionado` se añade después de la última tarea de la sección `# TODO` de la nota abierta. El texto original permanece en su sitio.
+
+- Si la selección abarca varias líneas, cada línea no vacía se convierte en una tarea.
+- Si la nota no tiene sección TODO, se crea debajo del título que contiene la fecha o, en su defecto, al principio de la nota.
+- La nota se guarda de inmediato y la tarea aparece en el panel TODO. Si la nota contiene cambios sin guardar, se le pide confirmación.
+- `Ctrl+Z` deshace la adición; guarde después la nota para conservar el cambio.
+- La acción solo se aplica a las notas del diario: aparece desactivada para las notas de la carpeta `notes/`, para un documento nuevo que nunca se ha guardado y cuando no hay nada seleccionado.
+
 **Completar una tarea:** cuando la lista muestra las tareas `@@TODO`, haga clic derecho en una tarea y elija **«✅ Hecho»**. En la nota, `@@TODO` se sustituye por `@@DONE` y la tarea desaparece de la lista. Si la línea empieza con una casilla, esta se marca: `- [ ] @@TODO Comprar pan` pasa a ser `- [x] @@DONE Comprar pan`.
 
 - Si la nota está abierta en el editor, se guarda de inmediato. Si contiene cambios sin guardar, se le pide confirmación, porque se guardará toda la nota.
@@ -705,6 +713,7 @@ Esta es una guía visual de todas las funciones accesibles desde la barra de men
     ├── Cita
     ├── ---
     ├── Etiqueta (@@): inserta una etiqueta `@@` o convierte la selección en etiqueta.
+    ├── Convertir en tarea TODO (Ctrl+Shift+T): añade la selección a la sección TODO de la nota del diario.
     ├── Marca de hora: inserta la hora actual (HH:MM).
     ├── ---
     └── Emoji: abre un submenú para insertar emojis.
@@ -1007,6 +1016,7 @@ La ubicación depende de su sistema operativo:
 | Buscar en el diario... | `Ctrl+R` |
 | Negrita | `Ctrl+B` |
 | Insertar una imagen | `Ctrl+Shift+I` |
+| Convertir la selección en tarea TODO | `Ctrl+Shift+T` |
 | Mostrar/Ocultar los detalles de las notas | `Ctrl+M` |
 | Abrir la ayuda en línea | `Ctrl+H` |
 | Mostrar/Ocultar panel TODO | `F4` |

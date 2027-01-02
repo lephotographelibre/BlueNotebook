@@ -590,6 +590,14 @@ Le panneau de résultats de recherche est toujours visible dans le panneau de na
 
 **Interaction :** Cliquez sur une ligne de résultat pour ouvrir la note correspondante **directement à la bonne ligne** dans l'éditeur !
 
+**Transformer un texte en tâche (`Ctrl+Shift+T`) :** dans une note du journal, sélectionnez un ou plusieurs mots, puis faites un clic droit et choisissez **« Transformer en tâche TODO »** (ou `Insérer > Transformer en tâche TODO`). La ligne `- [ ] @@TODO texte sélectionné` est ajoutée après la dernière tâche de la section `# TODO` de la note ouverte. Le texte d'origine reste en place.
+
+- Si la sélection couvre plusieurs lignes, chaque ligne non vide devient une tâche.
+- Si la note n'a pas de section TODO, elle est créée sous le titre contenant la date, ou à défaut au début de la note.
+- La note est enregistrée aussitôt et la tâche apparaît dans le panneau TODO. Si la note contient des modifications non enregistrées, une confirmation vous est demandée.
+- `Ctrl+Z` annule l'ajout ; enregistrez ensuite la note pour conserver cette annulation.
+- L'action est réservée aux notes du journal : elle est grisée pour les notes du dossier `notes/`, pour un nouveau document jamais enregistré et quand rien n'est sélectionné.
+
 **Terminer une tâche :** quand la liste affiche les tâches `@@TODO`, faites un clic droit sur une tâche puis choisissez **« ✅ Terminé »**. Dans la note, `@@TODO` est remplacé par `@@DONE` et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : `- [ ] @@TODO Acheter du pain` devient `- [x] @@DONE Acheter du pain`.
 
 - Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.
@@ -705,6 +713,7 @@ Voici un guide visuel de toutes les fonctionnalités accessibles depuis la barre
     ├── Citation
     ├── ---
     ├── Tag (@@) : Insère un tag `@@` ou transforme la sélection en tag.
+    ├── Transformer en tâche TODO (Ctrl+Shift+T) : Ajoute la sélection à la section TODO de la note du journal.
     ├── Heure : Insère l'heure actuelle (HH:MM).
     ├── ---
     └── Emoji : Ouvre un sous-menu pour insérer des emojis.
@@ -1007,6 +1016,7 @@ L'emplacement dépend de votre système d'exploitation :
 | Mettre en gras | `Ctrl+B` |
 | Afficher/Masquer les détails (Panneau Notes) | `Ctrl+M` |
 | Insérer une image | `Ctrl+Shift+I` |
+| Transformer la sélection en tâche TODO | `Ctrl+Shift+T` |
 | Ouvrir l'aide en ligne | `Ctrl+H` |
 | Basculer le panneau TODO | `F4` |
 | Basculer l'aperçu | `F5` |

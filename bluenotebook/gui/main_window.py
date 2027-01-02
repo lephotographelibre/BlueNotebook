@@ -95,9 +95,12 @@ from core.journal_restore_worker import JournalRestoreWorker
 from core.quote_fetcher import QuoteFetcher
 from core.todo_manager import (
     TODO_TAG,
+    AlreadyTaskError,
     TaskNotFoundError,
+    build_task_lines,
     complete_task_in_file,
     find_task_edits,
+    find_task_insertion,
 )
 
 from integrations.weather import get_weather_markdown
@@ -1232,6 +1235,17 @@ class MainWindow(QMainWindow):
             triggered=self.show_shortcuts,
         )
 
+        self.add_todo_action = QAction(
+            self.tr("Transformer en tâche TODO"),
+            self,
+            shortcut="Ctrl+Shift+T",
+            enabled=False,
+            statusTip=self.tr(
+                "Ajouter le texte sélectionné à la section TODO de la note du journal"
+            ),
+            triggered=self.add_selection_as_todo,
+        )
+
         self.insert_quote_day_action = QAction(
             self.tr("Citation du jour"),
             self,
@@ -1447,6 +1461,7 @@ class MainWindow(QMainWindow):
         insert_tag_action = QAction(self.tr("Tag (@@)"), self)
         insert_tag_action.triggered.connect(lambda: self.editor.format_text("tag"))
         insert_menu.addAction(insert_tag_action)
+        insert_menu.addAction(self.add_todo_action)
 
         insert_time_action = QAction(self.tr("Horodatage"), self)
         insert_time_action.triggered.connect(lambda: self.editor.format_text("time"))
@@ -1778,6 +1793,7 @@ class MainWindow(QMainWindow):
         )
         """Configuration des connexions de signaux"""
         self.editor.textChanged.connect(self.on_text_changed)
+        self.editor.text_edit.selectionChanged.connect(self._update_add_todo_action)
         self.editor.text_edit.verticalScrollBar().valueChanged.connect(
             self.sync_preview_scroll
         )
@@ -1909,6 +1925,7 @@ class MainWindow(QMainWindow):
 
     def update_title(self):
         """Mettre à jour le titre de la fenêtre"""
+        self._update_add_todo_action()  # la note ouverte a pu changer
         if self.current_file:
             filename = os.path.basename(self.current_file)
             self.file_label.setText(filename)
@@ -4367,6 +4384,69 @@ class MainWindow(QMainWindow):
             self._show_transient_save_status(self.tr("Tâche terminée"))
             self.start_initial_indexing()
 
+    def _is_journal_note_open(self) -> bool:
+        """Indique si la note ouverte est une entrée du journal (AAAAMMJJ.md)."""
+        if not self.current_file or not self.journal_directory:
+            return False
+        path = Path(self.current_file)
+        return (
+            re.fullmatch(r"[0-9]{8}\.md", path.name) is not None
+            and path.parent.resolve() == Path(self.journal_directory).resolve()
+        )
+
+    def _update_add_todo_action(self):
+        """Active l'action s'il y a une sélection dans une entrée du journal."""
+        self.add_todo_action.setEnabled(
+            self.editor.text_edit.textCursor().hasSelection()
+            and self._is_journal_note_open()
+        )
+
+    def add_selection_as_todo(self):
+        """Copie la sélection, en tâches @@TODO, dans la section TODO de la note."""
+        if not self._is_journal_note_open():
+            return
+
+        try:
+            tasks = build_task_lines(self.editor.text_edit.textCursor().selectedText())
+        except AlreadyTaskError:
+            QMessageBox.information(
+                self,
+                self.tr("Tâche TODO"),
+                self.tr(
+                    "La sélection contient déjà une tâche @@TODO ou @@DONE. "
+                    "Rien n'a été ajouté."
+                ),
+            )
+            return
+        if not tasks:
+            QMessageBox.information(
+                self,
+                self.tr("Tâche TODO"),
+                self.tr("La sélection ne contient pas de texte à ajouter."),
+            )
+            return
+
+        if self.is_modified and not self._confirm_save_with_task(
+            self.tr(
+                "Cette note contient des modifications non enregistrées. "
+                "Ajouter la tâche enregistrera toute la note. Continuer ?"
+            ),
+            self.tr("Ajouter et enregistrer"),
+        ):
+            return
+
+        if self._apply_edits_and_save(
+            [find_task_insertion(self.editor.get_text(), tasks)]
+        ):
+            if len(tasks) == 1:
+                message = self.tr("Tâche ajoutée à la section TODO")
+            else:
+                message = self.tr("{count} tâches ajoutées à la section TODO").format(
+                    count=len(tasks)
+                )
+            self._show_transient_save_status(message)
+            self.start_initial_indexing()
+
     def _is_open_in_editor(self, file_path: Path) -> bool:
         """Indique si ce fichier est la note ouverte dans l'éditeur."""
         if not self.current_file or not os.path.exists(self.current_file):
@@ -4381,16 +4461,25 @@ class MainWindow(QMainWindow):
         """
         edits = find_task_edits(self.editor.get_text(), line_number, context)
 
-        was_modified = self.is_modified
-        if was_modified and not self._confirm_task_completion():
+        if self.is_modified and not self._confirm_save_with_task(
+            self.tr(
+                "Cette note contient des modifications non enregistrées. "
+                "Terminer la tâche enregistrera toute la note. Continuer ?"
+            ),
+            self.tr("Terminer et enregistrer"),
+        ):
             return False
+        return self._apply_edits_and_save(edits)
 
+    def _apply_edits_and_save(self, edits) -> bool:
+        """Modifie la note ouverte et l'enregistre ; annule tout en cas d'échec."""
+        was_modified = self.is_modified
         self.editor.apply_edits(edits)
         self._save_to_file(self.current_file)
         if not self.is_modified:
             return True
 
-        # Échec déjà signalé par _save_to_file : remettre la tâche dans l'éditeur
+        # Échec déjà signalé par _save_to_file : remettre le texte d'origine
         self.editor.undo()
         self.is_modified = was_modified
         self.update_title()
@@ -4398,25 +4487,18 @@ class MainWindow(QMainWindow):
             self._set_file_label_color("gray")
         return False
 
-    def _confirm_task_completion(self) -> bool:
-        """Demande l'accord pour enregistrer toute la note avec la tâche terminée."""
+    def _confirm_save_with_task(self, question: str, accept_text: str) -> bool:
+        """Demande l'accord pour enregistrer toute la note avec la tâche modifiée."""
         msg_box = QMessageBox(self)
         msg_box.setIcon(QMessageBox.Question)
         msg_box.setWindowTitle(self.tr("Modifications non sauvegardées"))
-        msg_box.setText(
-            self.tr(
-                "Cette note contient des modifications non enregistrées. "
-                "Terminer la tâche enregistrera toute la note. Continuer ?"
-            )
-        )
-        complete_button = msg_box.addButton(
-            self.tr("Terminer et enregistrer"), QMessageBox.AcceptRole
-        )
+        msg_box.setText(question)
+        accept_button = msg_box.addButton(accept_text, QMessageBox.AcceptRole)
         cancel_button = msg_box.addButton(self.tr("Annuler"), QMessageBox.RejectRole)
-        msg_box.setDefaultButton(complete_button)
+        msg_box.setDefaultButton(accept_button)
         msg_box.setEscapeButton(cancel_button)
         msg_box.exec_()
-        return msg_box.clickedButton() is complete_button
+        return msg_box.clickedButton() is accept_button
 
     def _get_search_window(self):
         """Renvoie la fenêtre de recherche, créée au besoin (None sans journal)."""

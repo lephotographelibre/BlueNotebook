@@ -1,8 +1,16 @@
 ## V5.2.1 
 
-### Spanish template
+
+
+### 1-  Spanish template
 
 Quand l'application est en espagnol, le nouveau modèle [es-ES]default.md est maintenant proposé par défaut pour la note du jour. 
+
+### 2- Transformer en tâche TODO any string
+
+Dans l'éditeur, Sélectionne un ou plusieurs mots, puis fais un clic droit > « Transformer en tâche TODO », ou Ctrl+Shift+T, ou passe par le menu Insérer.
+
+- [ ] @@TODO texte s'ajoute après la dernière tâche de la section TODO de la note ouverte. La note est enregistrée et la tâche apparaît aussitôt dans le panneau TODO. Ton texte reste sélectionné, à la même hauteur à l'écran.
 
 ## V5.2.0 TODO management New features
 
@@ -76,6 +84,18 @@ Quand l'application est en espagnol, le nouveau modèle [es-ES]default.md est ma
 - Le choix du modèle suit la langue de l'application, même si cette langue n'est pas installée sur le système
 - Correction : créer une note avec un modèle depuis le panneau Notes passait les dates en français jusqu'au redémarrage, quelle que soit la langue
 - Aide en ligne FR, EN et ES mise à jour
+
+### 7 - Transformer une sélection en tâche TODO
+
+- Dans une note du journal, sélectionner un ou plusieurs mots puis clic droit > « Transformer en tâche TODO » (aussi dans le menu Insérer, raccourci `Ctrl+Shift+T`)
+- La ligne `- [ ] @@TODO texte` est ajoutée après la dernière tâche de la section TODO de la note ouverte. Le texte d'origine reste en place
+- Sélection de plusieurs lignes : une tâche par ligne non vide. Les puces, numéros, cases à cocher et `#` de début de ligne sont retirés
+- Pas de section TODO : elle est créée sous le titre contenant la date, ou à défaut au début de la note
+- La note est enregistrée et réindexée aussitôt, après confirmation si elle contient d'autres modifications. `Ctrl+Z` annule l'ajout
+- Seules les notes `AAAAMMJJ.md` à la racine du journal sont concernées : l'action est grisée dans le dossier `notes/` et pour un document jamais enregistré
+- Une sélection qui contient déjà `@@TODO` ou `@@DONE` n'est pas ajoutée, un message l'indique
+- Fichiers modifiés : bluenotebook/core/todo_manager.py, bluenotebook/gui/main_window.py et editor.py
+- Traductions et aide en ligne FR, EN et ES mises à jour
 
 
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216

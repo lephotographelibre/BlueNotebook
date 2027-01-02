@@ -926,6 +926,14 @@
             <li>Si vous recherchez à nouveau le tag <code>@@TODO</code>, le titre rebascule sur "✔ Liste des Tâches @@TODO".</li>
         </ul>
         <p><strong>Interaction :</strong> Cliquez sur une ligne de résultat pour ouvrir la note correspondante <strong>directement à la bonne ligne</strong> dans l'éditeur !</p>
+        <p><strong>Transformer un texte en tâche (<code>Ctrl+Shift+T</code>) :</strong> dans une note du journal, sélectionnez un ou plusieurs mots, puis faites un clic droit et choisissez <strong>« Transformer en tâche TODO »</strong> (ou <code>Insérer &gt; Transformer en tâche TODO</code>). La ligne <code>- [ ] @@TODO texte sélectionné</code> est ajoutée après la dernière tâche de la section <code># TODO</code> de la note ouverte. Le texte d'origine reste en place.</p>
+        <ul>
+            <li>Si la sélection couvre plusieurs lignes, chaque ligne non vide devient une tâche.</li>
+            <li>Si la note n'a pas de section TODO, elle est créée sous le titre contenant la date, ou à défaut au début de la note.</li>
+            <li>La note est enregistrée aussitôt et la tâche apparaît dans le panneau TODO. Si la note contient des modifications non enregistrées, une confirmation vous est demandée.</li>
+            <li><code>Ctrl+Z</code> annule l'ajout ; enregistrez ensuite la note pour conserver cette annulation.</li>
+            <li>L'action est réservée aux notes du journal : elle est grisée pour les notes du dossier <code>notes/</code>, pour un nouveau document jamais enregistré et quand rien n'est sélectionné.</li>
+        </ul>
         <p><strong>Terminer une tâche :</strong> quand la liste affiche les tâches <code>@@TODO</code>, faites un clic droit sur une tâche puis choisissez <strong>« ✅ Terminé »</strong>. Dans la note, <code>@@TODO</code> est remplacé par <code>@@DONE</code> et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : <code>- [ ] @@TODO Acheter du pain</code> devient <code>- [x] @@DONE Acheter du pain</code>.</p>
         <ul>
             <li>Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.</li>
@@ -1042,6 +1050,7 @@ Insérer
 ├── Citation
 ├── ---
 ├── Tag (@@) : Insère un tag `@@` ou transforme la sélection en tag.
+├── Transformer en tâche TODO (Ctrl+Shift+T) : Ajoute la sélection à la section TODO de la note du journal.
 ├── Heure : Insère l'heure actuelle (HH:MM).
 ├── ---
 └── Emoji : Ouvre un sous-menu pour insérer des emojis.
@@ -1311,6 +1320,7 @@ Aide
                 <tr><td>Mettre en gras</td><td><code>Ctrl+B</code></td></tr>
                 <tr><td>Afficher/Masquer les détails (Panneau Notes)</td><td><code>Ctrl+M</code></td></tr>
                 <tr><td>Insérer une image</td><td><code>Ctrl+Shift+I</code></td></tr>
+                <tr><td>Transformer la sélection en tâche TODO</td><td><code>Ctrl+Shift+T</code></td></tr>
                 <tr><td>Ouvrir l'aide en ligne</td><td><code>Ctrl+H</code></td></tr>
                 <tr><td>Basculer le panneau TODO</td><td><code>F4</code></td></tr>
                 <tr><td>Basculer l'aperçu</td><td><code>F5</code></td></tr>
