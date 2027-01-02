@@ -135,6 +135,52 @@ def build_task_lines(selected_text):
     return tasks
 
 
+def _clean_input(text):
+    """Met une saisie sur une ligne et retire la puce et le @@TODO de début."""
+    line = " ".join(text.splitlines())
+    line = LIST_MARKER_PATTERN.sub("", line).strip()
+    for tag, _, match in iter_line_tags(line):
+        if tag == TODO_TAG and match.start() == 0:
+            line = line[match.end() :].strip()
+        break
+    return line
+
+
+def has_task_text(text):
+    """Indique si une saisie contient du texte, en dehors du @@TODO de début."""
+    return any(char.isalnum() for char in _clean_input(text))
+
+
+def build_task_line(text):
+    """
+    Transforme une saisie en une seule tâche.
+
+    :raises AlreadyTaskError: si le texte contient encore @@TODO ou @@DONE.
+    """
+    return build_task_lines(_clean_input(text))[0]
+
+
+def insert_tasks(text, tasks):
+    """Renvoie le texte d'une note avec les tâches ajoutées à sa section TODO."""
+    start, end, new_text = find_task_insertion(text, tasks)
+    return text[:start] + new_text + text[end:]
+
+
+def add_tasks_to_file(file_path, tasks):
+    """
+    Ajoute des tâches dans le fichier d'une note, en gardant ses fins de ligne.
+
+    :raises OSError, UnicodeDecodeError: si la note ne peut pas être lue ou écrite.
+    """
+    path = Path(file_path)
+    text = path.read_bytes().decode("utf-8")
+    has_crlf = "\r\n" in text
+    text = insert_tasks(text.replace("\r\n", "\n"), tasks)
+    if has_crlf:
+        text = text.replace("\n", "\r\n")
+    path.write_bytes(text.encode("utf-8"))
+
+
 def find_task_insertion(text, tasks):
     """
     Prépare l'ajout de tâches dans la section TODO d'une note.

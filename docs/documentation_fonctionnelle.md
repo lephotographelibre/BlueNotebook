@@ -96,6 +96,25 @@ Ce niveau représente la capacité de l'application à aider l'utilisateur à or
     *   **Plan du document** (`F7`) : Affiche une vue hiérarchique des titres du document actuel, permettant de naviguer rapidement dans les notes longues et structurées.
 *   **Lecteur de Documents Intégré** : Le panneau lecteur (`F8`) permet d'afficher des documents EPUB et PDF à côté de l'éditeur, facilitant la prise de notes à partir de sources externes.
 
+#### Gestion des Tâches : le Cycle de Vie d'un TODO
+
+Une tâche est une simple ligne de la note contenant le tag `@@TODO`. Elle reste donc lisible et modifiable dans n'importe quel éditeur de texte.
+
+| Étape | Dans BlueNotebook | Ligne dans la note |
+|---|---|---|
+| **Créer** | Trois façons, décrites ci-dessous | `- [ ] @@TODO Acheter du pain` |
+| **Suivre** | Panneau TODO (`F4`) : toutes les tâches du journal. Un double-clic ouvre la note à la bonne ligne | *inchangée* |
+| **Terminer** | Clic droit sur la tâche > « ✅ Terminé » | `- [x] @@DONE Acheter du pain` |
+| **Retrouver** | Recherche du tag `@@DONE` dans le panneau de navigation | *inchangée* |
+
+**Trois façons de créer une tâche :**
+
+*   **Depuis un texte existant** : dans une note du journal, sélectionnez un ou plusieurs mots, puis clic droit > « Transformer en tâche TODO » (`Ctrl+Shift+T`). La tâche est ajoutée à la section TODO de la note ouverte, et le texte d'origine reste en place. Chaque ligne sélectionnée devient une tâche.
+*   **Depuis le panneau TODO** : clic droit > « Ajouter une tâche @@TODO ». La tâche est ajoutée à la note d'aujourd'hui, créée si besoin, même si vous lisez une autre note.
+*   **Au clavier** : écrivez `@@TODO` dans une note du journal et enregistrez-la, puis cliquez sur le titre du panneau TODO pour actualiser la liste.
+
+L'application enregistre la note et met à jour les listes après chaque ajout ou tâche terminée avec les menus. Si la note ouverte contient des modifications non enregistrées, une confirmation est d'abord demandée.
+
 #### Pistes d'Amélioration (Ce qui pourrait être ajouté)
 
 *   **Liens Bidirectionnels (Backlinks)** : La fonctionnalité phare des outils de "second cerveau" comme Obsidian ou Roam. Pour chaque note, afficher une section listant toutes les autres notes qui pointent vers elle.

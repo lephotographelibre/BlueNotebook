@@ -7,6 +7,8 @@
 [![Docker Pulls](https://img.shields.io/docker/pulls/jmdigne/bluenotebook?style=flat-square&logo=docker)](https://img.shields.io/docker/pulls/jmdigne/bluenotebook)
 
 
+[🇺🇸 🇬🇧 English](./README.md) | [🇫🇷 🇨🇦 Français](./README.fr.md) | [🇪🇸 Español](./README.es.md)
+
 BlueNotebook is a journaling and note-taking desktop application designed for users who appreciate the power and portability of Markdown, while benefiting from a rich graphical interface and advanced organizational tools. This document analyzes its features in four overlapping layers, from the basic writing tool to the knowledge management platform.
 
 ![BlueNotebook](docs/Screencopy/V4.2.5_MainPageEn.jpg)
@@ -58,7 +60,7 @@ This level covers the tools that allow for the creation of rich and structured n
     *   Create notes from predefined templates (`File > New...`).
     *   Save a current note as a new template (`File > Save as Template...`).
     *   Insert the content of a template anywhere in an existing note.
-    *   Use of dynamic placeholders like `{{date}}` and `{{timestamp}}`.
+    *   Use of dynamic placeholders like `{{date}}` and `{{horodatage}}`.
 *   **Attachment Management**: An "Attachment" function copies any file (PDF, document, etc.) into an `attachments/` folder in the journal and inserts a Markdown link, ensuring portability.
 *   **Rich External Integrations**: The "Integrations" menu allows enriching notes with dynamic content:
     *   **Maps**: Insertion of static maps from GPS coordinates or a GPX trace.
@@ -84,17 +86,42 @@ This level represents the application's ability to help the user organize, retri
     *   **Document Outline** (`F7`): Displays a hierarchical view of the current document's headings, allowing for quick navigation in long and structured notes.
 *   **Integrated Document Reader**: The reader panel (`F8`) allows displaying EPUB and PDF documents alongside the editor, facilitating note-taking from external sources.
 
+#### Task Management: the TODO Life Cycle
+
+A task is simply a line of a note containing the `@@TODO` tag, so it can be read and edited in any text editor.
+
+| Step | In BlueNotebook | Line in the note |
+|---|---|---|
+| **Create** | Three ways, described below | `- [ ] @@TODO Buy some bread` |
+| **Track** | TODO panel (`F4`): every task in the journal. Double-click to open the note at the right line | *unchanged* |
+| **Complete** | Right-click the task > "✅ Done" | `- [x] @@DONE Buy some bread` |
+| **Find again** | Search for the `@@DONE` tag in the navigation panel | *unchanged* |
+
+**Three ways to create a task:**
+
+*   **From existing text**: in a journal note, select one or more words, then right-click > "Turn into TODO Task" (`Ctrl+Shift+T`). The task is added to the TODO section of the open note, and the original text stays in place. Each selected line becomes a task.
+*   **From the TODO panel**: right-click > "Add a @@TODO task". The task is added to today's note, created if needed, even while you are reading another note.
+*   **By typing**: write `@@TODO` in a journal note and save it, then click the title of the TODO panel to refresh the list.
+
+The application saves the note and updates the lists each time you add or complete a task from the menus. If the open note contains unsaved changes, you are asked to confirm first.
+
  ---
 
  **BlueNotebook Documentation**
+
+[🇺🇸 🇬🇧 BlueNotebook Functional Documentation](./docs/functional_documentation_en.md)
 
 [🇺🇸 🇬🇧 BlueNotebook Technical Documentation](./docs/technical_documentation.md)
 
 [🇺🇸 🇬🇧 BlueNotebook Online Help](./bluenotebook/resources/html/online_help.md)
 
+[🇫🇷 🇨🇦 BlueNotebook Documentation Fonctionnelle](./docs/documentation_fonctionnelle.md)
+
 [🇫🇷 🇨🇦 BlueNotebook Documentation Technique](./docs/documentation_technique.md)
 
 [🇫🇷 🇨🇦 BlueNotebook Aide en ligne - French](./bluenotebook/resources/html/aide_en_ligne.md)
+
+[🇪🇸 BlueNotebook Documentación Funcional](./docs/documentacion_funcional_es.md)
 
 [🇪🇸 BlueNotebook Ayuda en línea - Spanish](./bluenotebook/resources/html/ayuda_en_linea.md)
 

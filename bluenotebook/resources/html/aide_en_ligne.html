@@ -292,7 +292,11 @@
                     <li><a href="#discogs-album">9.10 Album Musique — Métadonnées via Discogs</a></li>
                 </ul>
             </li>
-            <li><a href="#recherche-avancee">10. Recherche et Navigation Avancée</a></li>
+            <li><a href="#recherche-avancee">10. Recherche et Navigation Avancée</a>
+                <ul>
+                    <li><a href="#taches-todo">Gestion des Tâches TODO</a></li>
+                </ul>
+            </li>
             <li><a href="#menus">11. Exploration des Menus</a></li>
             <li><a href="#exportation-fichiers">12. Exportation de Fichiers</a>
                 <ul>
@@ -380,7 +384,7 @@
             <li><strong>L'Aperçu HTML (<code>F5</code>) :</strong> Affiche le rendu final de votre texte, mis en forme en temps réel.</li>
             <li><strong>Le Lecteur (<code>F8</code>) :</strong> Un panneau dédié à la lecture de documents (EPUB, PDF).</li>
         </ul>
-        <p>Juste sous la barre de menu principale, une <strong>barre d'outils des panneaux</strong> vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. Ouvrir ou fermer un panneau de cette façon ne vaut que pour la session en cours : au démarrage, ce sont les panneaux cochés dans <code>Préférences > Panneaux</code> qui s'ouvrent. Les raccourcis clavier (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>) sont également fonctionnels.</p>
+        <p>Juste sous la barre de menu principale, une <strong>barre d'outils des panneaux</strong> vous permet d'afficher ou de masquer rapidement ces panneaux à l'aide de boutons interrupteurs. Ouvrir ou fermer un panneau de cette façon ne vaut que pour la session en cours : au démarrage, ce sont les panneaux cochés dans <code>Préférences > Panneaux</code> qui s'ouvrent. Les raccourcis clavier (<code>F4</code>, <code>F5</code>, <code>F6</code>, <code>F7</code>, <code>F8</code>, <code>F9</code>) sont également fonctionnels.</p>
 
         <p>La <strong>barre de statut</strong>, située tout en bas de la fenêtre, est une source d'information précieuse. De gauche à droite, vous y trouverez :</p>
         <ul>
@@ -401,9 +405,11 @@
         <h3>La Note du Jour</h3>
         <p>À chaque lancement, BlueNotebook vérifie votre dossier de journal. Il cherche un fichier correspondant à la date du jour, nommé selon le format <code>AAAAMMJJ.md</code> (par exemple, <code>20250920.md</code>). Si ce fichier existe, il l'ouvre automatiquement. Sinon, il vous présente une nouvelle page vierge, prête à devenir l'entrée de la journée.</p>
         <h3>La Sauvegarde </h3>
-        <p>L'action de sauvegarde (<code>Fichier > Sauvegarder</code> ou <code>Ctrl+S</code>) le contenu original de la note du jour sera entièrement écrasé et remplacé par ce qui se trouve actuellement dans l'éditeur. Soyez prudent avec cette option !</li>
-                </ul>
-            </li>
+        <p>L'action de sauvegarde (<code>Fichier > Sauvegarder dans Journal</code> ou <code>Ctrl+S</code>) dépend du document affiché :</p>
+        <ul>
+            <li><strong>Note déjà enregistrée :</strong> le fichier est aussitôt remplacé par le contenu de l'éditeur.</li>
+            <li><strong>Nouveau document, sans note du jour :</strong> il est enregistré comme note du jour.</li>
+            <li><strong>Nouveau document, alors que la note du jour existe déjà :</strong> BlueNotebook vous propose de l'<strong>ajouter à la fin</strong> de cette note, de la <strong>remplacer</strong> ou d'annuler. « Remplacer » efface le contenu de la note du jour, y compris ses tâches.</li>
         </ul>
     </section>
 
@@ -924,8 +930,39 @@
             <li><strong>Par défaut</strong>, si aucune recherche n'a été effectuée, ce panneau affiche la liste des tâches <code>@@TODO</code> avec le titre "✔ Liste des Tâches @@TODO".</li>
             <li>Dès qu'une <strong>recherche est lancée</strong>, le titre devient "🔍 Résultats de la Recherche" et le panneau affiche les résultats correspondants.</li>
             <li>Si vous recherchez à nouveau le tag <code>@@TODO</code>, le titre rebascule sur "✔ Liste des Tâches @@TODO".</li>
+            <li>La recherche affichée est conservée quand l'index est actualisé. Videz le champ de recherche pour revenir aux tâches <code>@@TODO</code>.</li>
         </ul>
-        <p><strong>Interaction :</strong> Cliquez sur une ligne de résultat pour ouvrir la note correspondante <strong>directement à la bonne ligne</strong> dans l'éditeur !</p>
+        <p><strong>Interaction :</strong> Double-cliquez sur une ligne de résultat pour ouvrir la note correspondante <strong>directement à la bonne ligne</strong> dans l'éditeur !</p>
+        <p><strong>Rafraîchissement de l'index :</strong> Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
+            <ul>
+                <li>Le titre principal du panneau : <strong>"Navigation Journal"</strong>.</li>
+                <li>Le titre du panneau de résultats : <strong>"✔ Liste des Tâches @@TODO"</strong> ou <strong>"🔍 Résultats de la Recherche"</strong>.</li>
+            </ul>
+        </p>
+
+        <h3 id="taches-todo">Gestion des Tâches TODO</h3>
+        <p>Une tâche est une simple ligne d'une note du journal qui contient le tag <code>@@TODO</code>. Elle passe par quatre étapes :</p>
+        <table>
+            <thead>
+                <tr><th>Étape</th><th>Action</th><th>Ligne dans la note</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Créer</strong></td><td>Au clavier, depuis une sélection ou depuis le panneau TODO</td><td><code>- [ ] @@TODO Acheter du pain</code></td></tr>
+                <tr><td><strong>Suivre</strong></td><td>Panneau TODO (<code>F4</code>), ou liste du panneau de Navigation</td><td>Inchangée</td></tr>
+                <tr><td><strong>Terminer</strong></td><td>Clic droit sur la tâche > « ✅ Terminé »</td><td><code>- [x] @@DONE Acheter du pain</code></td></tr>
+                <tr><td><strong>Retrouver</strong></td><td>Recherche du tag <code>@@DONE</code> dans le panneau de Navigation</td><td>Inchangée</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Panneau TODO (<code>F4</code>) :</strong> ce panneau affiche toujours les tâches <code>@@TODO</code>. Une tâche ajoutée ou terminée est mise à jour dans ce panneau et dans la liste des tâches du panneau de Navigation.</p>
+        <ul>
+            <li><strong>Double-clic sur une tâche :</strong> ouvre la note à la bonne ligne.</li>
+            <li><strong>Passage de la souris sur une tâche :</strong> affiche le nom de la note.</li>
+            <li><strong>Clic droit sur une tâche :</strong> propose « ✅ Terminé » et « Ajouter une tâche @@TODO ».</li>
+            <li><strong>Clic droit sur le titre ou sur une zone vide :</strong> propose « Ajouter une tâche @@TODO ».</li>
+            <li><strong>Clic sur un en-tête de colonne :</strong> trie la liste.</li>
+            <li><strong>Clic sur le titre :</strong> actualise l'index.</li>
+        </ul>
+        <p><strong>Créer une tâche au clavier :</strong> écrivez <code>@@TODO</code> suivi du texte dans une note du journal et enregistrez-la (<code>Ctrl+S</code>), puis cliquez sur le titre du panneau TODO pour actualiser la liste. La case à cocher <code>- [ ]</code> est facultative. Les notes du dossier <code>notes/</code> ne sont pas prises en compte.</p>
         <p><strong>Transformer un texte en tâche (<code>Ctrl+Shift+T</code>) :</strong> dans une note du journal, sélectionnez un ou plusieurs mots, puis faites un clic droit et choisissez <strong>« Transformer en tâche TODO »</strong> (ou <code>Insérer &gt; Transformer en tâche TODO</code>). La ligne <code>- [ ] @@TODO texte sélectionné</code> est ajoutée après la dernière tâche de la section <code># TODO</code> de la note ouverte. Le texte d'origine reste en place.</p>
         <ul>
             <li>Si la sélection couvre plusieurs lignes, chaque ligne non vide devient une tâche.</li>
@@ -934,20 +971,20 @@
             <li><code>Ctrl+Z</code> annule l'ajout ; enregistrez ensuite la note pour conserver cette annulation.</li>
             <li>L'action est réservée aux notes du journal : elle est grisée pour les notes du dossier <code>notes/</code>, pour un nouveau document jamais enregistré et quand rien n'est sélectionné.</li>
         </ul>
+        <p><strong>Ajouter une tâche depuis le panneau TODO :</strong> faites un clic droit sur le titre du panneau TODO, sur une zone vide de la liste ou sur une tâche, puis choisissez <strong>« Ajouter une tâche @@TODO »</strong>. Saisissez le texte de la tâche après <code>@@TODO</code> et validez. La tâche est ajoutée à la section <code># TODO</code> de la note d'<strong>aujourd'hui</strong>, même si une autre note est ouverte.</p>
+        <ul>
+            <li>Si la note du jour n'existe pas, elle est créée avec le modèle par défaut, sans changer la note affichée. Si un nouveau document pas encore enregistré est affiché, il devient la note du jour, avec la tâche.</li>
+            <li>Si la note du jour est ouverte avec des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.</li>
+            <li><code>Ctrl+Z</code> annule l'ajout seulement si la note du jour est ouverte dans l'éditeur.</li>
+        </ul>
         <p><strong>Terminer une tâche :</strong> quand la liste affiche les tâches <code>@@TODO</code>, faites un clic droit sur une tâche puis choisissez <strong>« ✅ Terminé »</strong>. Dans la note, <code>@@TODO</code> est remplacé par <code>@@DONE</code> et la tâche disparaît de la liste. Si la ligne commence par une case à cocher, la case est cochée : <code>- [ ] @@TODO Acheter du pain</code> devient <code>- [x] @@DONE Acheter du pain</code>.</p>
         <ul>
+            <li>Si la ligne contient plusieurs <code>@@TODO</code>, seul celui de la tâche choisie est remplacé. La case n'est cochée qu'avec le dernier.</li>
             <li>Si la note est ouverte dans l'éditeur, elle est enregistrée aussitôt. Si elle contient des modifications non enregistrées, une confirmation vous est demandée, car toute la note sera enregistrée.</li>
             <li>Si la note est ouverte, <code>Ctrl+Z</code> annule le remplacement ; enregistrez ensuite la note pour conserver cette annulation.</li>
             <li>Si la tâche a été modifiée ou supprimée entre-temps, rien n'est changé : un message vous prévient et la liste est actualisée.</li>
             <li>Pour retrouver les tâches terminées, recherchez le tag <code>@@DONE</code>.</li>
         </ul>
-        <p><strong>Panneau TODO (<code>F4</code>) :</strong> ce panneau affiche toujours les tâches <code>@@TODO</code> et se comporte comme la liste ci-dessus : double-clic pour ouvrir la note, clic droit pour terminer une tâche, clic sur un en-tête de colonne pour trier, clic sur le titre pour actualiser l'index. Une tâche terminée depuis l'un des deux panneaux disparaît des deux listes.</p>
-        <p><strong>Rafraîchissement de l'index :</strong> Pour plus de commodité, vous pouvez relancer manuellement l'indexation des tags en cliquant directement sur :
-            <ul>
-                <li>Le titre principal du panneau : <strong>"Navigation Journal"</strong>.</li>
-                <li>Le titre du panneau de résultats : <strong>"✔ Liste des Tâches @@TODO"</strong> ou <strong>"🔍 Résultats de la Recherche"</strong>.</li>
-            </ul>
-        </p>
 
         <h3>Recherche Plein Texte dans le Journal</h3>
         <p>Pour retrouver un mot ou une expression dans tout le journal, et pas seulement un tag, utilisez le champ précédé d'une loupe, au centre de la barre d'outils. Saisissez votre texte puis appuyez sur <strong>Entrée</strong> : la fenêtre de recherche s'ouvre avec les résultats.</p>
@@ -989,7 +1026,7 @@ Fichier
 ├── Nouveau... (Ctrl+N) : Crée un nouveau fichier, en proposant un document vierge ou un modèle.
 ├── Ouvrir... (Ctrl+O) : Ouvre un fichier (Markdown, EPUB, PDF) et l'affiche dans le panneau approprié (éditeur ou lecteur).
 ├── ---
-├── Sauvegarder dans Journal (Ctrl+S) : Sauvegarde la note dans le répertoire du journal.
+├── Sauvegarder dans Journal (Ctrl+S) : Sauvegarde la note dans le répertoire du journal. Pour un nouveau document, si la note du jour existe déjà, propose de l'ajouter à la fin ou de la remplacer.
 ├── Sauvegarder comme Modèle... : Sauvegarde le document actuel comme un nouveau modèle réutilisable.
 ├── Sauvegarder sous... (Ctrl+Shift+S) : Enregistre la note actuelle dans un nouveau fichier de votre choix.
 ├── ---
@@ -1049,7 +1086,7 @@ Insérer
 ├── Tableau
 ├── Citation
 ├── ---
-├── Tag (@@) : Insère un tag `@@` ou transforme la sélection en tag.
+├── Tag (@@) : Insère un tag `@@` ou transforme la sélection en tag (`projet maison` devient `@@projet_maison`).
 ├── Transformer en tâche TODO (Ctrl+Shift+T) : Ajoute la sélection à la section TODO de la note du journal.
 ├── Heure : Insère l'heure actuelle (HH:MM).
 ├── ---
@@ -1388,7 +1425,10 @@ Aide
             <dt>Q : À quoi servent les "Nuages de Tags/Mots" ?</dt>
             <dd><strong>R :</strong> Ils vous montrent les tags et les mots que vous utilisez le plus fréquemment. C'est un moyen de voir les thèmes principaux de votre journal. <strong>Cliquez sur un mot ou un tag dans un nuage pour lancer immédiatement une recherche sur ce terme !</strong></dd>
 
-            <dt>Q : Que se passe-t-il quand je clique sur un résultat de recherche ?</dt>
+            <dt>Q : Comment ajouter une tâche sans quitter la note que je lis ?</dt>
+            <dd><strong>R :</strong> Affichez le panneau TODO (<code>F4</code>), faites un clic droit sur son titre et choisissez « Ajouter une tâche @@TODO ». La tâche est ajoutée à la note d'aujourd'hui.</dd>
+
+            <dt>Q : Que se passe-t-il quand je double-clique sur un résultat de recherche ?</dt>
             <dd><strong>R :</strong> L'application ouvre la note correspondante et positionne le curseur <strong>directement à la ligne</strong> où l'occurrence a été trouvée. C'est un moyen ultra-rapide de retrouver le contexte exact d'une information.</dd>
         </dl>
 

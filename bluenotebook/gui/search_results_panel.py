@@ -36,10 +36,13 @@ class SearchResultsPanel(QWidget):
     refresh_requested = pyqtSignal()
     # Tâche à terminer : nom de la note, numéro de ligne, texte de la tâche
     task_done_requested = pyqtSignal(str, int, str)
+    add_task_requested = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.is_todo_list = False
+        self.offers_add_task = False  # action « Ajouter », activée par le panneau TODO
+        self.add_task_enabled = False
         self.setup_ui()
         self.results_tree.itemDoubleClicked.connect(self.on_item_double_clicked)
         self.results_tree.customContextMenuRequested.connect(self.show_task_menu)
@@ -69,6 +72,8 @@ class SearchResultsPanel(QWidget):
         self.results_tree.setSortingEnabled(True)
         self.results_tree.sortByColumn(0, Qt.DescendingOrder)
         self.results_tree.setContextMenuPolicy(Qt.CustomContextMenu)
+        # Sinon, un clic droit sur un en-tête ouvre le menu d'une tâche de la liste
+        self.results_tree.header().setContextMenuPolicy(Qt.PreventContextMenu)
         layout.addWidget(self.results_tree)
 
         self.setLayout(layout)
@@ -107,22 +112,41 @@ class SearchResultsPanel(QWidget):
         self.item_selected.emit(filename, line)
 
     def show_task_menu(self, position):
-        """Affiche le menu « Terminé » sur une tâche de la liste @@TODO."""
-        item = self.results_tree.itemAt(position)
-        if not self.is_todo_list or item is None:
+        """Affiche le menu de la liste : « Terminé » sur une tâche, et « Ajouter »."""
+        item = self.results_tree.itemAt(position) if self.is_todo_list else None
+        self._show_menu(self.results_tree.viewport().mapToGlobal(position), item)
+
+    def contextMenuEvent(self, event):
+        """Affiche le menu « Ajouter » sur le titre et la bande à sa droite."""
+        if event.pos().y() <= self.label.geometry().bottom():
+            self._show_menu(event.globalPos())
+
+    def _show_menu(self, global_position, item=None):
+        """Ouvre le menu contextuel, s'il contient au moins une action."""
+        if item is None and not self.offers_add_task:
             return
 
-        self.results_tree.setCurrentItem(item)
-        # Lu avant l'ouverture du menu : une indexation peut vider la liste
-        filename, line, context = item.data(0, Qt.UserRole)
-
         menu = QMenu(self)
-        done_action = menu.addAction(self.tr("✅ Terminé"))
-        chosen = menu.exec_(self.results_tree.viewport().mapToGlobal(position))
+        done_action = add_action = task = None
+        if item is not None:
+            self.results_tree.setCurrentItem(item)
+            # Lu avant l'ouverture du menu : une indexation peut vider la liste
+            task = item.data(0, Qt.UserRole)
+            done_action = menu.addAction(self.tr("✅ Terminé"))
+        if self.offers_add_task:
+            add_action = menu.addAction(self.tr("Ajouter une tâche @@TODO"))
+            add_action.setEnabled(self.add_task_enabled)
+
+        chosen = menu.exec_(global_position)
         menu.deleteLater()
+        if chosen is None:
+            return
         if chosen is done_action:
-            self.task_done_requested.emit(filename, line, context)
+            self.task_done_requested.emit(*task)
+        elif chosen is add_action:
+            self.add_task_requested.emit()
 
     def on_title_clicked(self, event):
-        """Émet un signal lorsque le titre est cliqué."""
-        self.refresh_requested.emit()
+        """Émet un signal lorsque le titre est cliqué (bouton gauche seulement)."""
+        if event.button() == Qt.LeftButton:
+            self.refresh_requested.emit()

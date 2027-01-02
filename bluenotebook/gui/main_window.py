@@ -79,6 +79,7 @@ from .navigation import NavigationPanel
 from .outline import OutlinePanel
 from .notes_panel import NotesPanel
 from .todo_panel import TodoPanel
+from .add_task_dialog import AddTaskDialog
 from .new_note_dialog import NewFileDialog
 from . import open_journal as open_journal_module
 from .bookmark_handler import handle_insert_bookmark
@@ -97,10 +98,12 @@ from core.todo_manager import (
     TODO_TAG,
     AlreadyTaskError,
     TaskNotFoundError,
+    add_tasks_to_file,
     build_task_lines,
     complete_task_in_file,
     find_task_edits,
     find_task_insertion,
+    insert_tasks,
 )
 
 from integrations.weather import get_weather_markdown
@@ -1817,6 +1820,7 @@ class MainWindow(QMainWindow):
         self.todo_panel.file_open_requested.connect(self.open_file_from_search)
         self.todo_panel.task_done_requested.connect(self.complete_task)
         self.todo_panel.refresh_requested.connect(self.refresh_tag_index_from_nav)
+        self.todo_panel.add_task_requested.connect(self.add_task_to_today_note)
 
         # Connexions pour le nouveau panneau de notes
         self.navigation_panel.refresh_requested.connect(self.refresh_tag_index_from_nav)
@@ -1863,6 +1867,7 @@ class MainWindow(QMainWindow):
                     journal_path = None
 
         self.journal_directory = journal_path
+        self.todo_panel.set_add_task_enabled(journal_path is not None)
         self.update_journal_dir_label()
         # V4.0.3 Fix Bug Windows
 
@@ -2097,11 +2102,51 @@ class MainWindow(QMainWindow):
 
         journal_file_path = file_to_save_path
 
-        # Le fichier est sauvegardé et remplacé s'il existe, sans confirmation.
+        # Un document jamais enregistré ne doit pas écraser la note du jour
+        if not self.current_file and journal_file_path.exists():
+            choice = self._ask_existing_today_note()
+            if choice == "cancel":
+                return
+            if choice == "append":
+                # _append_to_file remet cet état à False seulement en cas de succès
+                self.is_modified = True
+                self._append_to_file(str(journal_file_path))
+                if not self.is_modified:
+                    # Note complète, pour que la sauvegarde suivante ne perde rien
+                    self.open_specific_file(str(journal_file_path))
+                return
+
+        # Une note déjà ouverte est remplacée sans confirmation.
         self._save_to_file(str(journal_file_path))
 
         self.current_file = str(journal_file_path)
         self.update_title()
+
+    def _ask_existing_today_note(self) -> str:
+        """Demande que faire d'un nouveau document si la note du jour existe déjà."""
+        msg_box = QMessageBox(self)
+        msg_box.setIcon(QMessageBox.Question)
+        msg_box.setWindowTitle(self.tr("Note du jour existante"))
+        msg_box.setText(
+            self.tr(
+                "La note du jour existe déjà. Que voulez-vous faire de ce document ?"
+            )
+        )
+        append_button = msg_box.addButton(
+            self.tr("Ajouter à la fin"), QMessageBox.AcceptRole
+        )
+        replace_button = msg_box.addButton(
+            self.tr("Remplacer"), QMessageBox.DestructiveRole
+        )
+        cancel_button = msg_box.addButton(self.tr("Annuler"), QMessageBox.RejectRole)
+        msg_box.setDefaultButton(append_button)
+        msg_box.setEscapeButton(cancel_button)
+        msg_box.exec_()
+        if msg_box.clickedButton() is append_button:
+            return "append"
+        if msg_box.clickedButton() is replace_button:
+            return "replace"
+        return "cancel"
 
     def save_file_as(self):
         """Sauvegarder sous"""
@@ -4426,18 +4471,7 @@ class MainWindow(QMainWindow):
             )
             return
 
-        if self.is_modified and not self._confirm_save_with_task(
-            self.tr(
-                "Cette note contient des modifications non enregistrées. "
-                "Ajouter la tâche enregistrera toute la note. Continuer ?"
-            ),
-            self.tr("Ajouter et enregistrer"),
-        ):
-            return
-
-        if self._apply_edits_and_save(
-            [find_task_insertion(self.editor.get_text(), tasks)]
-        ):
+        if self._add_tasks_in_editor(tasks):
             if len(tasks) == 1:
                 message = self.tr("Tâche ajoutée à la section TODO")
             else:
@@ -4446,6 +4480,113 @@ class MainWindow(QMainWindow):
                 )
             self._show_transient_save_status(message)
             self.start_initial_indexing()
+
+    def _add_tasks_in_editor(self, tasks: list) -> bool:
+        """
+        Ajoute des tâches à la note ouverte, puis enregistre la note.
+
+        Renvoie False si l'utilisateur annule ou si l'enregistrement échoue.
+        """
+        if self.is_modified and not self._confirm_save_with_task(
+            self.tr(
+                "Cette note contient des modifications non enregistrées. "
+                "Ajouter la tâche enregistrera toute la note. Continuer ?"
+            ),
+            self.tr("Ajouter et enregistrer"),
+        ):
+            return False
+        return self._apply_edits_and_save(
+            [find_task_insertion(self.editor.get_text(), tasks)]
+        )
+
+    def add_task_to_today_note(self):
+        """Demande le texte d'une tâche et l'ajoute à la note du jour."""
+        if not self.journal_directory:
+            return
+
+        text = ""
+        message = None
+        # Après un refus ou une erreur, la boîte revient avec le texte saisi
+        while not message:
+            dialog = AddTaskDialog(text, self)
+            accepted = dialog.exec_() == QDialog.Accepted
+            text, task = dialog.text(), dialog.task_line
+            dialog.deleteLater()
+            if not accepted:
+                return
+            message = self._write_task_to_today_note(task)
+
+        self._show_transient_save_status(message)
+        self.start_initial_indexing()
+
+    def _write_task_to_today_note(self, task: str):
+        """Ajoute la tâche à la note du jour ; renvoie le message, ou None si échec."""
+        now = datetime.now()
+        note_path = Path(self.journal_directory) / f"{now.strftime('%Y%m%d')}.md"
+        added_message = self.tr("Tâche ajoutée à la note du jour")
+        created_message = self.tr("Note du jour créée avec la tâche")
+
+        # Comparer les chemins : la note ouverte a pu être supprimée du disque
+        if (
+            self.current_file
+            and Path(self.current_file).resolve() == note_path.resolve()
+        ):
+            return added_message if self._add_tasks_in_editor([task]) else None
+
+        # Document jamais enregistré, comme celui proposé au démarrage : il devient
+        # la note du jour, au lieu d'en créer une seconde à partir du modèle
+        if (
+            not self.current_file
+            and not note_path.exists()
+            and self.editor.get_text().strip()
+        ):
+            self.current_file = str(note_path)
+            if self._add_tasks_in_editor([task]):
+                return created_message
+            self.current_file = None
+            self.update_title()
+            return None
+
+        try:
+            if not note_path.exists():
+                content = insert_tasks(self._default_note_content(now), [task])
+                try:
+                    # Mode "x" : ne jamais écraser une note créée entre-temps
+                    with open(note_path, "x", encoding="utf-8") as f:
+                        f.write(content)
+                    self.update_calendar_highlights()
+                    return created_message
+                except FileExistsError:
+                    pass
+            add_tasks_to_file(note_path, [task])
+            return added_message
+        except (OSError, UnicodeError) as e:
+            message = self.tr(
+                "Impossible d'ajouter la tâche à la note '{filename}' :\n{error}"
+            )
+            message = message.format(filename=note_path.name, error=str(e))
+            QMessageBox.critical(self, self.tr("Erreur"), message)
+            return None
+
+    def _default_note_content(self, now: datetime) -> str:
+        """Contenu d'une nouvelle note du jour, avec le modèle par défaut."""
+        date_text = now.strftime("%A %d %B %Y").title()
+        template_name = self._default_template_name()
+        template_path = (
+            Path(__file__).parent.parent / "resources" / "templates" / template_name
+        )
+        try:
+            content = template_path.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            message = self.tr("Le fichier template '{template_name}' est introuvable.")
+            QMessageBox.warning(
+                self,
+                self.tr("Template manquant"),
+                message.format(template_name=template_name),
+            )
+            return f"# {date_text}\n\n"
+        content = content.replace("{{date}}", date_text)
+        return content.replace("{{horodatage}}", now.strftime("%H:%M"))
 
     def _is_open_in_editor(self, file_path: Path) -> bool:
         """Indique si ce fichier est la note ouverte dans l'éditeur."""

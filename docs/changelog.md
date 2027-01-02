@@ -10,11 +10,29 @@ Dans l'éditeur, Sélectionne un ou plusieurs mots, puis fais un clic droit > «
 
 - [ ] @@TODO texte s'ajoute après la dernière tâche de la section TODO de la note ouverte. La note est enregistrée et la tâche apparaît aussitôt dans le panneau TODO. Ton texte reste sélectionné, à la même hauteur à l'écran.
 
-### Fix Issue #229
+### 3-  Fix Issue #229
 
 Dans search_results_panel.py, la liste est maintenant remplie en une seule fois, avec le tri et l'affichage suspendus. Elle est ensuite triée et entièrement recalculée, comme lors d'un redimensionnement. La correction vaut pour les panneaux TODO et Navigation, qui utilisent cette même liste.
 
+### 4- Ajouter une tâche depuis le panneau TODO
 
+- Clic droit sur le titre du panneau TODO, sur une zone vide de la liste ou sur une tâche > « Ajouter une tâche @@TODO »
+- La tâche saisie est ajoutée à la section TODO de la note d'aujourd'hui, même si une autre note est ouverte. Si la note du jour n'existe pas, elle est créée avec le modèle par défaut, sans être ouverte
+- Si un nouveau document pas encore enregistré est affiché (par exemple celui proposé au démarrage) et que la note du jour n'existe pas, ce document est enregistré comme note du jour, avec la tâche
+- Une confirmation est demandée si la note du jour est ouverte avec des modifications non enregistrées. Après un refus ou une erreur, le texte saisi est conservé
+- Le titre de la liste ne relance l'indexation qu'au clic gauche, et un clic droit sur un en-tête de colonne n'ouvre plus le menu d'une tâche
+- Nouveau fichier : bluenotebook/gui/add_task_dialog.py
+- Traductions et aide en ligne FR, EN et ES mises à jour
+- Nouveau document : la note du jour n'est plus écrasée
+
+`Ctrl+S` sur un document jamais enre
+
+
+### 5- Documentation du cycle de vie des tâches TODO
+
+- README et documentation fonctionnelle en FR, EN et ES, documentation technique en FR et EN
+- Aide en ligne FR, EN et ES : nouvelle section « Gestion des Tâches TODO », et description de `Ctrl+S` corrigée
+- Nouveaux fichiers : README.fr.md, README.es.md et docs/documentacion_funcional_es.md
 
 
 

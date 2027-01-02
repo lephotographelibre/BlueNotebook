@@ -76,7 +76,7 @@ The interface is divided into several panels to adapt to your way of working:
 - **The Reader (`F8`):** A dedicated panel for reading documents (EPUB, PDF).
 
 
-Just below the main menu bar, a **panel toolbar** allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in `Preferences > Panels` are opened. The keyboard shortcuts (`F4`, `F5`, `F6`, `F7`, `F8`) are also functional.
+Just below the main menu bar, a **panel toolbar** allows you to quickly show or hide these panels using toggle buttons. Opening or closing a panel this way only applies to the current session: at startup, the panels ticked in `Preferences > Panels` are opened. The keyboard shortcuts (`F4`, `F5`, `F6`, `F7`, `F8`, `F9`) are also functional.
 
 The **status bar**, located at the very bottom of the window, is a valuable source of information. From left to right, you will find:
 
@@ -97,7 +97,11 @@ At each launch, BlueNotebook checks your journal folder. It looks for a file cor
 
 ### Saving
 
-The save action (`File > Save` or `Ctrl+S`) the original content of the note of the day will be completely overwritten and replaced by what is currently in the editor. Be careful with this option!
+The save action (`File > Save in Journal` or `Ctrl+S`) depends on the displayed document:
+
+- **Note that has already been saved:** the file is immediately replaced by the content of the editor.
+- **New document, no note for today:** it is saved as today's note.
+- **New document, when today's note already exists:** BlueNotebook offers to **append** it to that note, to **replace** the note or to cancel. "Replace" erases the content of today's note, including its tasks.
 
 
 
@@ -586,9 +590,38 @@ The search results panel is always visible in the navigation panel, just below t
 - **By default**, if no search has been performed, this panel displays the list of `@@TODO` tasks with the title "✔ @@TODO Task List".
 - As soon as a **search is launched**, the title becomes "🔍 Search Results" and the panel displays the corresponding results.
 - If you search for the `@@TODO` tag again, the title switches back to "✔ @@TODO Task List".
+- The displayed search is kept when the index is refreshed. Clear the search field to return to the `@@TODO` tasks.
 
 
-**Interaction:** Click on a result line to open the corresponding note **directly to the right line** in the editor!
+**Interaction:** Double-click a result line to open the corresponding note **directly to the right line** in the editor!
+
+**Refreshing the index:** For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
+
+- The main title of the panel: **"Journal Navigation"**.
+- The title of the results panel: **"✔ @@TODO Task List"** or **"🔍 Search Results"**.
+
+
+### Managing TODO Tasks
+
+A task is simply a line of a journal note that contains the `@@TODO` tag. It goes through four steps:
+
+| Step | Action | Line in the note |
+| --- | --- | --- |
+| **Create** | By typing, from a selection or from the TODO panel | `- [ ] @@TODO Buy some bread` |
+| **Track** | TODO panel (`F4`), or list in the Navigation panel | Unchanged |
+| **Complete** | Right-click the task > "✅ Done" | `- [x] @@DONE Buy some bread` |
+| **Find again** | Search for the `@@DONE` tag in the Navigation panel | Unchanged |
+
+**TODO panel (`F4`):** this panel always displays the `@@TODO` tasks. A task that is added or completed is updated in this panel and in the task list of the Navigation panel.
+
+- **Double-click a task:** opens the note at the right line.
+- **Hover over a task:** shows the name of the note.
+- **Right-click a task:** offers "✅ Done" and "Add a @@TODO task".
+- **Right-click the title or an empty area:** offers "Add a @@TODO task".
+- **Click a column header:** sorts the list.
+- **Click the title:** refreshes the index.
+
+**Creating a task by typing:** write `@@TODO` followed by the text in a journal note and save it (`Ctrl+S`), then click the title of the TODO panel to refresh the list. The `- [ ]` checkbox is optional. Notes in the `notes/` folder are not taken into account.
 
 **Turning text into a task (`Ctrl+Shift+T`):** in a journal note, select one or more words, then right-click and choose **"Turn into TODO Task"** (or `Insert > Turn into TODO Task`). The line `- [ ] @@TODO selected text` is added after the last task of the `# TODO` section of the open note. The original text stays in place.
 
@@ -598,19 +631,19 @@ The search results panel is always visible in the navigation panel, just below t
 - `Ctrl+Z` undoes the addition; then save the note to keep it undone.
 - The action only applies to journal notes: it is greyed out for notes in the `notes/` folder, for a new document that has never been saved and when nothing is selected.
 
+**Adding a task from the TODO panel:** right-click the title of the TODO panel, an empty area of the list or a task, then choose **"Add a @@TODO task"**. Type the task text after `@@TODO` and confirm. The task is added to the `# TODO` section of **today's** note, even if another note is open.
+
+- If today's note does not exist, it is created with the default template, without changing the displayed note. If a new document that has not been saved yet is displayed, it becomes today's note, with the task.
+- If today's note is open with unsaved changes, you are asked to confirm, because the whole note will be saved.
+- `Ctrl+Z` only undoes the addition if today's note is open in the editor.
+
 **Completing a task:** when the list displays the `@@TODO` tasks, right-click a task and choose **"✅ Done"**. In the note, `@@TODO` is replaced by `@@DONE` and the task disappears from the list. If the line starts with a checkbox, the box is ticked: `- [ ] @@TODO Buy some bread` becomes `- [x] @@DONE Buy some bread`.
 
+- If the line contains several `@@TODO` tags, only the one of the chosen task is replaced. The box is only ticked with the last one.
 - If the note is open in the editor, it is saved immediately. If it contains unsaved changes, you are asked to confirm, because the whole note will be saved.
 - If the note is open, `Ctrl+Z` undoes the replacement; then save the note to keep it undone.
 - If the task has been changed or deleted in the meantime, nothing is modified: a message warns you and the list is refreshed.
 - To find completed tasks, search for the `@@DONE` tag.
-
-**TODO panel (`F4`):** this panel always displays the `@@TODO` tasks and behaves like the list above: double-click to open the note, right-click to complete a task, click a column header to sort, click the title to refresh the index. A task completed from either panel disappears from both lists.
-
-**Refreshing the index:** For more convenience, you can manually relaunch the indexing of tags by clicking directly on:
-
-- The main title of the panel: **"Journal Navigation"**.
-- The title of the results panel: **"✔ @@TODO Task List"** or **"🔍 Search Results"**.
 
 
 ### Full-Text Search in the Journal
@@ -652,7 +685,7 @@ Here is a visual guide to all the features accessible from the menu bar.
     ├── New... (Ctrl+N): Creates a new file, offering a blank document or a template.
     ├── Open... (Ctrl+O): Opens a file (Markdown, EPUB, PDF) and displays it in the appropriate panel (editor or reader).
     ├── ---
-    ├── Save in Journal (Ctrl+S): Saves the note in the journal directory.
+    ├── Save in Journal (Ctrl+S): Saves the note in the journal directory. For a new document, if today's note already exists, offers to append to it or replace it.
     ├── Save as Template...: Saves the current document as a new reusable template.
     ├── Save as... (Ctrl+Shift+S): Saves the current note in a new file of your choice.
     ├── ---
@@ -712,7 +745,7 @@ Here is a visual guide to all the features accessible from the menu bar.
     ├── Table
     ├── Quote
     ├── ---
-    ├── Tag (@@): Inserts a `@@` tag or transforms the selection into a tag.
+    ├── Tag (@@): Inserts a `@@` tag or transforms the selection into a tag (`home project` becomes `@@home_project`).
     ├── Turn into TODO Task (Ctrl+Shift+T): Adds the selection to the TODO section of the journal note.
     ├── Time: Inserts the current time (HH:MM).
     ├── ---
@@ -1077,7 +1110,10 @@ Q: How to search for a specific tag (e.g. `@@project`)?
 Q: What are the "Tag/Word Clouds" for?
 **A:** They show you the tags and words you use most frequently. It's a way to see the main themes of your journal. **Click on a word or a tag in a cloud to immediately launch a search for that term!**
 
-Q: What happens when I click on a search result?
+Q: How do I add a task without leaving the note I am reading?
+**A:** Show the TODO panel (`F4`), right-click its title and choose "Add a @@TODO task". The task is added to today's note.
+
+Q: What happens when I double-click a search result?
 **A:** The application opens the corresponding note and positions the cursor **directly at the line** where the occurrence was found. It's an ultra-fast way to find the exact context of a piece of information.
 
 ### Backup and Security
