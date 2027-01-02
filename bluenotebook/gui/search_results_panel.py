@@ -75,19 +75,31 @@ class SearchResultsPanel(QWidget):
 
     def update_results(self, results: list, search_query: str):
         """Met à jour la liste des résultats."""
-        self.results_tree.clear()
         self.is_todo_list = search_query.lower() == "@@todo"
         if self.is_todo_list:
             self.label.setText(self.tr("✔ Liste des Tâches @@TODO "))
         else:
             self.label.setText(self.tr("🔍 Résultats de la Recherche"))
 
+        items = []
         for date, context, filename, line in results:
             item = QTreeWidgetItem([date, context])
             item.setData(0, Qt.UserRole, (filename, line, context))
             item.setToolTip(0, filename)
             item.setToolTip(1, filename)
-            self.results_tree.addTopLevelItem(item)
+            items.append(item)
+
+        # Issue #229 : remplir la liste pendant que le tri est actif pouvait laisser
+        # une ligne affichée en double. Le tri choisi est rétabli ensuite.
+        self.results_tree.setUpdatesEnabled(False)
+        try:
+            self.results_tree.setSortingEnabled(False)
+            self.results_tree.clear()
+            self.results_tree.addTopLevelItems(items)
+            self.results_tree.setSortingEnabled(True)
+            self.results_tree.doItemsLayout()
+        finally:
+            self.results_tree.setUpdatesEnabled(True)
 
     def on_item_double_clicked(self, item, column):
         """Émet un signal lorsqu'un élément est double-cliqué."""

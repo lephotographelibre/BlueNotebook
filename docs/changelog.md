@@ -1,16 +1,22 @@
-## V5.2.1 
-
-
+## V5.2.1 Spanish template + Add TODO task submenu
 
 ### 1-  Spanish template
 
 Quand l'application est en espagnol, le nouveau modèle [es-ES]default.md est maintenant proposé par défaut pour la note du jour. 
 
-### 2- Transformer en tâche TODO any string
+### 2- Add TODO task submenu
 
 Dans l'éditeur, Sélectionne un ou plusieurs mots, puis fais un clic droit > « Transformer en tâche TODO », ou Ctrl+Shift+T, ou passe par le menu Insérer.
 
 - [ ] @@TODO texte s'ajoute après la dernière tâche de la section TODO de la note ouverte. La note est enregistrée et la tâche apparaît aussitôt dans le panneau TODO. Ton texte reste sélectionné, à la même hauteur à l'écran.
+
+### Fix Issue #229
+
+Dans search_results_panel.py, la liste est maintenant remplie en une seule fois, avec le tri et l'affichage suspendus. Elle est ensuite triée et entièrement recalculée, comme lors d'un redimensionnement. La correction vaut pour les panneaux TODO et Navigation, qui utilisent cette même liste.
+
+
+
+
 
 ## V5.2.0 TODO management New features
 
