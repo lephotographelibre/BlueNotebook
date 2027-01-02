@@ -113,6 +113,8 @@ Lorsque vous créez un nouveau document via `Fichier > Nouveau...` (`Ctrl+N`), u
 - **Utiliser un modèle :** Une liste déroulante vous présente tous les modèles disponibles (fichiers `.md`) dans le dossier `resources/templates/`. En choisissant un modèle, votre nouvelle note sera pré-remplie avec son contenu.
 
 
+Pour la note du jour, le modèle proposé par défaut suit la langue de l'application : `[Fr]Page_Journal_Standard.md` en français, `[en-US]default.md` en anglais et `[es-ES]default.md` en espagnol.
+
 ### Créer vos propres modèles
 
 Vous avez une structure de note que vous utilisez souvent ? Transformez-la en modèle !
@@ -1176,7 +1178,7 @@ Voici une liste des principales bibliothèques Python qui animent le projet Blue
 ---
 
 
-*Ce manuel a été rédigé pour la version V5.2.0 de BlueNotebook.*
+*Ce manuel a été rédigé pour la version V5.2.1 de BlueNotebook.*
 
 Si vous rencontrez des erreurs ou dysfonctionnements, vous pouvez notifier ceux-ci sur le [site du développeur](https://github.com/lephotographelibre/BlueNotebook/issues).
 

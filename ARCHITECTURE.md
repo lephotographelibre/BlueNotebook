@@ -87,7 +87,7 @@ bluenotebook/
     ├── icons/                      # Icônes PNG/ICO
     ├── images/                     # Logos UI
     ├── themes/                     # 14 thèmes JSON (Brique, Turquoise, Dark…)
-    ├── templates/                  # Templates Markdown nouvelles notes ([Fr]…, [en-US]…)
+    ├── templates/                  # Templates Markdown nouvelles notes ([Fr]…, [en-US]…, [es-ES]…)
     ├── css_preview/                # CSS rendu prévisualisation (default_preview.css)
     ├── css_pdf/                    # CSS export PDF (default_pdf.css, theme-minimaliste.css)
     └── html/                       # Documentation aide (online_help.html/md, aide_en_ligne.html/md, ayuda_en_linea.html/md)

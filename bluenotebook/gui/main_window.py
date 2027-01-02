@@ -19,7 +19,6 @@ Fenêtre principale de BlueNotebook - Éditeur Markdown avec PyQt5
 """
 
 import webbrowser
-import locale
 import functools
 import os
 import re
@@ -1950,6 +1949,16 @@ class MainWindow(QMainWindow):
             )
         )
 
+    def _default_template_name(self):
+        """Retourne le modèle proposé par défaut selon la langue de l'application."""
+        # main.py place la langue choisie dans LANG. LC_TIME n'est pas fiable ici :
+        # il n'est pas défini si la locale n'est pas installée sur le système.
+        language = os.environ.get("LANG", "")[:2].lower()
+        return {
+            "fr": "[Fr]Page_Journal_Standard.md",
+            "es": "[es-ES]default.md",
+        }.get(language, "[en-US]default.md")
+
     def new_file(self):
         """Créer un nouveau fichier"""
         if not self.check_save_changes():
@@ -1966,11 +1975,7 @@ class MainWindow(QMainWindow):
         # Configurer la boîte de dialogue en fonction de l'existence de la note du jour
         if not today_note_exists:
             # Première note de la journée : proposer un template par défaut
-            current_locale = locale.getlocale(locale.LC_TIME)[0]
-            if current_locale and current_locale.startswith("fr"):
-                default_template = "[Fr]Page_Journal_Standard.md"
-            else:
-                default_template = "[en-US]default.md"
+            default_template = self._default_template_name()
             dialog = NewFileDialog(
                 self,
                 use_template_by_default=True,
@@ -3702,11 +3707,7 @@ class MainWindow(QMainWindow):
                 return
 
             # Déterminer le template par défaut selon la locale
-            current_locale = locale.getlocale(locale.LC_TIME)[0]
-            if current_locale and current_locale.startswith("fr"):
-                default_template = "[Fr]Page_Journal_Standard.md"
-            else:
-                default_template = "[en-US]default.md"
+            default_template = self._default_template_name()
 
             dialog = NewFileDialog(
                 self,
@@ -3790,11 +3791,7 @@ class MainWindow(QMainWindow):
                 return
 
             # Déterminer le template par défaut selon la locale
-            current_locale = locale.getlocale(locale.LC_TIME)[0]
-            if current_locale and current_locale.startswith("fr"):
-                default_template = "[Fr]Page_Journal_Standard.md"
-            else:
-                default_template = "[en-US]default.md"
+            default_template = self._default_template_name()
 
             dialog = NewFileDialog(
                 self,

@@ -113,6 +113,8 @@ When you create a new document via `File > New...` (`Ctrl+N`), a dialog box open
 - **Use a template:** A drop-down list presents you with all the available templates (`.md` files) in the `resources/templates/` folder. By choosing a template, your new note will be pre-filled with its content.
 
 
+For the daily note, the template offered by default follows the application language: `[Fr]Page_Journal_Standard.md` in French, `[en-US]default.md` in English and `[es-ES]default.md` in Spanish.
+
 ### Creating your own templates
 
 Do you have a note structure that you use often? Turn it into a template!
@@ -1176,7 +1178,7 @@ Here is a list of the main Python libraries that power the BlueNotebook project,
 ---
 
 
-*This manual was written for BlueNotebook V5.2.0.*
+*This manual was written for BlueNotebook V5.2.1.*
 
 If you encounter errors or malfunctions, you can notify them on the [developer's site](https://github.com/lephotographelibre/BlueNotebook/issues).
 

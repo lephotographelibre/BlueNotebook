@@ -802,13 +802,8 @@ class NotesPanel(QWidget):
                         content = f.read()
 
                     # --- V3.3.3 - Ajout de la substitution des placeholders ---
-                    try:
-                        import locale
-                        from datetime import datetime
-
-                        locale.setlocale(locale.LC_TIME, "fr_FR.UTF-8")
-                    except locale.Error:
-                        locale.setlocale(locale.LC_TIME, "")
+                    # La langue des dates (LC_TIME) est déjà définie dans main.py
+                    from datetime import datetime
 
                     today_str = datetime.now().strftime("%A %d %B %Y").title()
                     timestamp_str = datetime.now().strftime("%H:%M")

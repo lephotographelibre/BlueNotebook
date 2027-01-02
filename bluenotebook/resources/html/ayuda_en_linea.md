@@ -111,7 +111,9 @@ Cuando crea un documento con `Archivo > Nuevo` (`Ctrl+N`), se abre un cuadro de 
 - **Usar una plantilla:** una lista desplegable presenta todas las plantillas disponibles (archivos `.md`) de la carpeta `resources/templates/`. Al elegir una plantilla, la nota nueva se rellena con su contenido.
 
 
-**Nota:** las plantillas incluidas están en francés y en inglés. Puede crear las suyas en español como se explica a continuación.
+Para la nota del día, la plantilla propuesta por defecto depende del idioma de la aplicación: `[es-ES]default.md` en español, `[Fr]Page_Journal_Standard.md` en francés y `[en-US]default.md` en inglés.
+
+**Nota:** las demás plantillas incluidas están en francés o en inglés. Puede crear las suyas en español como se explica a continuación.
 
 ### Crear sus propias plantillas
 
@@ -1175,7 +1177,7 @@ Esta es una lista de las principales bibliotecas de Python en las que se basa Bl
 ---
 
 
-*Este manual se ha redactado para la versión V5.2.0 de BlueNotebook.*
+*Este manual se ha redactado para la versión V5.2.1 de BlueNotebook.*
 
 Si encuentra errores o fallos, puede notificarlos en el [sitio del desarrollador](https://github.com/lephotographelibre/BlueNotebook/issues).
 

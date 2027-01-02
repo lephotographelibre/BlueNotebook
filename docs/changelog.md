@@ -1,3 +1,9 @@
+## V5.2.1 
+
+### Spanish template
+
+Quand l'application est en espagnol, le nouveau modèle [es-ES]default.md est maintenant proposé par défaut pour la note du jour. 
+
 ## V5.2.0 TODO management New features
 
 ### 1 - fix corrections des anomalies repérées
@@ -62,6 +68,14 @@
 
 **Raccourcis clavier** (shortcuts_dialog.py) : le tableau est construit à partir des actions de l'application, donc un nouveau raccourci de menu y apparaîtra tout seul. J'y ai ajouté les trois touches du lecteur PDF (Ctrl+C, Ctrl+A, Échap).
 
+
+### 6 - Modèle par défaut en espagnol
+
+- Nouveau modèle `[es-ES]default.md`, équivalent espagnol des modèles français et anglais
+- Il est proposé par défaut à la création de la note du jour (et de celle du lendemain) lorsque l'application est en espagnol. Rien ne change en français et en anglais
+- Le choix du modèle suit la langue de l'application, même si cette langue n'est pas installée sur le système
+- Correction : créer une note avec un modèle depuis le panneau Notes passait les dates en français jusqu'au redémarrage, quelle que soit la langue
+- Aide en ligne FR, EN et ES mise à jour
 
 
 ## V5.1.2  Search Avanvaced + Fix Issue #225 #216

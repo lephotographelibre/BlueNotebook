@@ -2,16 +2,16 @@
 
 This application has been built with InstallForge, a free Windows application. On some systems, this application generates false security alarms. Don't worry, it's safe.
 
-Download the Windows installer `BlueNotebook-Setup-5.2.0.exe` abs it's hash file `BlueNotebook-Setup-5.2.0.exe.hash`
+Download the Windows installer `BlueNotebook-Setup-5.2.1.exe` abs it's hash file `BlueNotebook-Setup-5.2.1.exe.hash`
 
 To verify the hash 
 
 ```powershell
-$expected = (Get-Content "BlueNotebook-Setup-5.2.0.exe.hash" | Select-String "Hash").ToString().Split(":")[1].Trim()
-$actual = (Get-FileHash -Path "BlueNotebook-Setup-5.2.0.exe" -Algorithm SHA256).Hash
+$expected = (Get-Content "BlueNotebook-Setup-5.2.1.exe.hash" | Select-String "Hash").ToString().Split(":")[1].Trim()
+$actual = (Get-FileHash -Path "BlueNotebook-Setup-5.2.1.exe" -Algorithm SHA256).Hash
 if ($expected -eq $actual) { Write-Host "OK - Hash " -ForegroundColor Green } else { Write-Host "ERROR -  different Hash" -ForegroundColor Red }
 ```
-Install BlueNotebook using the Windows installer `BlueNotebook-Setup-5.2.0.exe`
+Install BlueNotebook using the Windows installer `BlueNotebook-Setup-5.2.1.exe`
 Uninstall BlueNotebook
 
 ```bash
@@ -22,9 +22,9 @@ C:\Program Files (x86)\io.github.lephotographelibre\BlueNotebook> .\Uninstall.ex
 ```bash
 # Download the BlueNotebook App as an AppImage from this page
 # Make it Runnable
-chmod +x BlueNotebook-5.2.0-x86_64.AppImage
+chmod +x BlueNotebook-5.2.1-x86_64.AppImage
 # Run
-./BlueNotebook-5.2.0-x86_64.AppImage
+./BlueNotebook-5.2.1-x86_64.AppImage
 ```
 ### Update an existing AppImage
 
@@ -42,10 +42,10 @@ If AppImageUpdate reports that your AppImage has no update information, your ver
 ```bash
 # Download bundle from this page
 $ ls -al *.flatpak
-BlueNotebook-5.2.0.flatpak
+BlueNotebook-5.2.1.flatpak
 
 # Install the local bundle
-$ flatpak install --bundle --user BlueNotebook-5.2.0.flatpak
+$ flatpak install --bundle --user BlueNotebook-5.2.1.flatpak
 
 ```
 
@@ -54,7 +54,7 @@ $ flatpak install --bundle --user BlueNotebook-5.2.0.flatpak
 
 ```bash
 # get the docker image (558 MB)
-docker pull jmdigne/bluenotebook:5.2.0
+docker pull jmdigne/bluenotebook:5.2.1
 # Create mandatoruy directories on the host 
 # By default, the Journal, Backup, and Configuration directories are located in the user directory under the name `bluenotebook_docker`. You can change the name of the `bluenotebook_docker` directory and choose the name and location you want, but make the same changes in the following lines of script.
 
@@ -77,7 +77,7 @@ docker run -it --rm \
     -v ~/bluenotebook_docker/BlueNotebookJournal:/home/appuser/BlueNotebookJournal \
     -v ~/bluenotebook_docker/BlueNotebookBackup:/home/appuser/BlueNotebookBackup \
     --user=$(id -u):$(id -g) \
-    jmdigne/bluenotebook:5.2.0
+    jmdigne/bluenotebook:5.2.1
 ```
 
 
@@ -88,7 +88,7 @@ docker run -it --rm \
 ```bash
 # Install from the command line
 
-$ docker pull ghcr.io/lephotographelibre/bluenotebook:5.2.0
+$ docker pull ghcr.io/lephotographelibre/bluenotebook:5.2.1
 
 # Create mandatoruy directories on the host 
 # By default, the Journal, Backup, and Configuration directories are located in the user directory under the name `bluenotebook_docker`. You can change the name of the `bluenotebook_docker` directory and choose the name and location you want, but make the same changes in the following lines of script.
@@ -109,7 +109,7 @@ docker run -it --rm \
     -v ~/bluenotebook_docker/BlueNotebookJournal:/home/appuser/BlueNotebookJournal \
     -v ~/bluenotebook_docker/BlueNotebookBackup:/home/appuser/BlueNotebookBackup \
     --user=$(id -u):$(id -g) \
-    ghcr.io/lephotographelibre/bluenotebook:5.2.0
+    ghcr.io/lephotographelibre/bluenotebook:5.2.1
 ```
 ## **Ubuntu/Debian** install from source files
 
